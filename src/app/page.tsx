@@ -138,8 +138,8 @@ export default function Home() {
         <section className="hero">
           <h1>The free POS for cell phone repair shops</h1>
           <p className="lede">
-            Repair tickets, payments, receipts and customer updates, on iPhone
-            and iPad.
+            Repair tickets, payments, receipts and customer updates, in sync
+            across iPhone and iPad.
           </p>
 
           <div className="orbit">
