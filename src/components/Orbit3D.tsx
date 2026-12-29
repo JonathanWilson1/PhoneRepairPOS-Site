@@ -78,6 +78,7 @@ function start(
   // Land: square pads on a latitude/longitude grid.
   const pads: number[] = []
   for (let i = 0; i < LAND.length; i += 2) {
+    if (Math.abs(LAND[i + 1]) < 30) continue // the QR codes cover this band
     pads.push(...at(LAND[i], LAND[i + 1]).toArray())
   }
   const padGeometry = new THREE.BufferGeometry()
@@ -150,67 +151,92 @@ function start(
     return {
       sprite,
       material,
-      scale: 0.07 + Math.sqrt(users) * 0.011,
+      scale: 0.06 + Math.sqrt(users) * 0.007,
       phase: i * 1.7,
     }
   })
 
-  // The QR code, laid over the side of the globe that faces the visitor. It
-  // does not turn with the globe: every corner is placed where a straight line
-  // from the camera meets the sphere, so on screen it is an exact, flat square
-  // grid however the world moves underneath, and a phone can always read it.
-  // A dim plate under it keeps land and glows from confusing a scanner.
-  const QUIET = 2
-  const cells = QR.length + QUIET * 2
-  const cell = (globeRadius * 1.32) / cells
-  function onGlobe(sx: number, sy: number, radius: number) {
-    const a = sx * sx + sy * sy + CAMERA_Z * CAMERA_Z
-    const c = CAMERA_Z * CAMERA_Z - radius * radius
-    const t = (CAMERA_Z * CAMERA_Z - Math.sqrt(CAMERA_Z ** 4 - a * c)) / a
-    return [sx * t, sy * t, CAMERA_Z * (1 - t)]
+  // The surface of the globe is the QR code: six copies wrapped round the
+  // equator and turning with it. A code cannot be read off a curved edge, so
+  // each copy is laid out to be an exact flat grid at the moment it faces the
+  // visitor, and with six of them one is always coming round. The world map
+  // shows through as brightness: modules over land are full strength, modules
+  // over sea are dimmer, and both stay clear of the background.
+  const landKeys = new Set<string>()
+  for (let i = 0; i < LAND.length; i += 2) {
+    landKeys.add(`${LAND[i]},${LAND[i + 1]}`)
   }
-  function tiles(radius: number, filled: (x: number, y: number) => boolean) {
-    const positions: number[] = []
-    for (let y = 0; y < cells; y++) {
-      for (let x = 0; x < cells; x++) {
-        if (!filled(x, y)) continue
-        const left = (x - cells / 2) * cell
-        const top = (cells / 2 - y) * cell
-        const a = onGlobe(left, top, radius)
-        const b = onGlobe(left + cell, top, radius)
-        const c = onGlobe(left, top - cell, radius)
-        const d = onGlobe(left + cell, top - cell, radius)
-        positions.push(...a, ...c, ...b, ...b, ...c, ...d)
-      }
+  function isLand(lon: number, lat: number) {
+    const row = Math.round((lat + 57) / 3) * 3 - 57
+    const step = 3 * Math.max(1, Math.round(1 / Math.cos(row * RAD)))
+    const column = Math.round((lon + 180) / step) * step - 180
+    return landKeys.has(`${column === 180 ? -180 : column},${row}`)
+  }
+  const CODES = 6
+  const QUIET = 2
+  const HALF = 0.56 // half the width of one code on screen, in globe radii
+  const cells = QR.length + QUIET * 2
+  const cell = (HALF * 2) / cells
+  const up = new THREE.Vector3(0, 1, 0)
+  const landTiles: number[] = []
+  const seaTiles: number[] = []
+  for (let copy = 0; copy < CODES; copy++) {
+    const lon = -180 + (copy * 360) / CODES
+    const normal = at(lon, 0)
+    const east = new THREE.Vector3().crossVectors(up, normal)
+    // Where the line from the camera through (u, v) meets the globe, worked
+    // out for a copy that faces the camera and then turned to this copy.
+    const distance = CAMERA_Z / globeRadius
+    const place = (u: number, v: number) => {
+      const a = u * u + v * v + distance * distance
+      const c = distance * distance - 1.004 * 1.004
+      const t = (distance * distance - Math.sqrt(distance ** 4 - a * c)) / a
+      return new THREE.Vector3()
+        .addScaledVector(east, u * t)
+        .addScaledVector(up, v * t)
+        .addScaledVector(normal, distance * (1 - t))
     }
+    QR.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] !== '1') continue
+        const u = (x + QUIET - cells / 2) * cell
+        const v = (cells / 2 - y - QUIET) * cell
+        const centre = place(u + cell / 2, v - cell / 2)
+        const lat = Math.asin(centre.y / 1.004) / RAD
+        const theta = Math.atan2(centre.z, -centre.x) / RAD
+        const finder =
+          (x < 7 && y < 7) ||
+          (x >= row.length - 7 && y < 7) ||
+          (x < 7 && y >= QR.length - 7)
+        const land = finder || isLand(((theta + 360) % 360) - 180, lat)
+        const a = place(u, v)
+        const b = place(u + cell, v)
+        const c = place(u, v - cell)
+        const d = place(u + cell, v - cell)
+        ;(land ? landTiles : seaTiles).push(
+          ...a.toArray(),
+          ...c.toArray(),
+          ...b.toArray(),
+          ...b.toArray(),
+          ...c.toArray(),
+          ...d.toArray(),
+        )
+      }
+    })
+  }
+  const landCodeMaterial = new THREE.MeshBasicMaterial()
+  const seaCodeMaterial = new THREE.MeshBasicMaterial()
+  for (const [tiles, material] of [
+    [landTiles, landCodeMaterial],
+    [seaTiles, seaCodeMaterial],
+  ] as const) {
     const geometry = new THREE.BufferGeometry()
     geometry.setAttribute(
       'position',
-      new THREE.Float32BufferAttribute(positions, 3),
+      new THREE.Float32BufferAttribute(tiles, 3),
     )
-    return geometry
+    globe.add(new THREE.Mesh(geometry, material))
   }
-  const plateMaterial = new THREE.MeshBasicMaterial({
-    transparent: true,
-    opacity: 0.86,
-    depthTest: false,
-  })
-  const plate = new THREE.Mesh(
-    tiles(globeRadius * 1.012, () => true),
-    plateMaterial,
-  )
-  plate.renderOrder = 10
-  // Transparent only so that it is drawn after the plate, not under it.
-  const codeMaterial = new THREE.MeshBasicMaterial({
-    transparent: true,
-    depthTest: false,
-  })
-  const code = new THREE.Mesh(
-    tiles(globeRadius * 1.016, (x, y) => QR[y - QUIET]?.[x - QUIET] === '1'),
-    codeMaterial,
-  )
-  code.renderOrder = 11
-  scene.add(plate, code)
 
   // The two label rings share one tilted plane, with the outer labels offset
   // so they sit between the inner ones and never pass over them.
@@ -248,8 +274,8 @@ function start(
     const css = getComputedStyle(orbit)
     const value = (name: string) => css.getPropertyValue(name).trim()
     bodyMaterial.color.set(value('--card'))
-    plateMaterial.color.set(value('--card'))
-    codeMaterial.color.set(value('--ink'))
+    landCodeMaterial.color.set(value('--ink'))
+    seaCodeMaterial.color.set(value('--muted'))
     padMaterial.color.set(value('--muted'))
     traceMaterial.color.set(value('--muted'))
     ringMaterial.color.set(value('--line'))
@@ -292,10 +318,15 @@ function start(
     frame = requestAnimationFrame(render)
     const time = now / 1000
 
-    world.rotation.y += (pointerX * 0.15 - world.rotation.y) * 0.05
-    world.rotation.x += (pointerY * 0.06 - world.rotation.x) * 0.05
-    // Starts with the Atlantic facing the visitor.
-    globe.rotation.y = -1.9 + time * 0.09
+    world.rotation.y += (pointerX * 0.04 - world.rotation.y) * 0.05
+    world.rotation.x += (pointerY * 0.03 - world.rotation.x) * 0.05
+    // The globe turns one code at a time and holds it square-on to the visitor
+    // for a few seconds, because a code is only readable near that position.
+    const beat = time / 5
+    const moving = Math.max(0, ((beat % 1) - 0.74) / 0.26)
+    const eased = moving * moving * (3 - 2 * moving)
+    globe.rotation.y =
+      Math.PI / 6 + (Math.floor(beat) - 2 + eased) * ((Math.PI * 2) / CODES)
     world.updateMatrixWorld()
 
     // Glows pulse, and fade out as they turn to the far side.
