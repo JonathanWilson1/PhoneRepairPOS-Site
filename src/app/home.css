@@ -1,16 +1,15 @@
 /*
-  Homepage only. Colours, radii and type follow the iOS app (AppTheme.swift):
-  grouped-background surfaces, one indigo accent, the six job-stage colours.
-  Follows the visitor's light/dark setting like the app does.
+  Homepage only. Follows the iOS app's graphite palette (DesignSystem/Tokens.swift
+  on the app's main branch): ink and paper, no hue. Colour appears only as the
+  job-stage dots. The filled button inverts with light/dark, as in the app.
 */
 .home {
   --bg: #f2f2f7;
   --card: #fff;
-  --ink: #0f0f17;
+  --ink: #1c1c1e;
+  --on-ink: #fff;
   --muted: #62626b;
   --line: #d1d1d6;
-  --accent: #5548ad;
-  --accent-text: #5548ad;
   --r2: clamp(270px, 33vh, 300px);
   --r1: calc(var(--r2) * 0.68);
 
@@ -25,10 +24,10 @@
   .home {
     --bg: #000;
     --card: #1c1c1e;
-    --ink: #fff;
+    --ink: #f2f2f7;
+    --on-ink: #1c1c1e;
     --muted: #98989f;
     --line: #38383a;
-    --accent-text: #9e8ff5;
   }
 }
 
@@ -172,7 +171,7 @@
 }
 
 .app-icon {
-  border-radius: 18px;
+  border-radius: 22.5%;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
 }
 
@@ -182,8 +181,8 @@
   min-height: 3rem;
   padding: 0 1.5rem;
   border-radius: 0.75rem;
-  background: var(--accent);
-  color: #fff !important;
+  background: var(--ink);
+  color: var(--on-ink) !important;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
@@ -207,13 +206,13 @@
   display: contents;
 }
 
-/* Each point is styled like a ticket row in the app: card, stage-colour bar. */
+/* Each point is a plain card, like a row in the app. */
 .ring span {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.5rem;
-  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  padding: 0.375rem 0.75rem;
   border-radius: 10px;
   background: var(--card);
   font-size: 0.875rem;
@@ -221,13 +220,7 @@
   line-height: 1.25;
 }
 
-.bar {
-  flex: none;
-  align-self: stretch;
-  width: 3px;
-  border-radius: 2px;
-}
-
+/* Status colours are dots only, as in the app. */
 .stages {
   display: inline-flex;
   flex: none;
@@ -319,9 +312,7 @@
     position: absolute;
     translate: -50% -50%;
     min-height: 0;
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.06),
-      0 6px 16px rgb(0 0 0 / 0.06);
+    border: 1px solid var(--line);
     white-space: nowrap;
     animation: spin var(--t) linear infinite reverse;
   }
@@ -350,10 +341,10 @@
     position: relative;
     display: block;
     padding: 10px 10px 8px;
-    border-radius: 14px;
+    border-radius: 12px;
     background: #fff;
     box-shadow: 0 14px 40px rgb(0 0 0 / 0.16);
-    color: #0f0f17;
+    color: #1c1c1e;
   }
 
   .qr img {
@@ -372,7 +363,7 @@
     content: '';
     position: absolute;
     inset: -11px;
-    --c: linear-gradient(var(--accent-text) 0 0);
+    --c: linear-gradient(var(--ink) 0 0);
     background:
       var(--c) top left / 20px 2px,
       var(--c) top left / 2px 20px,
@@ -425,16 +416,6 @@
   padding: 3rem 1.5rem;
 }
 
-/* Section header, as on the app's cards ("DEVICE & ISSUE"). */
-.eyebrow {
-  margin-bottom: 0.625rem;
-  color: var(--accent-text) !important;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .underdog h2 {
   font-family: var(--font-inter), sans-serif;
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -451,7 +432,7 @@
 }
 
 .underdog > p a {
-  color: var(--accent-text);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -464,7 +445,7 @@
 
 .reviews li {
   padding: 1.25rem;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--card);
 }
 
@@ -481,7 +462,7 @@
 
 .reviews .stars {
   margin-bottom: 0.5rem;
-  color: var(--accent-text);
+  color: var(--ink);
   font-size: 0.75rem;
   letter-spacing: 0.15em;
 }

@@ -36,14 +36,15 @@ const outerRing = [
   'Tax & VAT',
 ]
 
-// The app's six job-stage colours (AppTheme.status* in the iOS repo).
+// The app's six job-stage colours (AppTheme.status* in the iOS app's
+// DesignSystem/Tokens.swift).
 const stageColours = [
-  '#4078d9',
-  '#e69426',
-  '#8f59c2',
-  '#d9a621',
-  '#38b36b',
-  '#999499',
+  '#547abd',
+  '#d1944d',
+  '#80619e',
+  '#c7a34d',
+  '#4f9e73',
+  '#949499',
 ]
 
 // Real App Store reviews, quoted in full and unedited.
@@ -105,13 +106,7 @@ function Ring({
                   <b key={c} style={{ background: c }} />
                 ))}
               </i>
-            ) : (
-              <i
-                className="bar"
-                aria-hidden="true"
-                style={{ background: stageColours[(i + items.length) % 6] }}
-              />
-            )}
+            ) : null}
             {item}
           </span>
         </li>
@@ -125,7 +120,7 @@ export default function Home() {
     <div className="home">
       <header className="home-header">
         <span className="wordmark">
-          <img src="/icon-192.png" alt="" width={28} height={28} />
+          <img src="/app-icon.png" alt="" width={28} height={28} />
           PhoneRepairPOS
         </span>
         <nav>
@@ -159,7 +154,7 @@ export default function Home() {
               </div>
               <img
                 className="app-icon"
-                src="/icon-192.png"
+                src="/app-icon.png"
                 alt=""
                 width={76}
                 height={76}
@@ -172,7 +167,6 @@ export default function Home() {
         </section>
 
         <section className="underdog">
-          <p className="eyebrow">Independent and free</p>
           <h2>One developer. No monthly bill.</h2>
           <p>
             The big repair-shop suites charge every month. PhoneRepairPOS is the
