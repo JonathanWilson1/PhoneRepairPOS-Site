@@ -11,12 +11,12 @@ const CAMERA_Z = 1600
 const RAD = Math.PI / 180
 
 /*
-  The 3D hero: a greyscale globe whose land is built from QR-code blocks.
-  Africa is one QR code in the shape of the continent: the real, square App
-  Store code sits in the middle of it and the rest of the land is filled with
-  modules on the same grid. The countries where the app is in use glow, and
-  traces join them. The globe holds Africa square-on so it can be scanned,
-  then takes a turn. The feature labels orbit it on two tilted rings.
+  The 3D hero: a greyscale globe whose continents are QR codes. Each continent
+  is one code in the shape of its land: the real, square App Store code sits
+  in the middle and the rest of the land is filled with modules on the same
+  grid. The countries where the app is in use glow, and traces join them. The
+  globe turns from continent to continent and holds each one square-on so it
+  can be scanned. The feature labels orbit it on two tilted rings.
 
   The labels stay ordinary HTML, moved each frame to follow the rings, so the
   text is crisp and readable by screen readers.
@@ -139,9 +139,9 @@ function start(
     }
   })
 
-  // Land. Away from Africa, every cell of the land grid is a square block,
+  // Land. Away from the continents' codes, every cell of the land grid is a square block,
   // switched on or off and given one of two greys by the bits of the QR code.
-  // A code cannot be read off a curved surface, so Africa's grid is laid out
+  // A code cannot be read off a curved surface, so each continent's grid is laid out
   // to be exactly flat at the moment it faces the visitor: every corner sits
   // where a straight line from the camera meets the sphere.
   const STEP = 2
@@ -157,11 +157,18 @@ function start(
     const column = Math.round((lon + 180) / step) * step - 180
     return landKeys.has(`${column >= 180 ? -180 : column},${row}`)
   }
-  const CONTINENTS: [number, number][] = [[21, 5]] // Africa
+  const CONTINENTS: [number, number][] = [
+    [-100, 45], // North America
+    [-58, -12], // South America
+    [21, 5], // Africa
+    [95, 45], // Asia
+    [134, -25], // Australia
+  ]
+  const AFRICA = 2
   const QUIET = 1
   const cell = 0.021 // one module on screen, in globe radii
   const HALF = (cell * (QR.length + QUIET * 2)) / 2
-  // Africa only: Europe and Arabia would blur its outline.
+  // Europe and Arabia would blur Africa's outline, so they stay out of it.
   const inAfrica = (lon: number, lat: number) =>
     lon > -19 &&
     lon < 52 &&
@@ -170,6 +177,22 @@ function start(
     !(lat > 35.9 && lon < 0) &&
     !(lat > 33 && lon > 20) &&
     !(lat > 12.5 && lon > 32.5 + (30 - lat) * 0.63)
+  // Which continent's code a piece of land belongs to: the nearest one, if it
+  // is near enough to sit on that code's grid. -1 is land left as plain blocks.
+  const centres = CONTINENTS.map(([lon, lat]) => at(lon, lat))
+  function owner(lon: number, lat: number) {
+    const point = at(lon, lat)
+    let best = -1
+    let nearest = 0.55
+    centres.forEach((centre, index) => {
+      const closeness = point.dot(centre)
+      if (closeness > nearest) {
+        nearest = closeness
+        best = index
+      }
+    })
+    return best === AFRICA && !inAfrica(lon, lat) ? -1 : best
+  }
   const distance = CAMERA_Z / globeRadius
   const up = new THREE.Vector3(0, 1, 0)
   const strong: number[] = []
@@ -189,7 +212,7 @@ function start(
       ...c.toArray(),
       ...d.toArray(),
     )
-  const codes = CONTINENTS.map(([lon, lat]) => {
+  const codes = CONTINENTS.map(([lon, lat], continent) => {
     const normal = at(lon, lat)
     const east = new THREE.Vector3().crossVectors(up, normal).normalize()
     const north = new THREE.Vector3().crossVectors(normal, east)
@@ -230,7 +253,7 @@ function start(
           const lon =
             ((Math.atan2(centre.z, -centre.x) / RAD + 360) % 360) - 180
           const lat = Math.asin(centre.y / 1.004) / RAD
-          if (!inAfrica(lon, lat) || !isLand(lon, lat)) continue
+          if (!isLand(lon, lat) || owner(lon, lat) !== continent) continue
           if ((((x * 73856093) ^ (y * 19349663)) >>> 0) % 100 >= 55) continue
         }
         quad(
@@ -265,7 +288,7 @@ function start(
     const lat = LAND[i + 1]
     const centre = at(lon, lat)
     // Leave each code, and a margin round it, clear.
-    if (inAfrica(lon, lat)) continue
+    if (owner(lon, lat) !== -1) continue
     const row = (lat + 56) / STEP
     const column = Math.round((lon + 180) / lonStep(lat))
     const bits = QR[(row * 7 + column * 3) % QR.length]
@@ -281,7 +304,6 @@ function start(
       at(lon + w, lat - h, 1.004),
     )
   }
-  const spin = new THREE.Quaternion()
   const landCodeMaterial = new THREE.MeshBasicMaterial()
   const seaCodeMaterial = new THREE.MeshBasicMaterial()
   for (const [tiles, material] of [
@@ -377,14 +399,17 @@ function start(
 
     world.rotation.y += (pointerX * 0.04 - world.rotation.y) * 0.05
     world.rotation.x += (pointerY * 0.03 - world.rotation.x) * 0.05
-    // The globe holds the code square-on to the visitor, because a code is
-    // only readable near that position, then takes one full turn and comes
-    // back to it.
-    const beat = time / 10
-    const moving = Math.max(0, ((beat % 1) - 0.7) / 0.3)
+    // The globe turns one continent at a time and holds its code square-on
+    // to the visitor, because a code is only readable near that position.
+    const beat = time / 5
+    const moving = Math.max(0, ((beat % 1) - 0.72) / 0.28)
     const eased = moving * moving * (3 - 2 * moving)
-    spin.setFromAxisAngle(up, eased * Math.PI * 2)
-    globe.quaternion.copy(codes[0].facing).multiply(spin)
+    const index = (Math.floor(beat) + AFRICA) % codes.length
+    globe.quaternion.slerpQuaternions(
+      codes[index].facing,
+      codes[(index + 1) % codes.length].facing,
+      eased,
+    )
     world.updateMatrixWorld()
 
     // Glows pulse, and fade out as they turn to the far side.
