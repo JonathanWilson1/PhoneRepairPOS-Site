@@ -2,6 +2,7 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { AppStoreButton } from '@/components/AppStoreButton'
+import { Orbit3D } from '@/components/Orbit3D'
 import { APP_STORE_URL } from '@/lib/appStore'
 
 import './home.css'
@@ -138,6 +139,7 @@ export default function Home() {
           </p>
 
           <div className="orbit">
+            <Orbit3D />
             <div className="rings">
               <Ring items={innerRing} className="ring-inner" />
               <Ring items={outerRing} className="ring-outer" offset={30} />

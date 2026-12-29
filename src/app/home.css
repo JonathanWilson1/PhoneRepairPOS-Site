@@ -386,6 +386,59 @@
   }
 }
 
+/*
+  The three.js scene (components/Orbit3D.tsx). Hidden until it is running; once
+  it is, it takes over from the CSS rings above and moves the labels itself.
+*/
+.orbit-canvas {
+  display: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .orbit-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: min(100vw, 1600px);
+    height: calc(100% + 14rem);
+    translate: -50% -50%;
+    opacity: 0;
+    transition: opacity 1.2s;
+    pointer-events: none;
+  }
+
+  .is-3d .orbit-canvas {
+    opacity: 1;
+  }
+
+  .hero:has(.is-3d)::before,
+  .is-3d .rings::before {
+    display: none;
+  }
+
+  .is-3d .ring {
+    width: 0;
+    height: 0;
+    margin: 0;
+    border: 0;
+    animation: none;
+  }
+
+  .is-3d .ring li {
+    will-change: transform;
+  }
+
+  .is-3d .ring span {
+    animation: none;
+  }
+
+  .hero h1,
+  .hero .lede {
+    z-index: 1;
+  }
+}
+
 @keyframes spin {
   to {
     rotate: 360deg;
