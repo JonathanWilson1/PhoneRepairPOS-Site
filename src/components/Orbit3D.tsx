@@ -231,6 +231,15 @@ function start(
     // round it: the real code sits in the middle of the continent, and the
     // rest of the land is filled with modules on the same grid.
     const size = QR.length
+    const onLand = (x: number, y: number) => {
+      const u = (x - size / 2) * cell
+      const v = (size / 2 - y) * cell
+      if (u * u + v * v > 0.8) return false
+      const centre = place(u + cell / 2, v - cell / 2)
+      const lon = ((Math.atan2(centre.z, -centre.x) / RAD + 360) % 360) - 180
+      const lat = Math.asin(centre.y / 1.004) / RAD
+      return isLand(lon, lat) && owner(lon, lat) === continent
+    }
     const reach = Math.ceil(0.9 / cell)
     for (let y = -reach; y < size + reach; y++) {
       for (let x = -reach; x < size + reach; x++) {
@@ -249,12 +258,17 @@ function start(
           ) {
             continue
           }
-          const centre = place(u + cell / 2, v - cell / 2)
-          const lon =
-            ((Math.atan2(centre.z, -centre.x) / RAD + 360) % 360) - 180
-          const lat = Math.asin(centre.y / 1.004) / RAD
-          if (!isLand(lon, lat) || owner(lon, lat) !== continent) continue
-          if ((((x * 73856093) ^ (y * 19349663)) >>> 0) % 100 >= 55) continue
+          if (!onLand(x, y)) continue
+          // The coastline is always drawn, so the outline reads as a map;
+          // inland, the modules come and go like the bits of a code.
+          const coast =
+            !onLand(x - 1, y) ||
+            !onLand(x + 1, y) ||
+            !onLand(x, y - 1) ||
+            !onLand(x, y + 1)
+          if (!coast && (((x * 73856093) ^ (y * 19349663)) >>> 0) % 100 >= 62) {
+            continue
+          }
         }
         quad(
           strong,
