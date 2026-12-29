@@ -1,0 +1,508 @@
+/*
+  Homepage only. Colours, radii and type follow the iOS app (AppTheme.swift):
+  grouped-background surfaces, one indigo accent, the six job-stage colours.
+  Follows the visitor's light/dark setting like the app does.
+*/
+.home {
+  --bg: #f2f2f7;
+  --card: #fff;
+  --ink: #0f0f17;
+  --muted: #62626b;
+  --line: #d1d1d6;
+  --accent: #5548ad;
+  --accent-text: #5548ad;
+  --r2: clamp(270px, 33vh, 300px);
+  --r1: calc(var(--r2) * 0.68);
+
+  flex: 1 1 auto;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .home {
+    --bg: #000;
+    --card: #1c1c1e;
+    --ink: #fff;
+    --muted: #98989f;
+    --line: #38383a;
+    --accent-text: #9e8ff5;
+  }
+}
+
+.home a {
+  color: inherit;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+.home-header nav {
+  display: flex;
+  gap: 1rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.home-header nav a:hover,
+.home-languages a:hover {
+  color: var(--ink);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wordmark img {
+  border-radius: 7px;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  padding: 1rem 1.5rem 3rem;
+  text-align: center;
+}
+
+/* Dotted paper, fading out from the centre of the orbit. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(closest-side at 50% 60%, #000 30%, transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero h1 {
+  max-width: 20ch;
+  margin: 0 auto;
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 0.875rem auto 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/*
+  Small screens and touch devices: a QR code is no use on the phone it would
+  be scanned with, so the centre is the App Store button and the main points
+  are a plain two-column list underneath. Two dashed rings turn behind it.
+*/
+.orbit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.core {
+  position: relative;
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 3.25rem 0 3.75rem;
+}
+
+.core::before,
+.core::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 17rem;
+  height: 17rem;
+  margin: -8.5rem;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
+  animation: spin 80s linear infinite;
+  pointer-events: none;
+}
+
+.core::after {
+  width: 26rem;
+  height: 26rem;
+  margin: -13rem;
+  animation-duration: 120s;
+  animation-direction: reverse;
+}
+
+.core > * {
+  position: relative;
+  z-index: 1;
+}
+
+.qr {
+  display: none;
+}
+
+.app-icon {
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: #fff !important;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.store-button:hover {
+  transform: translateY(-1px);
+}
+
+.rings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 24rem;
+  text-align: left;
+}
+
+.ring {
+  display: contents;
+}
+
+/* Each point is styled like a ticket row in the app: card, stage-colour bar. */
+.ring span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bar {
+  flex: none;
+  align-self: stretch;
+  width: 3px;
+  border-radius: 2px;
+}
+
+.stages {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.stages b {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  /* Two words per column is tight: let the long stage label span the row. */
+  .rings li:has(.stages) {
+    grid-column: 1 / -1;
+  }
+}
+
+/*
+  Desktop with a mouse: the QR code sits in the centre and the main points
+  orbit it on two rings. Each ring turns as a whole and each label turns back
+  by the same amount, so the text stays upright. A dotted ring between them
+  turns the other way.
+*/
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .orbit {
+    position: relative;
+    display: block;
+    width: calc(var(--r2) * 2 + 11rem);
+    height: calc(var(--r2) * 2 + 2.5rem);
+    margin: 1.25rem auto 0;
+  }
+
+  .rings {
+    display: block;
+    max-width: none;
+    text-align: center;
+  }
+
+  .hero h1 {
+    max-width: none;
+  }
+
+  .rings::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    --r: calc((var(--r1) + var(--r2)) / 2);
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    margin: calc(var(--r) * -1);
+    border: 2px dotted var(--line);
+    border-radius: 50%;
+    animation: spin 160s linear infinite reverse;
+  }
+
+  .ring {
+    --t: 90s;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    margin: calc(var(--r) * -1);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    animation: spin var(--t) linear infinite;
+  }
+
+  .ring-inner {
+    --r: var(--r1);
+  }
+
+  .ring-outer {
+    --r: var(--r2);
+  }
+
+  .ring li {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1));
+  }
+
+  .ring span {
+    position: absolute;
+    translate: -50% -50%;
+    min-height: 0;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 6px 16px rgb(0 0 0 / 0.06);
+    white-space: nowrap;
+    animation: spin var(--t) linear infinite reverse;
+  }
+
+  .orbit:hover .ring,
+  .orbit:hover .ring span {
+    animation-play-state: paused;
+  }
+
+  .core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    gap: 0.625rem;
+    padding: 0;
+  }
+
+  .core::before,
+  .core::after,
+  .app-icon {
+    display: none;
+  }
+
+  .qr {
+    position: relative;
+    display: block;
+    padding: 10px 10px 8px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 14px 40px rgb(0 0 0 / 0.16);
+    color: #0f0f17;
+  }
+
+  .qr img {
+    display: block;
+  }
+
+  .qr p {
+    margin-top: 4px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* Viewfinder corners that breathe around the code. */
+  .qr::before {
+    content: '';
+    position: absolute;
+    inset: -11px;
+    --c: linear-gradient(var(--accent-text) 0 0);
+    background:
+      var(--c) top left / 20px 2px,
+      var(--c) top left / 2px 20px,
+      var(--c) top right / 20px 2px,
+      var(--c) top right / 2px 20px,
+      var(--c) bottom left / 20px 2px,
+      var(--c) bottom left / 2px 20px,
+      var(--c) bottom right / 20px 2px,
+      var(--c) bottom right / 2px 20px;
+    background-repeat: no-repeat;
+    animation: breathe 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .store-button {
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: 0.625rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    scale: 1.05;
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Underdog + reviews */
+
+.underdog {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* Section header, as on the app's cards ("DEVICE & ISSUE"). */
+.eyebrow {
+  margin-bottom: 0.625rem;
+  color: var(--accent-text) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.underdog h2 {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.underdog > p {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.underdog > p a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reviews {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.reviews li {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+@media (min-width: 768px) {
+  .reviews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.reviews blockquote p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.reviews .stars {
+  margin-bottom: 0.5rem;
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+}
+
+.reviews footer {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.underdog > .reviews-source {
+  margin-top: 2rem;
+  font-size: 0.8125rem;
+}
+
+.home-languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding: 0 1.5rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}

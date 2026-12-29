@@ -8,6 +8,7 @@ import { Providers } from '@/app/providers'
 import { Analytics } from '@/components/Analytics'
 import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
+import { APP_STORE_URL } from '@/lib/appStore'
 
 import '@/styles/tailwind.css'
 
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     template: '%s — PhoneRepairPOS',
   },
   description:
-    'Free cell phone repair POS — no monthly fee, no subscription. Track repair tickets, message customers, and record payments on iPhone or iPad. Works offline.',
+    'Free cell phone repair POS for iPhone and iPad, with no monthly fee. Repair tickets, payments, receipt printing and SMS or WhatsApp customer updates. Works offline, in 16 languages.',
   keywords: [
     'cell phone repair POS',
     'cell phone repair POS system',
@@ -98,85 +99,15 @@ const structuredData = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'iOS',
       description:
-        'The free point-of-sale app designed specifically for cell phone repair shops. Available on iPhone and iPad. Manage jobs, track repairs, message customers, and get paid faster.',
+        'The free point-of-sale app for cell phone repair shops, on iPhone and iPad. Colour-coded repair tickets, payments, receipt printing and SMS or WhatsApp customer updates. Works offline, in 16 languages.',
       url: 'https://phonerepairpos.app',
-      installUrl:
-        'https://apps.apple.com/app/phone-repair-pos/id6759859240',
+      installUrl: APP_STORE_URL,
       offers: {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
       },
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is PhoneRepairPOS?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'PhoneRepairPOS is a free app for iPhone and iPad that replaces paper tickets, spreadsheets, and sticky notes with a simple digital system for managing phone repairs. Create tickets, track repair status, record payments, and keep customer records — all from your pocket or counter.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who is PhoneRepairPOS for?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'It is built for phone repair shop owners and technicians — whether you are a solo repairer working from a market stall or a multi-staff high street shop. If you fix phones and need a better way to manage jobs, it is for you.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Does PhoneRepairPOS work offline?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. No internet connection is required to create tickets, update statuses, or record payments — the app works fully offline and stores your data on your device. When you are back online, your data syncs to your secure cloud account so it is backed up and available on your other devices.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What devices does PhoneRepairPOS support?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'PhoneRepairPOS runs on both iPhone and iPad. On iPad you get a full dashboard view designed for the counter. On iPhone you get the same features in your pocket — perfect for mobile repair techs or checking on jobs away from the shop.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How much does PhoneRepairPOS cost?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'PhoneRepairPOS is free to download from the App Store. Download it and start using it straight away — no sign-up, no credit card, no trial period.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How does PhoneRepairPOS compare to RepairDesk, RepairShopr, or CellStore?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'RepairDesk ($149/month), RepairShopr, and CellStore ($39/month) are subscription platforms with features like multi-location support and accounting integrations. PhoneRepairPOS is free and focuses on the core repair workflow — tickets, status tracking, customer messaging, and payments — which is everything a solo tech or small cell phone repair shop needs without the monthly bill.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Is my customer data private and secure?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Your repair records are stored on your device and synced to our secure cloud database hosted on Google Cloud Platform. We never sell your data, never share it for advertising, and only access it to operate the service or fix a fault you report. We collect anonymous usage and crash analytics to improve the app — these contain no customer names, numbers, or repair details. Full details are in our privacy policy.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I get started with PhoneRepairPOS?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Download PhoneRepairPOS from the App Store, open it on your iPhone or iPad, and create your first ticket. There is no account to set up and no configuration needed. You will be managing repairs in under a minute.',
-          },
-        },
-      ],
     },
   ],
 }
