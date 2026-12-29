@@ -120,7 +120,8 @@ export default function Home() {
             </ul>
             <div className="get">
               <p className="try">
-                Try it: tap a ticket. This is a demo, nothing is saved or sent.
+                Try it: tap a ticket. These are real screens from the app;
+                nothing is saved or sent.
               </p>
               <div className="qr">
                 <img

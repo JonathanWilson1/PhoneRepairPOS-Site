@@ -215,7 +215,7 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .demo {
+  .demo-wrap {
     grid-column: 2;
     grid-row: 1;
   }
@@ -246,16 +246,18 @@
   The phone. The app is dark whatever the page is, as in its App Store
   screenshots, so these colours are fixed.
 */
-.demo {
-  --d-bg: #000;
-  --d-card: #1c1c1e;
-  --d-ink: #f2f2f7;
-  --d-muted: #98989f;
-  --d-line: #2c2c2e;
+.demo-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 19rem;
+  max-width: 100%;
+}
 
-  width: min(19rem, 100%);
-  padding: 0.625rem;
-  border-radius: 2.75rem;
+.demo {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 3rem;
   background: #2a2a2d;
   box-shadow:
     0 0 0 1px #48484a,
@@ -265,446 +267,73 @@
 
 .demo-screen {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 37rem;
   overflow: hidden;
-  border-radius: 2.2rem;
-  background: var(--d-bg);
-  color: var(--d-ink);
-  text-align: left;
-  font-size: 0.8125rem;
-  line-height: 1.35;
+  aspect-ratio: 440 / 956;
+  border-radius: 2.5rem;
+  background: #000;
 }
 
-.demo button,
-.demo input {
+.demo-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: slide 0.2s ease-out both;
+}
+
+.demo-spot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.demo-spot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* A tap on a dead part of the screen shows where the live parts are. */
+.is-hint .demo-spot:not(.is-wide) {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+}
+
+.demo-reset {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
   font: inherit;
-  color: inherit;
-}
-
-.demo button {
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
-.demo small {
-  color: var(--d-muted);
-  font-size: 0.6875rem;
-}
-
-.demo-status {
-  display: flex;
-  align-items: center;
-  padding: 0.75rem 1.5rem 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.demo-status i {
-  width: 5rem;
-  height: 1.4rem;
-  margin-left: 2.4rem;
-  border-radius: 1rem;
-  background: #111;
-  box-shadow: 0 0 0 1px #1c1c1e;
-}
-
-.demo-view {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-  animation: slide 0.28s ease-out both;
-}
-
-.demo-title {
-  display: grid;
-  justify-items: center;
-  padding: 0.5rem 0 0.75rem;
-}
-
-.demo-bar {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
-  align-items: center;
-  justify-items: center;
-  min-height: 2.75rem;
-  padding: 0.25rem 0.75rem 0.5rem;
-}
-
-.demo-bar > span {
-  width: 2.5rem;
-}
-
-.demo-bar > button:first-child {
-  width: 2rem;
-  height: 2rem;
-  padding: 0 0 0.2rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--d-card);
-  font-size: 1.25rem;
-  line-height: 1;
-}
-
-.demo-create {
-  padding: 0.375rem 0.75rem;
-  border: 0;
-  border-radius: 1rem;
-  background: var(--d-card);
-  font-weight: 600;
-}
-
-.demo-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0 0.75rem 1rem;
-  scrollbar-width: none;
-}
-
-.demo-scroll h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin: 0.75rem 0.5rem 0.375rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.demo-scroll h3 span {
-  color: var(--d-muted);
-  font-weight: 400;
-}
-
-.demo-scroll ul {
-  margin: 0;
-  padding: 0;
-  border-radius: 0.875rem;
-  background: var(--d-card);
-  list-style: none;
-}
-
-.demo-scroll li + li {
-  border-top: 1px solid var(--d-line);
-}
-
-.demo-scroll li button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.125rem;
-  width: 100%;
-  padding: 0.625rem 0.75rem;
-  border: 0;
-  background: none;
-  text-align: left;
-}
-
-.demo-scroll li button span {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.demo-scroll li small:first-child {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.demo-scroll li button:hover,
-.demo-scroll li button:focus-visible {
-  background: #2c2c2e;
-  border-radius: 0.875rem;
-  outline: none;
-}
-
-.demo-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.375rem;
-  margin-top: 0.625rem;
-  padding: 0.75rem;
-  border-radius: 0.875rem;
-  background: var(--d-card);
-}
-
-.demo-card p {
-  margin: 0;
-}
-
-.demo-name {
-  font-size: 1.0625rem;
-}
-
-.demo-label {
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.demo-track {
-  display: flex;
-  justify-content: space-between;
-  margin: 0 0 0.375rem;
-  padding: 0;
-  list-style: none;
-}
-
-.demo-track li {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-}
-
-.demo-track li + li::before {
-  content: '';
-  position: absolute;
-  top: 1.125rem;
-  right: calc(50% + 0.625rem);
-  width: calc(100% - 1.25rem);
-  height: 2px;
-  background: var(--d-line);
-}
-
-.demo-track li + li:has(.is-done)::before {
-  background: var(--d-muted);
-}
-
-.demo-track button {
-  width: 100%;
-  display: grid;
-  gap: 0.25rem;
-  justify-items: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--d-muted);
-  font-size: 0.5rem;
-}
-
-.demo-track b {
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 2px solid var(--d-line);
-  border-radius: 50%;
-  transition:
-    background 0.25s,
-    border-color 0.25s,
-    scale 0.25s;
-}
-
-.demo-track .is-done b {
-  border-color: var(--stage);
-  background: color-mix(in srgb, var(--stage) 35%, transparent);
-}
-
-.demo-track [aria-pressed='true'] {
-  color: var(--d-ink);
-}
-
-.demo-track [aria-pressed='true'] b {
-  background: var(--stage);
-  scale: 1.15;
-}
-
-.demo-primary,
-.demo-secondary {
-  min-height: 2.25rem;
-  padding: 0 0.875rem;
-  border: 0;
-  border-radius: 0.625rem;
-  font-weight: 600;
-}
-
-.demo-primary {
-  background: var(--d-ink);
-  color: #1c1c1e !important;
-}
-
-.demo-secondary {
-  background: #2c2c2e;
-}
-
-/* The app's move-on button is a quiet grey, not the white of a main action. */
-.demo-card > .demo-primary {
-  background: #636366;
-  color: var(--d-ink) !important;
-}
-
-.demo-wide {
-  width: 100%;
-  margin-top: 0.625rem;
-}
-
-.demo-dock {
-  display: grid;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem 1rem;
-}
-
-.demo-dock p {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-}
-
-.demo-dock p span {
-  padding: 0.3rem 0.625rem;
-  border-radius: 1rem;
-  background: #3a3a3c;
-  font-size: 0.6875rem;
-  font-weight: 600;
-}
-
-.demo-dock p b {
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0.5rem solid var(--d-card);
-  border-radius: 50%;
-}
-
-.demo-dock div {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.demo-search {
-  flex: 1;
-  padding: 0.5rem 0.875rem;
-  border-radius: 1.25rem;
-  background: var(--d-card);
-  color: var(--d-muted);
-}
-
-.demo-dock button {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--d-card);
-}
-
-.demo-dock svg {
-  width: 1.125rem;
-  height: 1.125rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.demo-label {
-  display: flex;
-  justify-content: space-between;
-}
-
-.demo-pay {
-  grid-template-columns: 1fr auto;
-  align-items: center;
-}
-
-.demo-pay span {
-  display: grid;
-}
-
-.demo-pay strong {
-  font-size: 1.0625rem;
-}
-
-.demo-pay em {
-  color: #4f9e73;
-  font-style: normal;
-  font-weight: 600;
-}
-
-.demo-done,
-.demo-empty {
-  margin: 0;
-  color: var(--d-muted);
-  text-align: center;
-}
-
-.demo-empty {
-  padding: 3rem 0;
-}
-
-.demo-field {
-  display: grid;
-  gap: 0.375rem;
-  margin-top: 0.875rem;
-}
-
-.demo-field small {
-  margin-left: 0.5rem;
-}
-
-.demo-field input {
-  width: 100%;
-  padding: 0.625rem 0.75rem;
-  border: 0;
-  border-radius: 0.875rem;
-  background: var(--d-card);
-  /* 16px stops iOS zooming the page when the field is focused. */
-  font-size: 1rem;
-}
-
-.demo-field input:focus {
-  outline: 2px solid #547abd;
-}
-
-.demo-sheet {
-  position: absolute;
-  inset: auto 0.5rem 0.5rem;
-  display: grid;
-  gap: 0.5rem;
-  padding: 1rem 0.875rem;
-  border-radius: 1.25rem;
-  background: #2c2c2e;
-  box-shadow: 0 0 0 100rem rgb(0 0 0 / 0.5);
-  text-align: center;
-  animation: sheet 0.25s ease-out both;
-}
-
-.demo-sheet p {
-  margin: 0;
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.75rem;
-  background: #3a3a3c;
-  text-align: left;
-}
-
-.demo-cancel {
-  border: 0;
-  background: none;
-  color: var(--d-muted) !important;
+.demo-reset:disabled {
+  visibility: hidden;
 }
 
 .demo-toast {
   position: absolute;
-  inset: auto 0 4.5rem;
-  width: fit-content;
-  max-width: 85%;
-  margin: 0 auto;
-  padding: 0.5rem 0.875rem;
-  border-radius: 1rem;
+  right: 0.75rem;
+  bottom: 1rem;
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
   background: #f2f2f7;
   color: #1c1c1e;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-align: center;
   pointer-events: none;
-  transition:
-    opacity 0.2s,
-    translate 0.2s;
 }
 
 .demo-toast:empty {
-  opacity: 0;
-  translate: 0 0.5rem;
+  display: none;
 }
 
 @keyframes rise {
@@ -716,14 +345,7 @@
 
 @keyframes slide {
   from {
-    opacity: 0;
-    translate: 0.75rem 0;
-  }
-}
-
-@keyframes sheet {
-  from {
-    translate: 0 100%;
+    opacity: 0.4;
   }
 }
 
