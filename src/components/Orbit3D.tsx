@@ -26,7 +26,7 @@ const RAD = Math.PI / 180
 */
 function start(
   THREE: Three,
-  { LAND, USERS }: GlobeData,
+  { LAND, USERS, QR }: GlobeData,
   canvas: HTMLCanvasElement,
   orbit: HTMLElement,
 ) {
@@ -155,6 +155,63 @@ function start(
     }
   })
 
+  // The QR code, laid over the side of the globe that faces the visitor. It
+  // does not turn with the globe: every corner is placed where a straight line
+  // from the camera meets the sphere, so on screen it is an exact, flat square
+  // grid however the world moves underneath, and a phone can always read it.
+  // A dim plate under it keeps land and glows from confusing a scanner.
+  const QUIET = 2
+  const cells = QR.length + QUIET * 2
+  const cell = (globeRadius * 1.32) / cells
+  function onGlobe(sx: number, sy: number, radius: number) {
+    const a = sx * sx + sy * sy + CAMERA_Z * CAMERA_Z
+    const c = CAMERA_Z * CAMERA_Z - radius * radius
+    const t = (CAMERA_Z * CAMERA_Z - Math.sqrt(CAMERA_Z ** 4 - a * c)) / a
+    return [sx * t, sy * t, CAMERA_Z * (1 - t)]
+  }
+  function tiles(radius: number, filled: (x: number, y: number) => boolean) {
+    const positions: number[] = []
+    for (let y = 0; y < cells; y++) {
+      for (let x = 0; x < cells; x++) {
+        if (!filled(x, y)) continue
+        const left = (x - cells / 2) * cell
+        const top = (cells / 2 - y) * cell
+        const a = onGlobe(left, top, radius)
+        const b = onGlobe(left + cell, top, radius)
+        const c = onGlobe(left, top - cell, radius)
+        const d = onGlobe(left + cell, top - cell, radius)
+        positions.push(...a, ...c, ...b, ...b, ...c, ...d)
+      }
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(positions, 3),
+    )
+    return geometry
+  }
+  const plateMaterial = new THREE.MeshBasicMaterial({
+    transparent: true,
+    opacity: 0.86,
+    depthTest: false,
+  })
+  const plate = new THREE.Mesh(
+    tiles(globeRadius * 1.012, () => true),
+    plateMaterial,
+  )
+  plate.renderOrder = 10
+  // Transparent only so that it is drawn after the plate, not under it.
+  const codeMaterial = new THREE.MeshBasicMaterial({
+    transparent: true,
+    depthTest: false,
+  })
+  const code = new THREE.Mesh(
+    tiles(globeRadius * 1.016, (x, y) => QR[y - QUIET]?.[x - QUIET] === '1'),
+    codeMaterial,
+  )
+  code.renderOrder = 11
+  scene.add(plate, code)
+
   // The two label rings share one tilted plane, with the outer labels offset
   // so they sit between the inner ones and never pass over them.
   const circle = new THREE.BufferGeometry().setFromPoints(
@@ -191,6 +248,8 @@ function start(
     const css = getComputedStyle(orbit)
     const value = (name: string) => css.getPropertyValue(name).trim()
     bodyMaterial.color.set(value('--card'))
+    plateMaterial.color.set(value('--card'))
+    codeMaterial.color.set(value('--ink'))
     padMaterial.color.set(value('--muted'))
     traceMaterial.color.set(value('--muted'))
     ringMaterial.color.set(value('--line'))

@@ -412,6 +412,40 @@
     opacity: 1;
   }
 
+  /* In 3D the globe itself is the QR code, so the card goes and the hint and
+     the button sit under the globe. */
+  .orbit.is-3d {
+    margin-bottom: 4rem;
+  }
+
+  .is-3d .core {
+    top: auto;
+    bottom: -4rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    translate: -50% 0;
+    white-space: nowrap;
+    z-index: 3000;
+  }
+
+  .is-3d .qr p {
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+
+  .is-3d .qr {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--muted);
+  }
+
+  .is-3d .qr img,
+  .is-3d .qr::before {
+    display: none;
+  }
+
   .hero:has(.is-3d)::before,
   .is-3d .rings::before {
     display: none;
