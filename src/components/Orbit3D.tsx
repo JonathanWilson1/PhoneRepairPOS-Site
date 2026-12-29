@@ -11,14 +11,14 @@ const CAMERA_Z = 1600
 const RAD = Math.PI / 180
 
 /*
-  The 3D hero: a greyscale globe drawn like a circuit board. Land is a grid of
-  square pads, the countries where the app is in use glow, and traces routed
-  along lines of latitude and longitude join them, each carrying a pulse. The
-  feature labels orbit it on two tilted rings.
+  The 3D hero: a greyscale globe whose land is built from QR-code blocks.
+  Each continent carries its own complete App Store QR code, the countries
+  where the app is in use glow, and traces join them. The globe turns from
+  continent to continent and holds each one square-on so it can be scanned.
+  The feature labels orbit it on two tilted rings.
 
-  three.js draws only what sits BEHIND the QR code. The QR code and the labels
-  stay ordinary HTML (the labels are moved each frame to follow the rings), so
-  the code scans and the text is crisp and readable by screen readers.
+  The labels stay ordinary HTML, moved each frame to follow the rings, so the
+  text is crisp and readable by screen readers.
 
   It is an enhancement: three.js loads after first paint, on desktop only, and
   never with reduced motion. Until then (or if WebGL is missing) the CSS orbit
@@ -63,7 +63,6 @@ function start(
   }
 
   const axis = new THREE.Group()
-  axis.rotation.z = 0.2
   axis.scale.setScalar(globeRadius)
   world.add(axis)
   const globe = new THREE.Group()
@@ -74,23 +73,6 @@ function start(
   globe.add(
     new THREE.Mesh(new THREE.SphereGeometry(0.99, 64, 64), bodyMaterial),
   )
-
-  // Land: square pads on a latitude/longitude grid.
-  const pads: number[] = []
-  for (let i = 0; i < LAND.length; i += 2) {
-    if (Math.abs(LAND[i + 1]) < 30) continue // the QR codes cover this band
-    pads.push(...at(LAND[i], LAND[i + 1]).toArray())
-  }
-  const padGeometry = new THREE.BufferGeometry()
-  padGeometry.setAttribute(
-    'position',
-    new THREE.Float32BufferAttribute(pads, 3),
-  )
-  const padMaterial = new THREE.PointsMaterial({
-    size: 2.6,
-    sizeAttenuation: false,
-  })
-  globe.add(new THREE.Points(padGeometry, padMaterial))
 
   // Traces: each country joins the next one east of it, running along its own
   // latitude and then down the other's meridian, like a routed track.
@@ -156,44 +138,69 @@ function start(
     }
   })
 
-  // The surface of the globe is the QR code: six copies wrapped round the
-  // equator and turning with it. A code cannot be read off a curved edge, so
-  // each copy is laid out to be an exact flat grid at the moment it faces the
-  // visitor, and with six of them one is always coming round. The world map
-  // shows through as brightness: modules over land are full strength, modules
-  // over sea are dimmer, and both stay clear of the background.
+  // Land. Every cell of the land grid is a square block, switched on or off
+  // and given one of two greys by the bits of the QR code, so the continents
+  // read as QR pattern. On top of that each continent has one real, complete
+  // code. A code cannot be read off a curved edge, so each is laid out to be
+  // an exact flat grid at the moment it faces the visitor: every corner sits
+  // where a straight line from the camera meets the sphere. Inside a code,
+  // modules over land are full strength and modules over sea are dimmer.
+  const STEP = 2
   const landKeys = new Set<string>()
   for (let i = 0; i < LAND.length; i += 2) {
     landKeys.add(`${LAND[i]},${LAND[i + 1]}`)
   }
+  const lonStep = (lat: number) =>
+    STEP * Math.max(1, Math.round(1 / Math.cos(lat * RAD)))
   function isLand(lon: number, lat: number) {
-    const row = Math.round((lat + 57) / 3) * 3 - 57
-    const step = 3 * Math.max(1, Math.round(1 / Math.cos(row * RAD)))
+    const row = Math.round((lat + 56) / STEP) * STEP - 56
+    const step = lonStep(row)
     const column = Math.round((lon + 180) / step) * step - 180
-    return landKeys.has(`${column === 180 ? -180 : column},${row}`)
+    return landKeys.has(`${column >= 180 ? -180 : column},${row}`)
   }
-  const CODES = 6
+  const CONTINENTS: [number, number][] = [
+    [-100, 42], // North America
+    [-58, -14], // South America
+    [20, 6], // Africa
+    [92, 44], // Asia
+    [134, -25], // Australia
+  ]
   const QUIET = 2
-  const HALF = 0.56 // half the width of one code on screen, in globe radii
+  const HALF = 0.3 // half the width of one code on screen, in globe radii
   const cells = QR.length + QUIET * 2
   const cell = (HALF * 2) / cells
+  const distance = CAMERA_Z / globeRadius
   const up = new THREE.Vector3(0, 1, 0)
-  const landTiles: number[] = []
-  const seaTiles: number[] = []
-  for (let copy = 0; copy < CODES; copy++) {
-    const lon = -180 + (copy * 360) / CODES
-    const normal = at(lon, 0)
-    const east = new THREE.Vector3().crossVectors(up, normal)
+  const strong: number[] = []
+  const soft: number[] = []
+  const quad = (
+    into: number[],
+    a: import('three').Vector3,
+    b: import('three').Vector3,
+    c: import('three').Vector3,
+    d: import('three').Vector3,
+  ) =>
+    into.push(
+      ...a.toArray(),
+      ...c.toArray(),
+      ...b.toArray(),
+      ...b.toArray(),
+      ...c.toArray(),
+      ...d.toArray(),
+    )
+  const codes = CONTINENTS.map(([lon, lat]) => {
+    const normal = at(lon, lat)
+    const east = new THREE.Vector3().crossVectors(up, normal).normalize()
+    const north = new THREE.Vector3().crossVectors(normal, east)
     // Where the line from the camera through (u, v) meets the globe, worked
-    // out for a copy that faces the camera and then turned to this copy.
-    const distance = CAMERA_Z / globeRadius
+    // out for a code that faces the camera and then turned to this one.
     const place = (u: number, v: number) => {
       const a = u * u + v * v + distance * distance
       const c = distance * distance - 1.004 * 1.004
       const t = (distance * distance - Math.sqrt(distance ** 4 - a * c)) / a
       return new THREE.Vector3()
         .addScaledVector(east, u * t)
-        .addScaledVector(up, v * t)
+        .addScaledVector(north, v * t)
         .addScaledVector(normal, distance * (1 - t))
     }
     QR.forEach((row, y) => {
@@ -202,33 +209,69 @@ function start(
         const u = (x + QUIET - cells / 2) * cell
         const v = (cells / 2 - y - QUIET) * cell
         const centre = place(u + cell / 2, v - cell / 2)
-        const lat = Math.asin(centre.y / 1.004) / RAD
-        const theta = Math.atan2(centre.z, -centre.x) / RAD
         const finder =
           (x < 7 && y < 7) ||
           (x >= row.length - 7 && y < 7) ||
           (x < 7 && y >= QR.length - 7)
-        const land = finder || isLand(((theta + 360) % 360) - 180, lat)
-        const a = place(u, v)
-        const b = place(u + cell, v)
-        const c = place(u, v - cell)
-        const d = place(u + cell, v - cell)
-        ;(land ? landTiles : seaTiles).push(
-          ...a.toArray(),
-          ...c.toArray(),
-          ...b.toArray(),
-          ...b.toArray(),
-          ...c.toArray(),
-          ...d.toArray(),
+        const land =
+          finder ||
+          isLand(
+            ((Math.atan2(centre.z, -centre.x) / RAD + 360) % 360) - 180,
+            Math.asin(centre.y / 1.004) / RAD,
+          )
+        quad(
+          land ? strong : soft,
+          place(u, v),
+          place(u + cell, v),
+          place(u, v - cell),
+          place(u + cell, v - cell),
         )
       }
     })
+    // The turn that brings this code square-on to the visitor.
+    const facing = new THREE.Quaternion()
+      .setFromRotationMatrix(new THREE.Matrix4().makeBasis(east, north, normal))
+      .invert()
+    return { normal, east, north, facing }
+  })
+  const onCode = (point: import('three').Vector3, margin: number) =>
+    codes.some(
+      (code) =>
+        point.dot(code.normal) > 0 &&
+        Math.abs(point.dot(code.east)) < HALF * margin &&
+        Math.abs(point.dot(code.north)) < HALF * margin,
+    )
+  // A glow that sits on a code is kept small, so it cannot hide the modules.
+  for (const glow of glows) {
+    if (onCode(glow.sprite.position, 1.15))
+      glow.scale = Math.min(glow.scale, 0.04)
+  }
+  for (let i = 0; i < LAND.length; i += 2) {
+    const lon = LAND[i]
+    const lat = LAND[i + 1]
+    const centre = at(lon, lat)
+    // Leave each code, and a margin round it, clear.
+    if (onCode(centre, 1.04)) continue
+    const row = (lat + 56) / STEP
+    const column = Math.round((lon + 180) / lonStep(lat))
+    const bits = QR[(row * 7 + column * 3) % QR.length]
+    const off = bits[(column * 5 + row) % bits.length] !== '1'
+    if (off && (row + column) % 2 === 0) continue
+    const w = (lonStep(lat) / 2) * 0.86
+    const h = (STEP / 2) * 0.86
+    quad(
+      (row + column) % 3 === 0 ? soft : strong,
+      at(lon - w, lat + h, 1.004),
+      at(lon + w, lat + h, 1.004),
+      at(lon - w, lat - h, 1.004),
+      at(lon + w, lat - h, 1.004),
+    )
   }
   const landCodeMaterial = new THREE.MeshBasicMaterial()
   const seaCodeMaterial = new THREE.MeshBasicMaterial()
   for (const [tiles, material] of [
-    [landTiles, landCodeMaterial],
-    [seaTiles, seaCodeMaterial],
+    [strong, landCodeMaterial],
+    [soft, seaCodeMaterial],
   ] as const) {
     const geometry = new THREE.BufferGeometry()
     geometry.setAttribute(
@@ -276,7 +319,6 @@ function start(
     bodyMaterial.color.set(value('--card'))
     landCodeMaterial.color.set(value('--ink'))
     seaCodeMaterial.color.set(value('--muted'))
-    padMaterial.color.set(value('--muted'))
     traceMaterial.color.set(value('--muted'))
     ringMaterial.color.set(value('--line'))
     pulseMaterial.color.set(value('--ink'))
@@ -320,13 +362,17 @@ function start(
 
     world.rotation.y += (pointerX * 0.04 - world.rotation.y) * 0.05
     world.rotation.x += (pointerY * 0.03 - world.rotation.x) * 0.05
-    // The globe turns one code at a time and holds it square-on to the visitor
-    // for a few seconds, because a code is only readable near that position.
+    // The globe turns one continent at a time and holds its code square-on
+    // to the visitor, because a code is only readable near that position.
     const beat = time / 5
-    const moving = Math.max(0, ((beat % 1) - 0.74) / 0.26)
+    const moving = Math.max(0, ((beat % 1) - 0.72) / 0.28)
     const eased = moving * moving * (3 - 2 * moving)
-    globe.rotation.y =
-      Math.PI / 6 + (Math.floor(beat) - 2 + eased) * ((Math.PI * 2) / CODES)
+    const index = Math.floor(beat) % codes.length
+    globe.quaternion.slerpQuaternions(
+      codes[index].facing,
+      codes[(index + 1) % codes.length].facing,
+      eased,
+    )
     world.updateMatrixWorld()
 
     // Glows pulse, and fade out as they turn to the far side.
