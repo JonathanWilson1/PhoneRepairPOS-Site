@@ -2,7 +2,7 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { AppStoreButton } from '@/components/AppStoreButton'
-import { Orbit3D } from '@/components/Orbit3D'
+import { PhoneDemo } from '@/components/PhoneDemo'
 import { APP_STORE_URL } from '@/lib/appStore'
 
 import './home.css'
@@ -27,14 +27,16 @@ export const metadata: Metadata = {
 
 // Every point is checked against the live App Store build (2.1). Keep this
 // short: it is the whole feature list.
-const innerRing = ['Free', 'Works offline', '16 languages']
-const outerRing = [
+const points = [
+  'Free',
   'iPhone and iPad',
+  'Works offline',
   'Colour-coded repair tickets',
   'Record payments',
   'Receipt printing',
   'SMS & WhatsApp updates',
   'Tax & VAT',
+  '16 languages',
 ]
 
 // The app's six job-stage colours (AppTheme.status* in the iOS app's
@@ -78,44 +80,6 @@ const languages = [
   ['/zh', '中文'],
 ]
 
-// The two rings turn together, with the outer labels offset so they always
-// sit between the inner ones and never pass over them.
-function Ring({
-  items,
-  className,
-  offset = 0,
-}: {
-  items: string[]
-  className: string
-  offset?: number
-}) {
-  return (
-    <ul className={`ring ${className}`}>
-      {items.map((item, i) => (
-        <li
-          key={item}
-          style={
-            {
-              '--a': `${(360 / items.length) * i + offset}deg`,
-            } as React.CSSProperties
-          }
-        >
-          <span>
-            {item.startsWith('Colour') ? (
-              <i className="stages" aria-hidden="true">
-                {stageColours.map((c) => (
-                  <b key={c} style={{ background: c }} />
-                ))}
-              </i>
-            ) : null}
-            {item}
-          </span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export default function Home() {
   return (
     <div className="home">
@@ -138,29 +102,34 @@ export default function Home() {
             across iPhone and iPad.
           </p>
 
-          <div className="orbit">
-            <Orbit3D />
-            <div className="rings">
-              <Ring items={innerRing} className="ring-inner" />
-              <Ring items={outerRing} className="ring-outer" offset={30} />
-            </div>
-            <div className="core">
+          <div className="stage">
+            <PhoneDemo />
+            <ul className="points">
+              {points.map((point) => (
+                <li key={point}>
+                  {point.startsWith('Colour') ? (
+                    <i className="stages" aria-hidden="true">
+                      {stageColours.map((c) => (
+                        <b key={c} style={{ background: c }} />
+                      ))}
+                    </i>
+                  ) : null}
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="get">
+              <p className="try">
+                Try it: tap a ticket. This is a demo, nothing is saved or sent.
+              </p>
               <div className="qr">
                 <img
                   src="/app-store-qr.svg"
                   alt="QR code that opens PhoneRepairPOS on the App Store"
-                  width={140}
-                  height={140}
+                  width={132}
+                  height={132}
                 />
-                <p>Scan with your phone camera</p>
               </div>
-              <img
-                className="app-icon"
-                src="/app-icon.png"
-                alt=""
-                width={76}
-                height={76}
-              />
               <AppStoreButton location="home_hero" className="store-button">
                 Download on the App Store
               </AppStoreButton>
