@@ -716,6 +716,8 @@ export function PhoneDemo() {
                 // and the wheel scroll it natively.
                 onPointerDown={(event) => {
                   if (event.pointerType !== 'mouse') return
+                  // Safari would otherwise start selecting or dragging the image.
+                  event.preventDefault()
                   drag.current = {
                     y: event.clientY,
                     top: event.currentTarget.scrollTop,
@@ -726,7 +728,10 @@ export function PhoneDemo() {
                   const d = drag.current
                   if (!d || !(event.buttons & 1)) return
                   const dy = event.clientY - d.y
-                  if (Math.abs(dy) > 4) d.moved = true
+                  if (Math.abs(dy) > 4 && !d.moved) {
+                    d.moved = true
+                    event.currentTarget.setPointerCapture(event.pointerId)
+                  }
                   if (d.moved) event.currentTarget.scrollTop = d.top - dy
                 }}
                 onClickCapture={(event) => {
