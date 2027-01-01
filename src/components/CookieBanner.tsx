@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const STORAGE_KEY = 'prpos-cookie-consent'
 
@@ -41,6 +41,24 @@ export function CookieBanner() {
     setVisible(true)
   }, [])
 
+  // The banner is fixed over the bottom of the page, where the footer's legal
+  // disclosures are. Pad the page by its height so they can be scrolled clear.
+  const banner = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const node = banner.current
+    if (!visible || !node) return
+    const pad = () => {
+      document.body.style.paddingBottom = `${node.offsetHeight}px`
+    }
+    pad()
+    const observer = new ResizeObserver(pad)
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      document.body.style.paddingBottom = ''
+    }
+  }, [visible])
+
   function choose(choice: Choice) {
     try {
       window.localStorage.setItem(STORAGE_KEY, choice)
@@ -55,6 +73,7 @@ export function CookieBanner() {
 
   return (
     <div
+      ref={banner}
       role="dialog"
       aria-live="polite"
       aria-label="Cookie consent"

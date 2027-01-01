@@ -34,7 +34,7 @@ export const soleTrader = {
  * office, so only `registeredName` changes if the company is renamed.
  */
 export const company = {
-  registeredName: 'VoxBot Ltd',
+  registeredName: 'Boxroom Software Ltd',
   /** 'England and Wales', 'Northern Ireland', or 'Scotland'. */
   placeOfRegistration: 'Northern Ireland',
   companyNumber: 'NI736457',
