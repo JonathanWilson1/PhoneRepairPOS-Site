@@ -247,16 +247,14 @@
 
 /*
   Once the visitor has used the demo, the way to get the app is pointed out:
-  a ring on the QR code and the button that pulses when they change something.
+  a ring on the download button that pulses when they change something.
 */
-.stage.is-used .qr,
 .stage.is-used .store-button {
   box-shadow:
     0 0 0 2px var(--bg),
     0 0 0 4px var(--ink);
 }
 
-.stage.is-pulse .qr,
 .stage.is-pulse .store-button {
   animation: beckon 0.9s ease-out 2;
 }
