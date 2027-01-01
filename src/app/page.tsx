@@ -71,10 +71,10 @@ export default function Home() {
 
       <main>
         <section className="hero">
-          <h1>The POS for cell phone repair shops</h1>
+          <h1>You fix phones. I fixed the POS.</h1>
           <p className="lede">
-            No sales call. No sign-up. Download the app and start taking repairs
-            today.
+            Skip the sales guy. Talk to the developer. Download the cell phone
+            repair POS and book in your first repair.
           </p>
 
           <div className="stage">
