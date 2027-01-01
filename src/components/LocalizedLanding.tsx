@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { AppStoreButton } from '@/components/AppStoreButton'
 import { PhoneDemo } from '@/components/PhoneDemo'
+import { APP_STORE_ID } from '@/lib/appStore'
 import { DEMO_LABELS, type LandingLang } from '@/lib/demoLabels'
 
 // The homepage's stylesheet: the hero here is the homepage's, and the sections
@@ -10,7 +11,7 @@ import '@/app/home.css'
 
 // Locale-neutral App Store URL — lands each visitor on their own storefront,
 // unlike the /gb/ URL used on the English pages.
-const APP_STORE_URL = 'https://apps.apple.com/app/id6759859240'
+const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`
 
 const CARD = 'rounded-xl bg-[var(--card)] p-5'
 const H2 =
