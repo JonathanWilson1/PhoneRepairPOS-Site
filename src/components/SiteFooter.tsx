@@ -16,6 +16,9 @@ export function SiteFooter() {
           <a href={contactMailto} className="transition hover:text-gray-300">
             {contactEmail}
           </a>
+          <Link href="/facts" className="transition hover:text-gray-300">
+            Facts
+          </Link>
           <Link href="/privacy" className="transition hover:text-gray-300">
             Privacy
           </Link>
