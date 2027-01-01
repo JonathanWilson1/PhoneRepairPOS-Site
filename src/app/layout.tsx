@@ -1,5 +1,5 @@
 import { type Metadata } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import clsx from 'clsx'
 import Script from 'next/script'
 
@@ -15,13 +15,6 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
-})
-
-// Headings, labels and the wordmark are set in a monospace face.
-const display = JetBrains_Mono({
-  subsets: ['latin', 'cyrillic'],
-  display: 'swap',
-  variable: '--font-display-mono',
 })
 
 export const metadata: Metadata = {
@@ -117,7 +110,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={clsx('h-full antialiased', inter.variable, display.variable)}
+      className={clsx('h-full antialiased', inter.variable)}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-white dark:bg-black">

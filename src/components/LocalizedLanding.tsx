@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { STORE_BUTTON_CLASS } from '@/lib/appStore'
+
 import { AppStoreButton } from '@/components/AppStoreButton'
 import { Logo } from '@/components/Logo'
 
@@ -7,9 +9,7 @@ import { Logo } from '@/components/Logo'
 // unlike the /gb/ URL used on the English pages.
 const APP_STORE_URL = 'https://apps.apple.com/app/id6759859240'
 
-// The homepage's download button and review card, in Tailwind.
-const STORE_BUTTON =
-  'inline-flex min-h-12 items-center rounded-xl bg-[#f2f2f7] px-6 text-base font-semibold text-black transition [text-decoration:none] hover:-translate-y-px'
+// The homepage's review card and section heading, in Tailwind.
 const CARD = 'rounded-xl bg-[#1c1c1e] p-5'
 const H2 =
   'mt-20 font-display text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]'
@@ -34,7 +34,7 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
     <AppStoreButton
       location={`landing_${strings.langName}`}
       href={APP_STORE_URL}
-      className={STORE_BUTTON}
+      className={STORE_BUTTON_CLASS}
     >
       {strings.cta}
     </AppStoreButton>

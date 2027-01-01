@@ -7,7 +7,13 @@
   --text-2xs: 0.6875rem;
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-display-mono), ui-monospace, monospace;
+  /*
+    Headings use the system font: on an iPhone, iPad or Mac that is San
+    Francisco, the face the app itself is set in.
+  */
+  --font-display:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto,
+    sans-serif;
 
   /*
     Tailwind's gray leans blue, which showed as navy tables and panels on a

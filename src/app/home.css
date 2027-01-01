@@ -64,10 +64,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display-mono), ui-monospace, monospace;
-  font-size: 0.9375rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .wordmark img {
@@ -88,11 +88,11 @@
 
 .hero h1 {
   margin: 0 auto;
-  font-family: var(--font-display-mono), ui-monospace, monospace;
-  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.05em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -157,8 +157,7 @@
 .features-label {
   margin: 0 0 0.5rem;
   color: var(--muted);
-  font-family: var(--font-display-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .features ul {
@@ -186,10 +185,9 @@
 
 .features button strong {
   color: var(--ink);
-  font-family: var(--font-display-mono), ui-monospace, monospace;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
   opacity: 0.6;
   transition: opacity 0.15s;
 }
@@ -590,10 +588,10 @@
 }
 
 .underdog h2 {
-  font-family: var(--font-display-mono), ui-monospace, monospace;
-  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
