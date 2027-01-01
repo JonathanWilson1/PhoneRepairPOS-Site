@@ -862,7 +862,7 @@ export function PhoneDemo() {
                       <span
                         className="demo-tap"
                         aria-hidden="true"
-                        style={{ top: `${(228 / tall.h) * 100}%` }}
+                        style={{ top: `${(240 / tall.h) * 100}%` }}
                       />
                     )}
                     {rows(name).map((spot) => (
