@@ -38,9 +38,9 @@ const reviews = [
     where: 'United Kingdom',
   },
   {
-    body: 'Missing one or two features but the developer is very responsive. Great little app.',
-    by: 'ArcadeyGamey',
-    where: 'United Kingdom',
+    body: 'Easy to understand or figure out without special knowledge',
+    by: 'Mirza Siddiq Baig',
+    where: 'Malta',
   },
 ]
 
