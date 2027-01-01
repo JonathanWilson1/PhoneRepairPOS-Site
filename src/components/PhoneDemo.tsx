@@ -11,6 +11,14 @@ import { useEffect, useRef, useState } from 'react'
 
 // Capture size in points (iPhone 17 Pro Max).
 const W = 440
+
+/*
+  The captures keep their file names when they are re-shot, and a browser that
+  holds an old one draws it against the new hit areas. Bump this whenever any
+  file in public/demo changes.
+*/
+const SHOTS = 3
+const shot = (name: string) => `/demo/${name}.webp?v=${SHOTS}`
 const H = 956
 
 type Flags = { paid: boolean; ready: boolean; fresh: boolean; gone: boolean }
@@ -665,7 +673,7 @@ const ALL = [
 
 const FIRST = ['lucy', 'emma', 'aisha', 'david', 'mike', 'list-title']
 const load = (names: string[]) => {
-  for (const name of names) new Image().src = `/demo/${name}.webp`
+  for (const name of names) new Image().src = shot(name)
 }
 
 /*
@@ -857,7 +865,7 @@ export function PhoneDemo() {
                   */}
                   <div style={{ aspectRatio: `${W} / ${tall.h}` }}>
                     <img
-                      src={`/demo/${name}.webp`}
+                      src={shot(name)}
                       alt={alt}
                       width={W}
                       height={Math.round(tall.h)}
@@ -893,7 +901,7 @@ export function PhoneDemo() {
                 <div className="demo-fade is-bottom" />
                 <img
                   className="demo-chrome"
-                  src={`/demo/${tall.bars}.webp`}
+                  src={shot(tall.bars)}
                   alt=""
                   width={W}
                   height={H}
@@ -904,7 +912,7 @@ export function PhoneDemo() {
                       ? 'demo-chrome demo-title is-on'
                       : 'demo-chrome demo-title'
                   }
-                  src="/demo/list-title.webp"
+                  src={shot('list-title')}
                   alt=""
                   width={W}
                   height={H}
@@ -913,7 +921,7 @@ export function PhoneDemo() {
             ) : (
               <img
                 key={name}
-                src={`/demo/${name}.webp`}
+                src={shot(name)}
                 alt={alt}
                 width={W}
                 height={H}
