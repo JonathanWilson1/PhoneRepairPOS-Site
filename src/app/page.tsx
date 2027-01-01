@@ -107,8 +107,10 @@ export default function Home() {
           </p>
           <p>
             We’re a small team of very experienced developers who built
-            point-of-sale software for years before starting PhoneRepairPOS.
-            Support goes straight to us, not a call centre.
+            point-of-sale software for years before starting PhoneRepairPOS. We
+            take feedback seriously: your message reaches the people who write
+            the code, and it shapes what we build next. Don’t take our word for
+            it, read the reviews.
           </p>
 
           <ul className="reviews">
