@@ -5,6 +5,7 @@ import Script from 'next/script'
 
 import { Providers } from '@/app/providers'
 import { Analytics } from '@/components/Analytics'
+import { AppStoreClickTracker } from '@/components/AppStoreClickTracker'
 import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { APP_STORE_URL } from '@/lib/appStore'
@@ -148,6 +149,7 @@ gtag('config', 'G-SY7WGPSFBF');`}
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <Analytics />
+        <AppStoreClickTracker />
         <Providers>{children}</Providers>
         <SiteFooter />
         <CookieBanner />
