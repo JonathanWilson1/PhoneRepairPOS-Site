@@ -27,18 +27,17 @@ const monaSans = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Free POS for Cell Phone Repair Shops — PhoneRepairPOS',
+    default: 'POS for Cell Phone Repair Shops — PhoneRepairPOS',
     template: '%s — PhoneRepairPOS',
   },
   description:
-    'Free cell phone repair POS for iPhone and iPad. No sales call and no sign-up: download it and start. Repair tickets, payments, receipts you can edit and SMS or WhatsApp customer updates. Works offline.',
+    'Cell phone repair POS for iPhone and iPad. No sales call and no sign-up: download it and start. Repair tickets, payments, receipts you can edit and SMS or WhatsApp customer updates. Works offline.',
   keywords: [
     'cell phone repair POS',
     'cell phone repair POS system',
     'cell phone repair shop software',
     'phone repair POS',
     'phone repair POS app',
-    'free repair shop POS',
     'repair shop software',
     'phone repair ticket system',
     'repair shop point of sale',
@@ -98,7 +97,7 @@ const structuredData = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'iOS',
       description:
-        'The free point-of-sale app for cell phone repair shops, on iPhone and iPad. Colour-coded repair tickets, payments, receipt printing and SMS or WhatsApp customer updates. Works offline, in 16 languages.',
+        'The point-of-sale app for cell phone repair shops, on iPhone and iPad. No sales call and no sign-up. Repair tickets, payments, receipts you can edit and SMS or WhatsApp customer updates. Works offline.',
       url: 'https://phonerepairpos.app',
       installUrl: APP_STORE_URL,
       offers: {

@@ -71,7 +71,7 @@ export default function Home() {
 
       <main>
         <section className="hero">
-          <h1>The free POS for cell phone repair shops</h1>
+          <h1>The POS for cell phone repair shops</h1>
           <p className="lede">
             No sales call. No sign-up. Download the app and start taking repairs
             today.
