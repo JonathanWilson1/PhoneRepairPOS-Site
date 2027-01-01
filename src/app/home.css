@@ -108,6 +108,7 @@
 
 .lede {
   max-width: 34rem;
+  text-wrap: balance;
   margin: 0.875rem auto 0;
   color: var(--muted);
   font-size: 1.0625rem;
