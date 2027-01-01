@@ -65,7 +65,6 @@ export default function Home() {
         </span>
         <nav>
           <Link href="/blog">Blog</Link>
-          <Link href="/templates">Free templates</Link>
         </nav>
       </header>
 

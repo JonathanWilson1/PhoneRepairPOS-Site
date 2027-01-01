@@ -2,14 +2,11 @@ import Link from 'next/link'
 
 import { Logo } from '@/components/Logo'
 
-const links = [
-  ['/blog', 'Blog'],
-  ['/templates', 'Free templates'],
-] as const
+const links = [['/blog', 'Blog']] as const
 
 /**
  * The header every page but the homepage shares: the logo on the left (home),
- * the same two links the homepage has on the right. One bar, so moving between
+ * the same link the homepage has on the right. One bar, so moving between
  * pages never rearranges the navigation.
  */
 export function SiteHeader({
