@@ -4,11 +4,13 @@ export function ArticleSchema({
   title,
   description,
   date,
+  updated,
   slug,
 }: {
   title: string
   description: string
   date: string
+  updated?: string
   slug: string
 }) {
   const schema = {
@@ -17,7 +19,7 @@ export function ArticleSchema({
     headline: title,
     description,
     datePublished: date,
-    dateModified: date,
+    dateModified: updated ?? date,
     author: {
       '@type': 'Organization',
       name: 'PhoneRepairPOS',
