@@ -108,7 +108,7 @@ export default function Home() {
           </p>
           <p>
             I’m{' '}
-            <a href="https://www.linkedin.com/in/jonathanwilson">
+            <a href="https://www.linkedin.com/in/jonathanwilson0/">
               Jonathan Wilson
             </a>
             . I built point-of-sale software for years before starting
