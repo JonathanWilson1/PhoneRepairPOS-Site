@@ -286,6 +286,8 @@
   inset: 0;
   overflow-y: auto;
   scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
 }
 
 .demo-scroll::-webkit-scrollbar {

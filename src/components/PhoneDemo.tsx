@@ -656,6 +656,7 @@ export function PhoneDemo() {
   // How far down the ticket list is, kept so a ticket returns to the same place.
   const scrollTop = useRef(0)
   const [scrolled, setScrolled] = useState(false)
+  const drag = useRef<{ y: number; top: number; moved: boolean } | null>(null)
 
   // The first tickets load once the page is idle; the rest on the first tap.
   useEffect(() => {
@@ -711,6 +712,32 @@ export function PhoneDemo() {
                 ref={(el) => {
                   if (el) el.scrollTop = scrollTop.current
                 }}
+                // With a mouse the list drags like a phone screen; touch
+                // and the wheel scroll it natively.
+                onPointerDown={(event) => {
+                  if (event.pointerType !== 'mouse') return
+                  drag.current = {
+                    y: event.clientY,
+                    top: event.currentTarget.scrollTop,
+                    moved: false,
+                  }
+                }}
+                onPointerMove={(event) => {
+                  const d = drag.current
+                  if (!d || !(event.buttons & 1)) return
+                  const dy = event.clientY - d.y
+                  if (Math.abs(dy) > 4) d.moved = true
+                  if (d.moved) event.currentTarget.scrollTop = d.top - dy
+                }}
+                onClickCapture={(event) => {
+                  // The click that ends a drag is not a tap.
+                  if (drag.current?.moved) {
+                    event.stopPropagation()
+                    event.preventDefault()
+                  }
+                  drag.current = null
+                }}
+                onDragStart={(event) => event.preventDefault()}
                 onScroll={(event) => {
                   const el = event.currentTarget
                   scrollTop.current = el.scrollTop
