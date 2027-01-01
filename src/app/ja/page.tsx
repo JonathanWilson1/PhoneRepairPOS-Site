@@ -16,7 +16,6 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'ja',
-        langName: '日本語',
         heroTitle: 'あなたはスマホを直す。私たちはPOSを直しました。',
         heroSubtitle:
           '営業担当は抜きで、開発者と直接話せます。ダウンロードするだけで使えるスマホ修理店向けPOS。',

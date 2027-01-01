@@ -151,7 +151,7 @@
 .features {
   width: 100%;
   max-width: 26rem;
-  text-align: left;
+  text-align: start;
 }
 
 .features-label {
@@ -170,13 +170,14 @@
   display: grid;
   gap: 0.125rem;
   width: 100%;
-  padding: 0.75rem 0 0.75rem 1rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem 0;
   border: 0;
-  border-left: 2px solid var(--line);
+  border-inline-start: 2px solid var(--line);
   background: none;
   color: var(--muted);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     color 0.15s,
@@ -202,7 +203,7 @@
 }
 
 .features button.is-on {
-  border-left-color: var(--ink);
+  border-inline-start-color: var(--ink);
 }
 
 .features button:focus-visible {
@@ -266,7 +267,7 @@
     order: 0;
     justify-self: start;
     justify-items: start;
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -547,6 +548,23 @@
   font-weight: 600;
   text-align: center;
   pointer-events: none;
+}
+
+/*
+  Arabic and Hebrew pages read right to left. The phone shows the English app,
+  so it stays left to right; its toast is translated and takes its own direction.
+*/
+.home[dir='rtl'] .demo {
+  direction: ltr;
+}
+
+.home[dir='rtl'] .demo-toast {
+  unicode-bidi: plaintext;
+}
+
+/* Tight tracking pulls joined Arabic letters apart. */
+.home[dir='rtl'] :is(h1, h2, .wordmark) {
+  letter-spacing: 0;
 }
 
 .demo-toast:empty {

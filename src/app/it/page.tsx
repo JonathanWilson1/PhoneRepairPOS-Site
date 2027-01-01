@@ -16,7 +16,6 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'it',
-        langName: 'Italiano',
         heroTitle: 'Tu ripari i telefoni. Noi abbiamo riparato il gestionale.',
         heroSubtitle:
           'Salta il venditore. Parla con gli sviluppatori. Il gestionale per la riparazione di cellulari che devi solo scaricare.',

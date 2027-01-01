@@ -16,7 +16,6 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'de',
-        langName: 'Deutsch',
         heroTitle: 'Sie reparieren Handys. Wir haben die Kasse repariert.',
         heroSubtitle:
           'Überspringen Sie den Vertriebler. Sprechen Sie mit den Entwicklern. Das Kassensystem für Handy-Reparaturen, das Sie einfach herunterladen.',

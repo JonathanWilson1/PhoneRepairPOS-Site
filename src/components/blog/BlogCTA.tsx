@@ -21,7 +21,6 @@ export function BlogCTA() {
           </AppStoreButton>
         </div>
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/app-store-qr.svg"
         alt="QR code that opens PhoneRepairPOS on the App Store"

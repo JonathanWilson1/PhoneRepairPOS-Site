@@ -16,7 +16,6 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'fr',
-        langName: 'Français',
         heroTitle:
           'Vous réparez les téléphones. Nous avons réparé le logiciel de caisse.',
         heroSubtitle:
