@@ -11,7 +11,7 @@ const links = [['/blog', 'Blog']] as const
  */
 export function SiteHeader({
   current,
-  className = 'mb-16',
+  className = 'mb-10 py-5',
 }: {
   current?: (typeof links)[number][0]
   className?: string

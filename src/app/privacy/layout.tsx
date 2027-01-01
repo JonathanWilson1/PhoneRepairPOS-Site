@@ -7,7 +7,7 @@ export default function PrivacyLayout({
 }) {
   return (
     <div className="min-h-full bg-black">
-      <div className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
+      <div className="mx-auto max-w-2xl px-6 pb-16 sm:pb-24">
         <SiteHeader />
         <main className="typography">{children}</main>
       </div>
