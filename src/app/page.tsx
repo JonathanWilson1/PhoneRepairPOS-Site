@@ -81,8 +81,7 @@ export default function Home() {
             <PhoneDemo />
             <div className="get">
               <p className="try">
-                Try it: tap a ticket. These are real screens from the app;
-                nothing is saved or sent.
+                No account needed. Open it and book in a repair.
               </p>
               <div className="qr">
                 <img
@@ -100,19 +99,20 @@ export default function Home() {
         </section>
 
         <section className="underdog">
-          <h2>One developer. No sales team.</h2>
+          <h2>What I fixed</h2>
           <p>
-            The big repair-shop suites want a demo call and a contract before
-            you can try them. PhoneRepairPOS is the independent alternative,
-            built and supported by one person: download it and you are running
-            your shop.
+            Most repair shop software makes you book a demo and sit through a
+            pitch before you can touch it, then hands you more menus than you
+            have staff. I wanted the opposite: an app you download and
+            understand in the time it takes to book in a phone.
           </p>
           <p>
-            Made by{' '}
+            I’m{' '}
             <a href="https://www.linkedin.com/in/jonathanwilson">
               Jonathan Wilson
             </a>
-            , who spent years building point-of-sale software before this.
+            . I spent years building point-of-sale software before this, and I
+            answer the support email myself.
           </p>
 
           <ul className="reviews">

@@ -683,37 +683,37 @@ type Feature = {
 const FEATURES: Feature[] = [
   {
     name: 'Repair tickets',
-    line: 'Every job, from drop-off to collection',
+    line: 'Every job on one screen, drop-off to collection',
     on: ['list', ...FILTERS, 'menu'],
     to: () => 'list',
   },
   {
     name: 'Book in a repair',
-    line: 'Device, issue and customer on one form',
+    line: 'One form: device, issue, customer. Done.',
     on: ['new', 'filled', 'alex'],
     to: () => 'new',
   },
   {
     name: 'Record payments',
-    line: 'What was paid, and how',
+    line: 'Paid, part-paid or owing, on the ticket',
     on: ['pay', 'paid'],
     to: (f) => (f.paid ? 'paid' : 'pay'),
   },
   {
     name: 'Receipts you can edit',
-    line: 'Your wording and terms, then print',
+    line: 'Your wording, your terms. It’s your shop.',
     on: ['receipt', 'receipt-edit', 'print', 'printer'],
     to: () => 'receipt',
   },
   {
     name: 'Customer updates',
-    line: 'SMS, WhatsApp and email',
+    line: 'SMS, WhatsApp or email when it’s ready',
     on: ['more', 'notify', 'notify-emma', 'prompt'],
     to: () => 'notify',
   },
   {
     name: 'Tax & VAT',
-    line: 'Set up once in Back Office',
+    line: 'Your rate, set once',
     on: ['shop'],
     to: () => 'shop',
   },
@@ -737,6 +737,8 @@ export function PhoneDemo() {
   // How far down the ticket list is, kept so a ticket returns to the same place.
   const scrollTop = useRef(0)
   const [scrolled, setScrolled] = useState(false)
+  // Until the first tap, a pulse on the first ticket shows the phone is live.
+  const [touched, setTouched] = useState(false)
   const drag = useRef<{ y: number; top: number; moved: boolean } | null>(null)
 
   // The first tickets load once the page is idle; the rest on the first tap.
@@ -753,6 +755,7 @@ export function PhoneDemo() {
     const first = !used.current
     if (first) {
       used.current = true
+      setTouched(true)
       load(ALL)
       ;(window as { gtag?: (...args: unknown[]) => void }).gtag?.(
         'event',
@@ -796,7 +799,13 @@ export function PhoneDemo() {
 
   return (
     <>
-      <div className="demo-wrap" ref={wrap}>
+      <div
+        className={touched ? 'demo-wrap is-touched' : 'demo-wrap'}
+        ref={wrap}
+      >
+        <p className="demo-cue">
+          This is the real app. <strong>Tap a ticket.</strong>
+        </p>
         <div className="demo">
           <div className={hint ? 'demo-screen is-hint' : 'demo-screen'}>
             {tall ? (
@@ -852,6 +861,13 @@ export function PhoneDemo() {
                       height={Math.round(tall.h)}
                       onClick={miss}
                     />
+                    {touched ? null : (
+                      <span
+                        className="demo-tap"
+                        aria-hidden="true"
+                        style={{ top: `${(228 / tall.h) * 100}%` }}
+                      />
+                    )}
                     {rows(name).map((spot) => (
                       <button
                         key={spot.label}
@@ -948,9 +964,12 @@ export function PhoneDemo() {
         >
           Start again
         </button>
+        <p className="demo-note">
+          Real screens from the app. Nothing is saved or sent.
+        </p>
       </div>
       <div className="features">
-        <p className="features-label">See it in the phone</p>
+        <p className="features-label">Don’t take my word for it. Tap one:</p>
         <ul>
           {FEATURES.map((feature) => (
             <li key={feature.name}>
@@ -977,7 +996,7 @@ export function PhoneDemo() {
             </li>
           ))}
         </ul>
-        <p className="facts">{FACTS.join(' · ')}</p>
+        <p className="facts">{FACTS.join('. ')}.</p>
       </div>
     </>
   )
