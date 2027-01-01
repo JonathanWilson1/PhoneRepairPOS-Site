@@ -966,7 +966,7 @@ export function PhoneDemo() {
         </button>
       </div>
       <div className="features">
-        <p className="features-label">Don’t take my word for it. Tap one:</p>
+        <p className="features-label">Don’t take our word for it. Tap one:</p>
         <ul>
           {FEATURES.map((feature) => (
             <li key={feature.name}>
