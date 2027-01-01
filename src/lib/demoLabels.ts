@@ -56,7 +56,10 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Avisos al cliente',
         line: 'SMS, WhatsApp o correo cuando esté listo',
       },
-      tax: { name: 'Impuestos e IVA', line: 'Tu número fiscal, en cada recibo' },
+      tax: {
+        name: 'Impuestos e IVA',
+        line: 'Tu número fiscal, en cada recibo',
+      },
     },
     say: {
       sent: 'Solo demo: no se envió nada por {channel}',
@@ -132,7 +135,10 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Notifications client',
         line: 'SMS, WhatsApp ou e-mail quand c’est prêt',
       },
-      tax: { name: 'Taxes et TVA', line: 'Votre numéro de TVA, sur chaque reçu' },
+      tax: {
+        name: 'Taxes et TVA',
+        line: 'Votre numéro de TVA, sur chaque reçu',
+      },
     },
     say: {
       sent: 'Démo uniquement : rien n’a été envoyé par {channel}',
@@ -170,7 +176,10 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Kunden-Benachrichtigungen',
         line: 'SMS, WhatsApp oder E-Mail, sobald es fertig ist',
       },
-      tax: { name: 'Steuern & MwSt.', line: 'Ihre Steuernummer, auf jedem Beleg' },
+      tax: {
+        name: 'Steuern & MwSt.',
+        line: 'Ihre Steuernummer, auf jedem Beleg',
+      },
     },
     say: {
       sent: 'Nur Demo: Es wurde nichts per {channel} gesendet',
