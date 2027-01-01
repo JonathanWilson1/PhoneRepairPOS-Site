@@ -251,6 +251,11 @@
 
 @media (min-width: 1024px) {
   .stage {
+    /*
+      The right-hand column is wider than what is in it, so the group reads as
+      off-centre. Nudge it right once the window has room to spare.
+    */
+    left: clamp(0rem, (100vw - 68rem) / 4, 3rem);
     grid-template-columns: auto 17.5rem auto;
     justify-content: center;
     align-items: center;
@@ -340,29 +345,18 @@
   font-size: 0.75rem;
 }
 
-/* A tap ripple on the first ticket. */
-.demo-tap {
-  position: absolute;
-  /* In the gap between the issue text and the price, clear of both. */
-  right: 27%;
-  width: 9%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.28);
-  box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5);
-  transform: translateY(-50%);
-  pointer-events: none;
-  animation: tap 1.6s ease-out infinite;
+/*
+  Every live part of the screen carries a faint outline that slowly breathes,
+  so it is always clear what can be tapped without shouting about it.
+*/
+.demo-spot:not(.is-wide) {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  animation: breathe 3.2s ease-in-out infinite;
 }
 
-@keyframes tap {
-  0% {
-    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5);
-  }
-
-  70%,
-  100% {
-    box-shadow: 0 0 0 14px rgb(255 255 255 / 0);
+@keyframes breathe {
+  50% {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34);
   }
 }
 
@@ -519,6 +513,7 @@
 /* A tap on a dead part of the screen shows where the live parts are. */
 .is-hint .demo-spot:not(.is-wide) {
   box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+  animation: none;
 }
 
 .demo-reset {

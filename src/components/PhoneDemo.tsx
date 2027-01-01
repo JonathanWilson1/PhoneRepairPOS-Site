@@ -858,13 +858,6 @@ export function PhoneDemo() {
                       height={Math.round(tall.h)}
                       onClick={miss}
                     />
-                    {touched ? null : (
-                      <span
-                        className="demo-tap"
-                        aria-hidden="true"
-                        style={{ top: `${(240 / tall.h) * 100}%` }}
-                      />
-                    )}
                     {rows(name).map((spot) => (
                       <button
                         key={spot.label}
