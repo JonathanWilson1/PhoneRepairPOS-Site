@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { type DemoFeatureKey, type DemoLabels } from '@/lib/demoLabels'
+
 /*
   A click-through of the real app. Every screen is a capture of the live iOS
   app (seeded demo shop, iPhone, dark), and the tap areas are the positions
@@ -682,6 +684,7 @@ const load = (names: string[]) => {
   against the live App Store build (2.1).
 */
 type Feature = {
+  key: DemoFeatureKey
   name: string
   line: string
   on: Screen[]
@@ -690,36 +693,42 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
+    key: 'tickets',
     name: 'Repair tickets',
     line: 'Every job on one screen, drop-off to collection',
     on: ['list', ...FILTERS, 'menu'],
     to: () => 'list',
   },
   {
+    key: 'book',
     name: 'Book in a repair',
     line: 'One form: device, issue, customer. Done.',
     on: ['new', 'filled', 'alex'],
     to: () => 'new',
   },
   {
+    key: 'pay',
     name: 'Record payments',
     line: 'Paid, part-paid or owing, on the ticket',
     on: ['pay', 'paid'],
     to: (f) => (f.paid ? 'paid' : 'pay'),
   },
   {
+    key: 'receipts',
     name: 'Receipts you can edit',
     line: 'Your wording, your terms. It’s your shop.',
     on: ['receipt', 'receipt-edit', 'print', 'printer'],
     to: () => 'receipt',
   },
   {
+    key: 'updates',
     name: 'Customer updates',
     line: 'SMS, WhatsApp or email when it’s ready',
     on: ['more', 'notify', 'notify-emma', 'prompt'],
     to: () => 'notify',
   },
   {
+    key: 'tax',
     name: 'Tax & VAT',
     line: 'Your rate, set once',
     on: ['shop'],
@@ -729,7 +738,26 @@ const FEATURES: Feature[] = [
 
 const START: Flags = { paid: false, ready: false, fresh: false, gone: false }
 
-export function PhoneDemo() {
+// A toast in the page's language. The spots carry the English wording.
+function toastText(say: string, labels?: DemoLabels) {
+  if (!labels) return say
+  const channel = /^Demo only: no (\w+) was sent$/.exec(say)?.[1]
+  if (channel) return labels.say.sent.replace('{channel}', channel)
+  if (say === 'Demo only: nothing was shared') return labels.say.shared
+  if (say === 'Demo only: nothing was printed') return labels.say.printed
+  if (say === 'Not part of this demo') return labels.say.skipped
+  return say
+}
+
+export function PhoneDemo({
+  labels,
+  location = 'home_hero',
+}: {
+  /** The words around the phone, for a translated page. English without. */
+  labels?: DemoLabels
+  /** Sent as `link_location` with the `demo_interaction` event. */
+  location?: string
+}) {
   const [screen, setScreen] = useState<Screen>('list')
   const [flags, setFlags] = useState<Flags>(START)
   // The list to go back to: the full one, or the filter the visitor chose.
@@ -765,7 +793,7 @@ export function PhoneDemo() {
       ;(window as { gtag?: (...args: unknown[]) => void }).gtag?.(
         'event',
         'demo_interaction',
-        { link_location: 'home_hero' },
+        { link_location: location },
       )
     }
     // The first tap, and every change to the shop, points at the download.
@@ -776,7 +804,7 @@ export function PhoneDemo() {
     if (spot.set) scrollTop.current = 0
     else if (spot.to === 'list' || isFilter(spot.to)) setHome(spot.to)
     setScreen(spot.to)
-    setToast(spot.say ?? '')
+    setToast(spot.say ? toastText(spot.say, labels) : '')
     if (spot.say) later(() => setToast(''), 2600)
   }
 
@@ -809,7 +837,8 @@ export function PhoneDemo() {
         ref={wrap}
       >
         <p className="demo-cue">
-          This is the real app. <strong>Tap a ticket.</strong>
+          {labels?.cue ?? 'This is the real app.'}{' '}
+          <strong>{labels?.cueAction ?? 'Tap a ticket.'}</strong>
         </p>
         <div className="demo">
           <div className={hint ? 'demo-screen is-hint' : 'demo-screen'}>
@@ -955,7 +984,8 @@ export function PhoneDemo() {
           </div>
         </div>
         <p className="demo-note">
-          Real screens from the app. Nothing is saved or sent.
+          {labels?.note ??
+            'Real screens from the app. Nothing is saved or sent.'}
         </p>
         <button
           type="button"
@@ -968,11 +998,13 @@ export function PhoneDemo() {
             setScreen('list')
           }}
         >
-          Start again
+          {labels?.reset ?? 'Start again'}
         </button>
       </div>
       <div className="features">
-        <p className="features-label">Don’t take our word for it. Tap one:</p>
+        <p className="features-label">
+          {labels?.featuresLabel ?? 'Don’t take our word for it. Tap one:'}
+        </p>
         <ul>
           {FEATURES.map((feature) => (
             <li key={feature.name}>
@@ -993,8 +1025,12 @@ export function PhoneDemo() {
                   })
                 }}
               >
-                <strong>{feature.name}</strong>
-                <span>{feature.line}</span>
+                <strong>
+                  {labels?.features[feature.key]?.name ?? feature.name}
+                </strong>
+                <span>
+                  {labels?.features[feature.key]?.line ?? feature.line}
+                </span>
               </button>
             </li>
           ))}

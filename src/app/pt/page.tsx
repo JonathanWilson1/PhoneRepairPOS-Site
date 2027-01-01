@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <LocalizedLanding
       strings={{
+        lang: 'pt',
         langName: 'Português',
         heroTitle: 'O sistema para sua assistência técnica de celular',
         heroSubtitle:
@@ -44,7 +45,7 @@ export default function Page() {
           },
           {
             title: 'Funciona sem internet',
-            body: 'Seus dados ficam no seu aparelho. iPad no balcão, iPhone no bolso.',
+            body: 'Continua funcionando sem internet e sincroniza entre seu iPhone e iPad. iPad no balcão, iPhone no bolso.',
           },
         ],
         stepsHeading: 'Como funciona',
@@ -66,7 +67,7 @@ export default function Page() {
         faq: [
           {
             q: 'Funciona sem internet?',
-            a: 'Sim, 100%. Seus dados ficam salvos no seu próprio aparelho. Não precisa de internet para criar ordens, mudar status ou registrar pagamentos.',
+            a: 'Sim. Você cria ordens, muda status e registra pagamentos sem internet. Quando a conexão volta, seus dados sincronizam entre seu iPhone e iPad.',
           },
           {
             q: 'Em quais aparelhos funciona?',

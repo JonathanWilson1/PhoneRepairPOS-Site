@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <LocalizedLanding
       strings={{
+        lang: 'zh',
         langName: '简体中文',
         heroTitle: '专为手机维修店打造的POS应用',
         heroSubtitle:
@@ -44,7 +45,7 @@ export default function Page() {
           },
           {
             title: '离线可用',
-            body: '所有数据保存在您自己的设备上。iPad放前台，iPhone装口袋。',
+            body: '没有网络也能用，数据在iPhone和iPad之间同步。iPad放前台，iPhone装口袋。',
           },
         ],
         stepsHeading: '使用流程',
@@ -66,7 +67,7 @@ export default function Page() {
         faq: [
           {
             q: '没有网络能用吗？',
-            a: '能，100%离线可用。数据保存在您自己的设备上，创建工单、更改状态、记录收款都不需要联网。',
+            a: '能。创建工单、更改状态、记录收款都不需要联网。恢复联网后，数据会在iPhone和iPad之间同步。',
           },
           {
             q: '支持哪些设备？',
@@ -77,8 +78,7 @@ export default function Page() {
             a: '有，应用已完整翻译为简体中文 — 同时支持英语、西班牙语、葡萄牙语、法语、德语、意大利语、俄语和日语。',
           },
         ],
-        footerNote:
-          '由懂维修行业的人开发。立即下载，用中文管理您的维修店。',
+        footerNote: '由懂维修行业的人开发。立即下载，用中文管理您的维修店。',
         inEnglish: 'In English',
       }}
     />
