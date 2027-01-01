@@ -1,19 +1,30 @@
 # Dependabot version updates. Security updates are enabled separately in repo settings.
+# One PR a month per ecosystem: everything that is not ignored lands in a single group.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 1
     groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+      npm:
+        patterns: ["*"]
+    ignore:
+      # Majors need code changes (shiki 1+ and motion 11+ dropped the APIs
+      # mdx/rehype.mjs and StarField.tsx use), so they are done by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Next 16.2.0 to 16.5.3 cannot build page.mdx files that export metadata
+      # under webpack (vercel/next.js#91735). Remove once that is fixed.
+      - dependency-name: "next"
+      - dependency-name: "@next/mdx"
+      - dependency-name: "eslint-config-next"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: monthly
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 1
     groups:
       actions:
         patterns: ["*"]
