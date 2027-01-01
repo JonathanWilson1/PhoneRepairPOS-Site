@@ -48,6 +48,42 @@ export default function Page() {
           'App Store',
           ', traduzidas do inglês.',
         ],
+        faqHeading: 'Preço e perguntas',
+        faq: [
+          {
+            q: 'Quanto custa?',
+            a: 'O PhoneRepairPOS é gratuito para baixar na App Store. Você não precisa de conta nem de cartão para começar.',
+          },
+          {
+            q: 'O que eu preciso para usar?',
+            a: 'Um iPhone ou iPad com iOS 17 ou posterior. O mesmo app funciona nos dois. Não há versão para Android, Windows ou web.',
+          },
+          {
+            q: 'Funciona sem internet?',
+            a: 'Sim. As ordens de serviço, os pagamentos e os recibos funcionam offline e ficam guardados no seu aparelho. Para usar mais de um aparelho, entre com a Apple e adicione os outros escaneando um código QR; a sincronização precisa de conexão.',
+          },
+          {
+            q: 'Com quais impressoras funciona?',
+            a: 'Impressoras térmicas de recibos Bluetooth que usam ESC/POS, com bobinas de 57/58 mm ou 80 mm, e qualquer impressora AirPrint para páginas inteiras. Os recibos também podem ser compartilhados em PDF. Impressoras de recibos que só têm conexão USB ou de rede não podem ser conectadas.',
+          },
+          {
+            q: 'Aceita pagamento com cartão?',
+            a: 'Ele registra os pagamentos, não os processa. Passe o cartão na sua própria maquininha e depois registre Dinheiro, Cartão, Transferência ou Outro na ordem de serviço, inclusive pagamentos parciais.',
+          },
+          {
+            q: 'Quais relatórios eu tenho?',
+            a: 'Vendas por dia, semana, mês e ano, um relatório de fechamento do dia para imprimir e um arquivo CSV das suas vendas.',
+          },
+          {
+            q: 'O que ele não faz?',
+            a: 'Não controla estoque de peças, não calcula imposto a partir de uma alíquota e não envia mensagens automaticamente. Os avisos ao cliente abrem já escritos no Mensagens, WhatsApp ou Mail, e você toca em enviar.',
+          },
+          {
+            q: 'Como consigo ajuda?',
+            a: 'Escreva para nós. Sua mensagem chega aos desenvolvedores:',
+            email: true,
+          },
+        ],
         starsLabel: '5 de 5 estrelas',
         languagesLabel: 'Idiomas',
         inEnglish: 'In English',

@@ -48,6 +48,42 @@ export default function Page() {
           'App Store',
           ', aus dem Englischen übersetzt.',
         ],
+        faqHeading: 'Preis und Fragen',
+        faq: [
+          {
+            q: 'Was kostet es?',
+            a: 'PhoneRepairPOS lässt sich kostenlos aus dem App Store laden. Zum Start brauchst du weder ein Konto noch eine Karte.',
+          },
+          {
+            q: 'Was brauche ich dafür?',
+            a: 'Ein iPhone oder iPad mit iOS 17 oder neuer. Eine App läuft auf beiden. Es gibt keine Version für Android, Windows oder den Browser.',
+          },
+          {
+            q: 'Funktioniert es ohne Internet?',
+            a: 'Ja. Aufträge, Zahlungen und Belege funktionieren offline und werden auf deinem Gerät gespeichert. Für mehrere Geräte meldest du dich mit Apple an und fügst die anderen per QR-Code hinzu; die Synchronisierung braucht eine Verbindung.',
+          },
+          {
+            q: 'Mit welchen Druckern funktioniert es?',
+            a: 'Bluetooth-Thermobondrucker, die ESC/POS verwenden, mit 57/58-mm- oder 80-mm-Rollen, und jeder AirPrint-Drucker für ganze Seiten. Belege lassen sich auch als PDF teilen. Bondrucker, die nur einen USB- oder Netzwerkanschluss haben, können nicht verbunden werden.',
+          },
+          {
+            q: 'Nimmt es Kartenzahlungen an?',
+            a: 'Es erfasst Zahlungen, wickelt sie aber nicht ab. Kassiere die Karte an deinem eigenen Terminal und erfasse dann Bar, Karte, Überweisung oder Sonstiges am Auftrag, auch Teilzahlungen.',
+          },
+          {
+            q: 'Welche Berichte gibt es?',
+            a: 'Umsätze nach Tag, Woche, Monat und Jahr, einen druckbaren Tagesabschluss und eine CSV-Datei deiner Umsätze.',
+          },
+          {
+            q: 'Was kann es nicht?',
+            a: 'Es führt keinen Lagerbestand für Teile, berechnet keine Steuer aus einem Steuersatz und verschickt keine Nachrichten automatisch. Kundennachrichten öffnen sich fertig formuliert in Nachrichten, WhatsApp oder Mail, und du tippst auf Senden.',
+          },
+          {
+            q: 'Wie bekomme ich Hilfe?',
+            a: 'Schreib uns. Deine Nachricht geht an die Entwickler:',
+            email: true,
+          },
+        ],
         starsLabel: '5 von 5 Sternen',
         languagesLabel: 'Sprachen',
         inEnglish: 'In English',

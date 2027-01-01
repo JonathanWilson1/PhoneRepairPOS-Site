@@ -48,6 +48,42 @@ export default function Page() {
           'App Store',
           ', tradotte dall’inglese.',
         ],
+        faqHeading: 'Prezzo e domande',
+        faq: [
+          {
+            q: 'Quanto costa?',
+            a: 'PhoneRepairPOS si scarica gratis dall’App Store. Per iniziare non servono né un account né una carta.',
+          },
+          {
+            q: 'Cosa mi serve per usarlo?',
+            a: 'Un iPhone o un iPad con iOS 17 o successivo. La stessa app funziona su entrambi. Non esiste una versione per Android, Windows o web.',
+          },
+          {
+            q: 'Funziona senza internet?',
+            a: 'Sì. Le schede di riparazione, i pagamenti e le ricevute funzionano offline e restano salvati sul tuo dispositivo. Per usare più dispositivi, accedi con Apple e aggiungi gli altri scansionando un codice QR; la sincronizzazione richiede una connessione.',
+          },
+          {
+            q: 'Con quali stampanti funziona?',
+            a: 'Stampanti termiche per ricevute Bluetooth che usano ESC/POS, con rotoli da 57/58 mm o 80 mm, e qualsiasi stampante AirPrint per le pagine intere. Le ricevute si possono anche condividere in PDF. Le stampanti per ricevute che hanno solo una connessione USB o di rete non si possono collegare.',
+          },
+          {
+            q: 'Accetta pagamenti con carta?',
+            a: 'Registra i pagamenti, non li elabora. Incassa la carta sul tuo terminale, poi registra Contanti, Carta, Bonifico o Altro sulla scheda, compresi i pagamenti parziali.',
+          },
+          {
+            q: 'Quali report offre?',
+            a: 'Vendite per giorno, settimana, mese e anno, un report di fine giornata stampabile e un file CSV delle tue vendite.',
+          },
+          {
+            q: 'Cosa non fa?',
+            a: 'Non gestisce il magazzino dei ricambi, non calcola le imposte da un’aliquota e non invia messaggi in automatico. Gli avvisi al cliente si aprono già scritti in Messaggi, WhatsApp o Mail, e sei tu a premere invia.',
+          },
+          {
+            q: 'Come ricevo assistenza?',
+            a: 'Scrivici. Il tuo messaggio arriva agli sviluppatori:',
+            email: true,
+          },
+        ],
         starsLabel: '5 stelle su 5',
         languagesLabel: 'Lingue',
         inEnglish: 'In English',

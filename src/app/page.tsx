@@ -2,6 +2,7 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { AppStoreButton } from '@/components/AppStoreButton'
+import { Faq, type FaqItem, faqStructuredData } from '@/components/Faq'
 import { PhoneDemo } from '@/components/PhoneDemo'
 import { APP_STORE_URL } from '@/lib/appStore'
 
@@ -44,6 +45,43 @@ const reviews = [
   },
 ]
 
+// Every answer is a fact from /facts. Keep the translated pages in step.
+const faq: FaqItem[] = [
+  {
+    q: 'How much does it cost?',
+    a: 'PhoneRepairPOS is free to download from the App Store. You don’t need an account or a card to start.',
+  },
+  {
+    q: 'What do I need to run it?',
+    a: 'An iPhone or iPad on iOS 17 or later. One app runs on both. There is no Android, Windows or web version.',
+  },
+  {
+    q: 'Does it work without internet?',
+    a: 'Yes. Tickets, payments and receipts work offline and are stored on your device. To use more than one device, sign in with Apple and add the others by scanning a QR code; sync needs a connection.',
+  },
+  {
+    q: 'Which printers does it work with?',
+    a: 'Bluetooth thermal receipt printers that use ESC/POS, on 57/58 mm or 80 mm rolls, and any AirPrint printer for full pages. Receipts can also be shared as a PDF. Receipt printers with only a USB or network connection can’t be connected.',
+  },
+  {
+    q: 'Does it take card payments?',
+    a: 'It records them; it doesn’t process them. Take the card on your own terminal, then record Cash, Card, Bank Transfer or Other against the ticket, including part payments.',
+  },
+  {
+    q: 'What reports do I get?',
+    a: 'Sales by day, week, month and year, a printable end-of-day report and a CSV file of your sales.',
+  },
+  {
+    q: 'What doesn’t it do?',
+    a: 'It doesn’t track parts stock, calculate tax from a tax rate or send messages automatically. Customer updates open ready-written in Messages, WhatsApp or Mail, and you press send.',
+  },
+  {
+    q: 'How do I get help?',
+    a: 'Email us. Your message goes to the developers:',
+    email: true,
+  },
+]
+
 const languages = [
   ['/es', 'Español'],
   ['/pt', 'Português'],
@@ -58,6 +96,12 @@ const languages = [
 export default function Home() {
   return (
     <div className="home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqStructuredData(faq)),
+        }}
+      />
       <header className="home-header">
         <span className="wordmark">
           <img src="/app-icon.png" alt="" width={28} height={28} />
@@ -134,6 +178,8 @@ export default function Home() {
             <a href={`${APP_STORE_URL}?see-all=reviews`}>App Store</a>.
           </p>
         </section>
+
+        <Faq heading="Price and questions" items={faq} />
       </main>
 
       <nav aria-label="Languages" className="home-languages">

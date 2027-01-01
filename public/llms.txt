@@ -32,7 +32,7 @@ First released on the App Store on 13 March 2026. Updated often: 12 updates betw
 - Tax: the shop's tax number and label (VAT, GST, IVA, Sales Tax) printed on receipts.
 - Searchable customer list, repeat customers recognised at intake, repair history per customer.
 - Timestamped ticket notes. Optional signature at collection.
-- Sales reports by day, week and month, a printable end-of-day report, and a CSV of sales in the Files app.
+- Sales reports by day, week, month and year, a printable end-of-day report, and a CSV of sales in the Files app.
 - On-site callouts with a mileage report.
 - Sync across devices: sign in with Apple, then add other iPhones and iPads by scanning a QR code.
 - Data protection: the account and the shop's cloud data can be deleted inside the app. Under UK GDPR the shop is the data controller for its customers' details and Boxroom Software Ltd acts as its data processor; the privacy policy lists where data is stored and the sub-processors.
