@@ -9,6 +9,7 @@ import { AppStoreClickTracker } from '@/components/AppStoreClickTracker'
 import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { APP_STORE_ID, APP_STORE_URL } from '@/lib/appStore'
+import { smartBannerContent } from '@/lib/appStoreCampaign'
 
 import '@/styles/tailwind.css'
 
@@ -67,8 +68,9 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.webmanifest',
-  // Smart App Banner: iOS Safari shows Apple's own install/open bar.
-  itunes: { appId: APP_STORE_ID },
+  // Smart App Banner: iOS Safari shows Apple's own install/open bar. Written
+  // as a raw tag because Next's `itunes` field cannot carry a campaign token.
+  other: { 'apple-itunes-app': smartBannerContent(APP_STORE_ID) },
 }
 
 const structuredData = {
