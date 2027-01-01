@@ -37,6 +37,8 @@ export function AppStoreClickTracker() {
       window.gtag?.('event', 'app_store_click', {
         campaign_token: tagged.token,
         link_text: tagged.anchor.textContent?.trim().slice(0, 100) ?? '',
+        // Which button on the page, where the link says (see AppStoreButton).
+        link_location: tagged.anchor.dataset.linkLocation ?? '',
       })
     }
 
