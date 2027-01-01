@@ -642,6 +642,66 @@ const load = (names: string[]) => {
   for (const name of names) new Image().src = `/demo/${name}.webp`
 }
 
+/*
+  The feature list beside the phone. Each one shows its screen in the phone,
+  so the claim and the proof are the same thing. Every point is checked
+  against the live App Store build (2.1).
+*/
+type Feature = {
+  name: string
+  line: string
+  on: Screen[]
+  to: (f: Flags) => Screen
+}
+
+const FEATURES: Feature[] = [
+  {
+    name: 'Repair tickets',
+    line: 'Colour-coded by stage',
+    on: ['list', ...FILTERS, 'menu'],
+    to: () => 'list',
+  },
+  {
+    name: 'Record payments',
+    line: 'What was paid, and how',
+    on: ['pay', 'paid'],
+    to: (f) => (f.paid ? 'paid' : 'pay'),
+  },
+  {
+    name: 'Receipt printing',
+    line: 'Receipt printers and AirPrint',
+    on: ['print', 'printer'],
+    // The print dialog was captured before payment.
+    to: (f) => (f.paid || f.gone ? 'printer' : 'print'),
+  },
+  {
+    name: 'Customer updates',
+    line: 'SMS, WhatsApp and email',
+    on: ['more', 'notify', 'notify-emma', 'prompt'],
+    to: () => 'notify',
+  },
+  {
+    name: 'Tax & VAT',
+    line: 'Set up once in Back Office',
+    on: ['shop'],
+    to: () => 'shop',
+  },
+]
+
+// True of the app, but with no screen of their own to show.
+const FACTS = ['Free', 'iPhone and iPad', 'Works offline', '16 languages']
+
+// The app's six job-stage colours (AppTheme.status* in the iOS app's
+// DesignSystem/Tokens.swift).
+const STAGE_COLOURS = [
+  '#547abd',
+  '#d1944d',
+  '#80619e',
+  '#c7a34d',
+  '#4f9e73',
+  '#949499',
+]
+
 const START: Flags = { paid: false, ready: false, fresh: false, gone: false }
 
 export function PhoneDemo() {
@@ -715,158 +775,199 @@ export function PhoneDemo() {
   const alt = isFilter(screen) ? FILTER_ALT[screen] : ALT[screen]
 
   return (
-    <div className="demo-wrap" ref={wrap}>
-      <div className="demo">
-        <div className={hint ? 'demo-screen is-hint' : 'demo-screen'}>
-          {tall ? (
-            <>
-              <div
-                key={name}
-                className="demo-scroll"
-                ref={(el) => {
-                  if (el) el.scrollTop = scrollTop.current
-                }}
-                // With a mouse the list drags like a phone screen; touch
-                // and the wheel scroll it natively.
-                onPointerDown={(event) => {
-                  if (event.pointerType !== 'mouse') return
-                  // Safari would otherwise start selecting or dragging the image.
-                  event.preventDefault()
-                  drag.current = {
-                    y: event.clientY,
-                    top: event.currentTarget.scrollTop,
-                    moved: false,
-                  }
-                }}
-                onPointerMove={(event) => {
-                  const d = drag.current
-                  if (!d || !(event.buttons & 1)) return
-                  const dy = event.clientY - d.y
-                  if (Math.abs(dy) > 4 && !d.moved) {
-                    d.moved = true
-                    event.currentTarget.setPointerCapture(event.pointerId)
-                  }
-                  if (d.moved) event.currentTarget.scrollTop = d.top - dy
-                }}
-                onClickCapture={(event) => {
-                  // The click that ends a drag is not a tap.
-                  if (drag.current?.moved) {
-                    event.stopPropagation()
+    <>
+      <div className="demo-wrap" ref={wrap}>
+        <div className="demo">
+          <div className={hint ? 'demo-screen is-hint' : 'demo-screen'}>
+            {tall ? (
+              <>
+                <div
+                  key={name}
+                  className="demo-scroll"
+                  ref={(el) => {
+                    if (el) el.scrollTop = scrollTop.current
+                  }}
+                  // With a mouse the list drags like a phone screen; touch
+                  // and the wheel scroll it natively.
+                  onPointerDown={(event) => {
+                    if (event.pointerType !== 'mouse') return
+                    // Safari would otherwise start selecting or dragging the image.
                     event.preventDefault()
+                    drag.current = {
+                      y: event.clientY,
+                      top: event.currentTarget.scrollTop,
+                      moved: false,
+                    }
+                  }}
+                  onPointerMove={(event) => {
+                    const d = drag.current
+                    if (!d || !(event.buttons & 1)) return
+                    const dy = event.clientY - d.y
+                    if (Math.abs(dy) > 4 && !d.moved) {
+                      d.moved = true
+                      event.currentTarget.setPointerCapture(event.pointerId)
+                    }
+                    if (d.moved) event.currentTarget.scrollTop = d.top - dy
+                  }}
+                  onClickCapture={(event) => {
+                    // The click that ends a drag is not a tap.
+                    if (drag.current?.moved) {
+                      event.stopPropagation()
+                      event.preventDefault()
+                    }
+                    drag.current = null
+                  }}
+                  onDragStart={(event) => event.preventDefault()}
+                  onScroll={(event) => {
+                    const el = event.currentTarget
+                    scrollTop.current = el.scrollTop
+                    setScrolled(el.scrollTop > el.clientHeight * 0.05)
+                  }}
+                >
+                  <div>
+                    <img
+                      src={`/demo/${name}.webp`}
+                      alt={alt}
+                      width={W}
+                      height={Math.round(tall.h)}
+                      onClick={miss}
+                    />
+                    {rows(name).map((spot) => (
+                      <button
+                        key={spot.label}
+                        type="button"
+                        aria-label={spot.label}
+                        className="demo-spot"
+                        style={{
+                          left: `${(spot.at[0] / W) * 100}%`,
+                          top: `${(spot.at[1] / tall.h) * 100}%`,
+                          width: `${(spot.at[2] / W) * 100}%`,
+                          height: `${(spot.at[3] / tall.h) * 100}%`,
+                        }}
+                        onClick={() => go(spot)}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div
+                  className={
+                    scrolled ? 'demo-fade is-top is-on' : 'demo-fade is-top'
                   }
-                  drag.current = null
-                }}
-                onDragStart={(event) => event.preventDefault()}
-                onScroll={(event) => {
-                  const el = event.currentTarget
-                  scrollTop.current = el.scrollTop
-                  setScrolled(el.scrollTop > el.clientHeight * 0.05)
+                />
+                <div
+                  className={
+                    scrolled ? 'demo-fade is-blur is-on' : 'demo-fade is-blur'
+                  }
+                />
+                <div className="demo-fade is-bottom" />
+                <img
+                  className="demo-chrome"
+                  src={`/demo/${tall.bars}.webp`}
+                  alt=""
+                  width={W}
+                  height={H}
+                />
+                <img
+                  className={
+                    scrolled
+                      ? 'demo-chrome demo-title is-on'
+                      : 'demo-chrome demo-title'
+                  }
+                  src="/demo/list-title.webp"
+                  alt=""
+                  width={W}
+                  height={H}
+                />
+              </>
+            ) : (
+              <img
+                key={name}
+                src={`/demo/${name}.webp`}
+                alt={alt}
+                width={W}
+                height={H}
+                onClick={miss}
+              />
+            )}
+            {/* Later spots sit under earlier ones, so list the catch-alls last. */}
+            {spots(screen, flags, home)
+              .slice()
+              .reverse()
+              .map((spot) => (
+                <button
+                  key={`${name}-${spot.label}`}
+                  type="button"
+                  aria-label={spot.label}
+                  className={
+                    spot.at[2] >= W - 1 ? 'demo-spot is-wide' : 'demo-spot'
+                  }
+                  style={{
+                    left: `${(spot.at[0] / W) * 100}%`,
+                    top: `${(spot.at[1] / H) * 100}%`,
+                    width: `${(spot.at[2] / W) * 100}%`,
+                    height: `${(spot.at[3] / H) * 100}%`,
+                  }}
+                  onClick={() => go(spot)}
+                />
+              ))}
+            <p className="demo-toast" role="status">
+              {toast}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="demo-reset"
+          disabled={!changed}
+          onClick={() => {
+            setFlags(START)
+            scrollTop.current = 0
+            setHome('list')
+            setScreen('list')
+          }}
+        >
+          Start again
+        </button>
+      </div>
+      <div className="features">
+        <p className="features-label">See it in the phone</p>
+        <ul>
+          {FEATURES.map((feature) => (
+            <li key={feature.name}>
+              <button
+                type="button"
+                className={feature.on.includes(screen) ? 'is-on' : undefined}
+                aria-pressed={feature.on.includes(screen)}
+                onClick={() => {
+                  go({
+                    label: feature.name,
+                    at: [0, 0, 0, 0],
+                    to: feature.to(flags),
+                  })
+                  // On a phone the demo is above the list, so bring it back.
+                  wrap.current?.scrollIntoView({
+                    block: 'nearest',
+                    behavior: 'smooth',
+                  })
                 }}
               >
-                <div>
-                  <img
-                    src={`/demo/${name}.webp`}
-                    alt={alt}
-                    width={W}
-                    height={Math.round(tall.h)}
-                    onClick={miss}
-                  />
-                  {rows(name).map((spot) => (
-                    <button
-                      key={spot.label}
-                      type="button"
-                      aria-label={spot.label}
-                      className="demo-spot"
-                      style={{
-                        left: `${(spot.at[0] / W) * 100}%`,
-                        top: `${(spot.at[1] / tall.h) * 100}%`,
-                        width: `${(spot.at[2] / W) * 100}%`,
-                        height: `${(spot.at[3] / tall.h) * 100}%`,
-                      }}
-                      onClick={() => go(spot)}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div
-                className={
-                  scrolled ? 'demo-fade is-top is-on' : 'demo-fade is-top'
-                }
-              />
-              <div
-                className={
-                  scrolled ? 'demo-fade is-blur is-on' : 'demo-fade is-blur'
-                }
-              />
-              <div className="demo-fade is-bottom" />
-              <img
-                className="demo-chrome"
-                src={`/demo/${tall.bars}.webp`}
-                alt=""
-                width={W}
-                height={H}
-              />
-              <img
-                className={
-                  scrolled
-                    ? 'demo-chrome demo-title is-on'
-                    : 'demo-chrome demo-title'
-                }
-                src="/demo/list-title.webp"
-                alt=""
-                width={W}
-                height={H}
-              />
-            </>
-          ) : (
-            <img
-              key={name}
-              src={`/demo/${name}.webp`}
-              alt={alt}
-              width={W}
-              height={H}
-              onClick={miss}
-            />
-          )}
-          {/* Later spots sit under earlier ones, so list the catch-alls last. */}
-          {spots(screen, flags, home)
-            .slice()
-            .reverse()
-            .map((spot) => (
-              <button
-                key={`${name}-${spot.label}`}
-                type="button"
-                aria-label={spot.label}
-                className={
-                  spot.at[2] >= W - 1 ? 'demo-spot is-wide' : 'demo-spot'
-                }
-                style={{
-                  left: `${(spot.at[0] / W) * 100}%`,
-                  top: `${(spot.at[1] / H) * 100}%`,
-                  width: `${(spot.at[2] / W) * 100}%`,
-                  height: `${(spot.at[3] / H) * 100}%`,
-                }}
-                onClick={() => go(spot)}
-              />
-            ))}
-          <p className="demo-toast" role="status">
-            {toast}
-          </p>
-        </div>
+                <strong>{feature.name}</strong>
+                <span>
+                  {feature.name === 'Repair tickets' ? (
+                    <i className="stages" aria-hidden="true">
+                      {STAGE_COLOURS.map((c) => (
+                        <b key={c} style={{ background: c }} />
+                      ))}
+                    </i>
+                  ) : null}
+                  {feature.line}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="facts">{FACTS.join(' · ')}</p>
       </div>
-      <button
-        type="button"
-        className="demo-reset"
-        disabled={!changed}
-        onClick={() => {
-          setFlags(START)
-          scrollTop.current = 0
-          setHome('list')
-          setScreen('list')
-        }}
-      >
-        Start again
-      </button>
-    </div>
+    </>
   )
 }

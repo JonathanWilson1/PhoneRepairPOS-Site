@@ -128,23 +128,73 @@
   margin: 2.5rem auto 0;
 }
 
-.points {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1.5rem;
+/* The features are buttons: each shows its screen in the phone. */
+.features {
   width: 100%;
   max-width: 26rem;
+  text-align: left;
+}
+
+.features-label {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.features ul {
   margin: 0;
   padding: 0;
   list-style: none;
-  text-align: left;
-  font-size: 0.9375rem;
-  font-weight: 500;
 }
 
-.points li {
-  padding: 0.625rem 0;
-  border-top: 1px solid var(--line);
+.features button {
+  display: grid;
+  gap: 0.125rem;
+  width: 100%;
+  padding: 0.75rem 0 0.75rem 1rem;
+  border: 0;
+  border-left: 2px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.features button strong {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.features button span {
+  font-size: 0.875rem;
+}
+
+.features button:hover strong,
+.features button.is-on strong {
+  opacity: 1;
+}
+
+.features button.is-on {
+  border-left-color: var(--ink);
+}
+
+.features button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.facts {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .stages {
@@ -204,14 +254,6 @@
     justify-content: center;
     align-items: center;
     gap: 3.5rem;
-  }
-
-  .points {
-    grid-template-columns: 1fr;
-  }
-
-  .points li:last-child {
-    border-bottom: 1px solid var(--line);
   }
 
   .get {

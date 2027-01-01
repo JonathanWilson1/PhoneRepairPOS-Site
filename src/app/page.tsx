@@ -25,31 +25,6 @@ export const metadata: Metadata = {
   },
 }
 
-// Every point is checked against the live App Store build (2.1). Keep this
-// short: it is the whole feature list.
-const points = [
-  'Free',
-  'iPhone and iPad',
-  'Works offline',
-  'Colour-coded repair tickets',
-  'Record payments',
-  'Receipt printing',
-  'SMS & WhatsApp updates',
-  'Tax & VAT',
-  '16 languages',
-]
-
-// The app's six job-stage colours (AppTheme.status* in the iOS app's
-// DesignSystem/Tokens.swift).
-const stageColours = [
-  '#547abd',
-  '#d1944d',
-  '#80619e',
-  '#c7a34d',
-  '#4f9e73',
-  '#949499',
-]
-
 // Real App Store reviews, quoted in full and unedited.
 const reviews = [
   {
@@ -104,20 +79,6 @@ export default function Home() {
 
           <div className="stage">
             <PhoneDemo />
-            <ul className="points">
-              {points.map((point) => (
-                <li key={point}>
-                  {point.startsWith('Colour') ? (
-                    <i className="stages" aria-hidden="true">
-                      {stageColours.map((c) => (
-                        <b key={c} style={{ background: c }} />
-                      ))}
-                    </i>
-                  ) : null}
-                  {point}
-                </li>
-              ))}
-            </ul>
             <div className="get">
               <p className="try">
                 Try it: tap a ticket. These are real screens from the app;
