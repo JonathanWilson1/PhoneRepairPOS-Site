@@ -1,5 +1,6 @@
-export const APP_STORE_URL =
-  'https://apps.apple.com/app/phone-repair-pos/id6759859240'
+export const APP_STORE_ID = '6759859240'
+
+export const APP_STORE_URL = `https://apps.apple.com/app/phone-repair-pos/id${APP_STORE_ID}`
 
 /**
  * The one download button, as Tailwind classes, for pages that do not load the

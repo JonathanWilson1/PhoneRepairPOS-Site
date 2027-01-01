@@ -8,7 +8,7 @@ import { Analytics } from '@/components/Analytics'
 import { AppStoreClickTracker } from '@/components/AppStoreClickTracker'
 import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
-import { APP_STORE_URL } from '@/lib/appStore'
+import { APP_STORE_ID, APP_STORE_URL } from '@/lib/appStore'
 
 import '@/styles/tailwind.css'
 
@@ -67,6 +67,8 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.webmanifest',
+  // Smart App Banner: iOS Safari shows Apple's own install/open bar.
+  itunes: { appId: APP_STORE_ID },
 }
 
 const structuredData = {
