@@ -102,12 +102,6 @@ const structuredData = {
         'The point-of-sale app for cell phone repair shops, on iPhone and iPad. No sales call and no sign-up. Repair tickets, payments, receipts you can edit and SMS or WhatsApp customer updates. Works offline.',
       url: 'https://phonerepairpos.app',
       installUrl: APP_STORE_URL,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
     },
   ],
 }
