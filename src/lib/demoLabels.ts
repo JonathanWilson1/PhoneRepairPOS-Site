@@ -56,7 +56,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Avisos al cliente',
         line: 'SMS, WhatsApp o correo cuando esté listo',
       },
-      tax: { name: 'Impuestos e IVA', line: 'Tu tasa, configurada una vez' },
+      tax: { name: 'Impuestos e IVA', line: 'Tu número fiscal, en cada recibo' },
     },
     say: {
       sent: 'Solo demo: no se envió nada por {channel}',
@@ -94,7 +94,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Avisos ao cliente',
         line: 'SMS, WhatsApp ou e-mail quando ficar pronto',
       },
-      tax: { name: 'Impostos', line: 'Sua alíquota, definida uma vez' },
+      tax: { name: 'Impostos', line: 'Seu número fiscal, em cada recibo' },
     },
     say: {
       sent: 'Só demonstração: nada foi enviado por {channel}',
@@ -132,7 +132,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Notifications client',
         line: 'SMS, WhatsApp ou e-mail quand c’est prêt',
       },
-      tax: { name: 'Taxes et TVA', line: 'Votre taux, réglé une fois' },
+      tax: { name: 'Taxes et TVA', line: 'Votre numéro de TVA, sur chaque reçu' },
     },
     say: {
       sent: 'Démo uniquement : rien n’a été envoyé par {channel}',
@@ -170,7 +170,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Kunden-Benachrichtigungen',
         line: 'SMS, WhatsApp oder E-Mail, sobald es fertig ist',
       },
-      tax: { name: 'Steuern & MwSt.', line: 'Ihr Satz, einmal eingestellt' },
+      tax: { name: 'Steuern & MwSt.', line: 'Ihre Steuernummer, auf jedem Beleg' },
     },
     say: {
       sent: 'Nur Demo: Es wurde nichts per {channel} gesendet',
@@ -210,7 +210,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       },
       tax: {
         name: 'Tasse e IVA',
-        line: 'La tua aliquota, impostata una volta',
+        line: 'La tua partita IVA, su ogni ricevuta',
       },
     },
     say: {
@@ -249,7 +249,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'お客様への連絡',
         line: '修理完了をSMS・WhatsApp・メールで',
       },
-      tax: { name: '消費税', line: '税率の設定は一度だけ' },
+      tax: { name: '消費税', line: '税番号をすべてのレシートに' },
     },
     say: {
       sent: 'デモのため、{channel}は送信されていません',
@@ -287,7 +287,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: 'Уведомления клиентам',
         line: 'SMS, WhatsApp или email, когда готово',
       },
-      tax: { name: 'Налоги и НДС', line: 'Ваша ставка, один раз' },
+      tax: { name: 'Налоги и НДС', line: 'Ваш налоговый номер на каждом чеке' },
     },
     say: {
       sent: 'Только демо: по {channel} ничего не отправлено',
@@ -316,7 +316,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
         name: '客户通知',
         line: '修好后通过短信、WhatsApp或邮件通知',
       },
-      tax: { name: '税费', line: '您的税率，设置一次即可' },
+      tax: { name: '税费', line: '您的税号，印在每张收据上' },
     },
     say: {
       sent: '仅为演示：未通过{channel}发送任何内容',
