@@ -26,7 +26,16 @@ const FILTERS = [
   'owing',
 ] as const
 type Filter = (typeof FILTERS)[number]
-type Ticket = 'lucy' | 'emma' | 'aisha' | 'david' | 'mike' | 'alex'
+type Ticket =
+  | 'lucy'
+  | 'emma'
+  | 'aisha'
+  | 'david'
+  | 'mike'
+  | 'marco'
+  | 'sarah'
+  | 'priya'
+  | 'alex'
 type Screen =
   | 'list'
   | Filter
@@ -102,6 +111,10 @@ const ALT: Record<Exclude<Screen, Filter>, string> = {
   aisha: 'Aisha Okafor’s ticket: an iPhone 15 Plus.',
   david: 'David Brown’s ticket: an iPad Air 5, waiting for parts.',
   mike: 'Mike Chen’s ticket: a Samsung Galaxy S24.',
+  marco: 'Marco Rossi’s ticket: a OnePlus 12 whose rear camera will not focus.',
+  sarah: 'Sarah Johnson’s ticket: an iPhone 14 Pro with a cracked screen.',
+  priya:
+    'Priya Sharma’s ticket: an iPhone 16 with an unresponsive home button.',
   alex: 'The new ticket for Alex Morgan, in Received.',
   menu: 'The filter menu: every stage with its ticket count.',
   search: 'Ticket search, with the keyboard up.',
@@ -130,12 +143,64 @@ const ALT: Record<Exclude<Screen, Filter>, string> = {
 
 // Where each ticket sits in each list image (the row's y, in points).
 const ROWS: Record<string, Partial<Record<Ticket, number>>> = {
-  list: { lucy: 228, emma: 366, aisha: 466, david: 624, mike: 763 },
-  'list-paid': { lucy: 228, emma: 366, aisha: 466, david: 624, mike: 763 },
-  'list-ready': { emma: 228, lucy: 328, aisha: 466, david: 624, mike: 763 },
-  'list-both': { emma: 228, lucy: 328, aisha: 466, david: 624, mike: 763 },
-  'list-gone': { emma: 228, aisha: 328, david: 486, mike: 624 },
-  'list-ready-gone': { emma: 228, aisha: 386, david: 544, mike: 682 },
+  list: {
+    lucy: 228,
+    emma: 367,
+    aisha: 467,
+    david: 625,
+    mike: 763,
+    marco: 863,
+    sarah: 1002,
+    priya: 1102,
+  },
+  'list-paid': {
+    lucy: 228,
+    emma: 367,
+    aisha: 467,
+    david: 625,
+    mike: 763,
+    marco: 863,
+    sarah: 1002,
+    priya: 1102,
+  },
+  'list-ready': {
+    emma: 228,
+    lucy: 329,
+    aisha: 467,
+    david: 625,
+    mike: 763,
+    marco: 864,
+    sarah: 1002,
+    priya: 1102,
+  },
+  'list-both': {
+    emma: 228,
+    lucy: 329,
+    aisha: 467,
+    david: 625,
+    mike: 763,
+    marco: 864,
+    sarah: 1002,
+    priya: 1102,
+  },
+  'list-gone': {
+    emma: 228,
+    aisha: 329,
+    david: 487,
+    mike: 625,
+    marco: 725,
+    sarah: 864,
+    priya: 964,
+  },
+  'list-ready-gone': {
+    emma: 228,
+    aisha: 387,
+    david: 545,
+    mike: 683,
+    marco: 783,
+    sarah: 921,
+    priya: 1022,
+  },
   'list-new': { alex: 228 },
   'filter-received': {},
   'filter-diagnosing': { mike: 187 },
@@ -145,6 +210,21 @@ const ROWS: Record<string, Partial<Record<Ticket, number>>> = {
   'filter-collected': {},
   'filter-owing': { lucy: 228 },
   found: { lucy: 174, emma: 312, aisha: 412 },
+}
+
+/*
+  The full ticket list is taller than the screen, so it scrolls: each of these
+  is the whole list stitched from captures taken at the top and the bottom,
+  with its height in points. The status bar and the bars at the bottom stay
+  put, so they are a separate image laid over the top.
+*/
+const TALL: Record<string, { h: number; bars: string }> = {
+  list: { h: 1289.67, bars: 'bars' },
+  'list-paid': { h: 1289.67, bars: 'bars' },
+  'list-ready': { h: 1289.67, bars: 'bars-ready' },
+  'list-both': { h: 1289.67, bars: 'bars-ready' },
+  'list-gone': { h: 1151.67, bars: 'bars-gone' },
+  'list-ready-gone': { h: 1209.33, bars: 'bars-gone' },
 }
 
 // The filter chips scroll, so each image has them in a different place: [x, width].
@@ -275,7 +355,8 @@ function spots(screen: Screen, f: Flags, home: Screen): Spot[] {
   switch (screen) {
     case 'list':
       return [
-        ...rows(image('list', f)),
+        // A tall list's rows scroll with it, so they are drawn with the list.
+        ...(TALL[image('list', f)] ? [] : rows(image('list', f))),
         ...(untouched
           ? [
               ...chips('list'),
@@ -384,6 +465,9 @@ function spots(screen: Screen, f: Flags, home: Screen): Spot[] {
     case 'aisha':
     case 'david':
     case 'mike':
+    case 'marco':
+    case 'sarah':
+    case 'priya':
     case 'alex':
       return [back]
     case 'customer':
@@ -529,6 +613,11 @@ const ALL = [
   'aisha',
   'david',
   'mike',
+  'marco',
+  'sarah',
+  'priya',
+  'bars-ready',
+  'bars-gone',
   'more',
   'notify',
   'notify-emma',
@@ -548,7 +637,7 @@ const ALL = [
   'reports',
 ]
 
-const FIRST = ['lucy', 'emma', 'aisha', 'david', 'mike']
+const FIRST = ['lucy', 'emma', 'aisha', 'david', 'mike', 'list-title']
 const load = (names: string[]) => {
   for (const name of names) new Image().src = `/demo/${name}.webp`
 }
@@ -564,8 +653,11 @@ export function PhoneDemo() {
   const [hint, setHint] = useState(false)
   const used = useRef(false)
   const timers = useRef<number[]>([])
+  // How far down the ticket list is, kept so a ticket returns to the same place.
+  const scrollTop = useRef(0)
+  const [scrolled, setScrolled] = useState(false)
 
-  // The five tickets load once the page is idle; the rest on the first tap.
+  // The first tickets load once the page is idle; the rest on the first tap.
   useEffect(() => {
     const id = window.setTimeout(() => load(FIRST), 1200)
     return () => window.clearTimeout(id)
@@ -588,6 +680,7 @@ export function PhoneDemo() {
     if (spot.set) setFlags({ ...flags, ...spot.set })
     // A change to the shop outdates the filtered captures.
     if (spot.set) setHome('list')
+    if (spot.set) scrollTop.current = 0
     else if (spot.to === 'list' || isFilter(spot.to)) setHome(spot.to)
     setScreen(spot.to)
     setToast(spot.say ?? '')
@@ -603,19 +696,92 @@ export function PhoneDemo() {
   const changed =
     screen !== 'list' || flags.paid || flags.ready || flags.fresh || flags.gone
   const name = image(screen, flags)
+  const tall = screen === 'list' ? TALL[name] : undefined
+  const alt = isFilter(screen) ? FILTER_ALT[screen] : ALT[screen]
 
   return (
     <div className="demo-wrap">
       <div className="demo">
         <div className={hint ? 'demo-screen is-hint' : 'demo-screen'}>
-          <img
-            key={name}
-            src={`/demo/${name}.webp`}
-            alt={isFilter(screen) ? FILTER_ALT[screen] : ALT[screen]}
-            width={W}
-            height={H}
-            onClick={miss}
-          />
+          {tall ? (
+            <>
+              <div
+                key={name}
+                className="demo-scroll"
+                ref={(el) => {
+                  if (el) el.scrollTop = scrollTop.current
+                }}
+                onScroll={(event) => {
+                  const el = event.currentTarget
+                  scrollTop.current = el.scrollTop
+                  setScrolled(el.scrollTop > el.clientHeight * 0.05)
+                }}
+              >
+                <div>
+                  <img
+                    src={`/demo/${name}.webp`}
+                    alt={alt}
+                    width={W}
+                    height={Math.round(tall.h)}
+                    onClick={miss}
+                  />
+                  {rows(name).map((spot) => (
+                    <button
+                      key={spot.label}
+                      type="button"
+                      aria-label={spot.label}
+                      className="demo-spot"
+                      style={{
+                        left: `${(spot.at[0] / W) * 100}%`,
+                        top: `${(spot.at[1] / tall.h) * 100}%`,
+                        width: `${(spot.at[2] / W) * 100}%`,
+                        height: `${(spot.at[3] / tall.h) * 100}%`,
+                      }}
+                      onClick={() => go(spot)}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div
+                className={
+                  scrolled ? 'demo-fade is-top is-on' : 'demo-fade is-top'
+                }
+              />
+              <div
+                className={
+                  scrolled ? 'demo-fade is-blur is-on' : 'demo-fade is-blur'
+                }
+              />
+              <div className="demo-fade is-bottom" />
+              <img
+                className="demo-chrome"
+                src={`/demo/${tall.bars}.webp`}
+                alt=""
+                width={W}
+                height={H}
+              />
+              <img
+                className={
+                  scrolled
+                    ? 'demo-chrome demo-title is-on'
+                    : 'demo-chrome demo-title'
+                }
+                src="/demo/list-title.webp"
+                alt=""
+                width={W}
+                height={H}
+              />
+            </>
+          ) : (
+            <img
+              key={name}
+              src={`/demo/${name}.webp`}
+              alt={alt}
+              width={W}
+              height={H}
+              onClick={miss}
+            />
+          )}
           {/* Later spots sit under earlier ones, so list the catch-alls last. */}
           {spots(screen, flags, home)
             .slice()
@@ -648,6 +814,7 @@ export function PhoneDemo() {
         disabled={!changed}
         onClick={() => {
           setFlags(START)
+          scrollTop.current = 0
           setHome('list')
           setScreen('list')
         }}

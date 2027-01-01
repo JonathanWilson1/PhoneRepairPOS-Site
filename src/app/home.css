@@ -280,6 +280,111 @@
   animation: slide 0.2s ease-out both;
 }
 
+/* The ticket list scrolls inside the phone, under the app's own bars. */
+.demo-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.demo-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-scroll > div {
+  position: relative;
+}
+
+.demo-screen .demo-scroll img {
+  height: auto;
+}
+
+/* The app dims the list where it runs under the bars; these are its measured values. */
+.demo-fade {
+  position: absolute;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.demo-fade.is-top {
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  height: 14.64%;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.86) 43%,
+    rgb(0 0 0 / 0.83) 51%,
+    rgb(0 0 0 / 0.79) 57%,
+    rgb(0 0 0 / 0.64) 63%,
+    rgb(0 0 0 / 0.6) 69%,
+    rgb(0 0 0 / 0.47) 74%,
+    rgb(0 0 0 / 0.31) 80%,
+    rgb(0 0 0 / 0.19) 86%,
+    rgb(0 0 0 / 0.1) 91%,
+    rgb(0 0 0 / 0)
+  );
+}
+
+.demo-fade.is-top.is-on {
+  opacity: 1;
+}
+
+/* The app also softens what runs under its top bar. */
+.demo-fade.is-blur {
+  top: 0;
+  height: 10%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.demo-fade.is-blur.is-on {
+  opacity: 1;
+}
+
+.demo-fade.is-bottom {
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0),
+    rgb(0 0 0 / 0.07) 9%,
+    rgb(0 0 0 / 0.1) 14%,
+    rgb(0 0 0 / 0.19) 19%,
+    rgb(0 0 0 / 0.28) 23%,
+    rgb(0 0 0 / 0.4) 28%,
+    rgb(0 0 0 / 0.5) 33%,
+    rgb(0 0 0 / 0.6) 37%,
+    rgb(0 0 0 / 0.69) 42%,
+    rgb(0 0 0 / 0.76) 47%,
+    rgb(0 0 0 / 0.79) 51%,
+    rgb(0 0 0 / 0.83) 56%,
+    rgb(0 0 0 / 0.86)
+  );
+}
+
+.demo-screen .demo-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+.demo-screen .demo-title {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.demo-screen .demo-title.is-on {
+  opacity: 1;
+}
+
 .demo-spot {
   position: absolute;
   padding: 0;
