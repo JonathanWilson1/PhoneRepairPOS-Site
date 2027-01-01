@@ -653,6 +653,7 @@ export function PhoneDemo() {
   const [hint, setHint] = useState(false)
   const used = useRef(false)
   const timers = useRef<number[]>([])
+  const wrap = useRef<HTMLDivElement>(null)
   // How far down the ticket list is, kept so a ticket returns to the same place.
   const scrollTop = useRef(0)
   const [scrolled, setScrolled] = useState(false)
@@ -669,7 +670,8 @@ export function PhoneDemo() {
   }
 
   function go(spot: Spot) {
-    if (!used.current) {
+    const first = !used.current
+    if (first) {
       used.current = true
       load(ALL)
       ;(window as { gtag?: (...args: unknown[]) => void }).gtag?.(
@@ -678,6 +680,8 @@ export function PhoneDemo() {
         { link_location: 'home_hero' },
       )
     }
+    // The first tap, and every change to the shop, points at the download.
+    if (first || spot.set) beckon()
     if (spot.set) setFlags({ ...flags, ...spot.set })
     // A change to the shop outdates the filtered captures.
     if (spot.set) setHome('list')
@@ -686,6 +690,16 @@ export function PhoneDemo() {
     setScreen(spot.to)
     setToast(spot.say ?? '')
     if (spot.say) later(() => setToast(''), 2600)
+  }
+
+  // Rings the QR code and App Store button beside the phone (see home.css).
+  function beckon() {
+    const stage = wrap.current?.closest('.stage')
+    if (!stage) return
+    stage.classList.add('is-used')
+    stage.classList.remove('is-pulse')
+    void (stage as HTMLElement).offsetWidth
+    stage.classList.add('is-pulse')
   }
 
   // A tap that lands on nothing shows where the live parts are.
@@ -701,7 +715,7 @@ export function PhoneDemo() {
   const alt = isFilter(screen) ? FILTER_ALT[screen] : ALT[screen]
 
   return (
-    <div className="demo-wrap">
+    <div className="demo-wrap" ref={wrap}>
       <div className="demo">
         <div className={hint ? 'demo-screen is-hint' : 'demo-screen'}>
           {tall ? (
