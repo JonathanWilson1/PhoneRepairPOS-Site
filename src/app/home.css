@@ -197,19 +197,6 @@
   line-height: 1.6;
 }
 
-.stages {
-  display: inline-flex;
-  gap: 3px;
-  margin-right: 0.5rem;
-  vertical-align: middle;
-}
-
-.stages b {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
 /* On a phone the App Store button comes first, above the demo. */
 .get {
   order: -1;

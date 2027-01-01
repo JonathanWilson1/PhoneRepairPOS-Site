@@ -73,8 +73,8 @@ export default function Home() {
         <section className="hero">
           <h1>The free POS for cell phone repair shops</h1>
           <p className="lede">
-            Repair tickets, payments, receipts and customer updates, in sync
-            across iPhone and iPad.
+            No sales call. No sign-up. Download the app and start taking repairs
+            today.
           </p>
 
           <div className="stage">
@@ -100,10 +100,12 @@ export default function Home() {
         </section>
 
         <section className="underdog">
-          <h2>One developer. No monthly bill.</h2>
+          <h2>One developer. No sales team.</h2>
           <p>
-            The big repair-shop suites charge every month. PhoneRepairPOS is the
-            independent, free alternative, built and supported by one person.
+            The big repair-shop suites want a demo call and a contract before
+            you can try them. PhoneRepairPOS is the independent alternative,
+            built and supported by one person: download it and you are running
+            your shop.
           </p>
           <p>
             Made by{' '}

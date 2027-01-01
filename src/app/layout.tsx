@@ -27,12 +27,11 @@ const monaSans = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default:
-      'Free POS for Cell Phone Repair Shops — PhoneRepairPOS',
+    default: 'Free POS for Cell Phone Repair Shops — PhoneRepairPOS',
     template: '%s — PhoneRepairPOS',
   },
   description:
-    'Free cell phone repair POS for iPhone and iPad, with no monthly fee. Repair tickets, payments, receipt printing and SMS or WhatsApp customer updates. Works offline, in 16 languages.',
+    'Free cell phone repair POS for iPhone and iPad. No sales call and no sign-up: download it and start. Repair tickets, payments, receipts you can edit and SMS or WhatsApp customer updates. Works offline.',
   keywords: [
     'cell phone repair POS',
     'cell phone repair POS system',

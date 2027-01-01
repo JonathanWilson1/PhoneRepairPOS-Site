@@ -58,6 +58,8 @@ type Screen =
   | 'shop'
   | 'sales'
   | 'printer'
+  | 'receipt'
+  | 'receipt-edit'
   | 'reports'
 
 type Spot = {
@@ -138,6 +140,9 @@ const ALT: Record<Exclude<Screen, Filter>, string> = {
   sales: 'Back Office, Sales: reports, pickup signatures and sales data.',
   printer:
     'Back Office, Printer: receipt content, Bluetooth printers and AirPrint.',
+  receipt:
+    'Receipt content: a preview of the shop’s receipt, with paper size and an Edit button.',
+  'receipt-edit': 'Editing the receipt: the shop’s own wording and layout.',
   reports: 'Sales reports: takings by day, week, month and year.',
 }
 
@@ -570,8 +575,27 @@ function spots(screen: Screen, f: Flags, home: Screen): Spot[] {
         },
       ]
     case 'shop':
-    case 'printer':
       return [back, ...TABS]
+    case 'printer':
+      return [
+        back,
+        ...TABS,
+        { label: 'Receipt content', at: [20, 150, 400, 75], to: 'receipt' },
+      ]
+    case 'receipt':
+      return [
+        { label: 'Back to Printer', at: BACK, to: 'printer' },
+        {
+          label: 'Edit the receipt',
+          at: [318, 58, 106, 52],
+          to: 'receipt-edit',
+        },
+      ]
+    case 'receipt-edit':
+      return [
+        { label: 'Back to Printer', at: BACK, to: 'printer' },
+        { label: 'Preview the receipt', at: [282, 58, 142, 52], to: 'receipt' },
+      ]
     case 'sales':
       return [
         back,
@@ -634,6 +658,8 @@ const ALL = [
   'shop',
   'sales',
   'printer',
+  'receipt',
+  'receipt-edit',
   'reports',
 ]
 
@@ -657,9 +683,15 @@ type Feature = {
 const FEATURES: Feature[] = [
   {
     name: 'Repair tickets',
-    line: 'Colour-coded by stage',
+    line: 'Every job, from drop-off to collection',
     on: ['list', ...FILTERS, 'menu'],
     to: () => 'list',
+  },
+  {
+    name: 'Book in a repair',
+    line: 'Device, issue and customer on one form',
+    on: ['new', 'filled', 'alex'],
+    to: () => 'new',
   },
   {
     name: 'Record payments',
@@ -668,11 +700,10 @@ const FEATURES: Feature[] = [
     to: (f) => (f.paid ? 'paid' : 'pay'),
   },
   {
-    name: 'Receipt printing',
-    line: 'Receipt printers and AirPrint',
-    on: ['print', 'printer'],
-    // The print dialog was captured before payment.
-    to: (f) => (f.paid || f.gone ? 'printer' : 'print'),
+    name: 'Receipts you can edit',
+    line: 'Your wording and terms, then print',
+    on: ['receipt', 'receipt-edit', 'print', 'printer'],
+    to: () => 'receipt',
   },
   {
     name: 'Customer updates',
@@ -689,18 +720,7 @@ const FEATURES: Feature[] = [
 ]
 
 // True of the app, but with no screen of their own to show.
-const FACTS = ['Free', 'iPhone and iPad', 'Works offline', '16 languages']
-
-// The app's six job-stage colours (AppTheme.status* in the iOS app's
-// DesignSystem/Tokens.swift).
-const STAGE_COLOURS = [
-  '#547abd',
-  '#d1944d',
-  '#80619e',
-  '#c7a34d',
-  '#4f9e73',
-  '#949499',
-]
+const FACTS = ['No account needed', 'Works offline', 'iPhone and iPad']
 
 const START: Flags = { paid: false, ready: false, fresh: false, gone: false }
 
@@ -952,16 +972,7 @@ export function PhoneDemo() {
                 }}
               >
                 <strong>{feature.name}</strong>
-                <span>
-                  {feature.name === 'Repair tickets' ? (
-                    <i className="stages" aria-hidden="true">
-                      {STAGE_COLOURS.map((c) => (
-                        <b key={c} style={{ background: c }} />
-                      ))}
-                    </i>
-                  ) : null}
-                  {feature.line}
-                </span>
+                <span>{feature.line}</span>
               </button>
             </li>
           ))}
