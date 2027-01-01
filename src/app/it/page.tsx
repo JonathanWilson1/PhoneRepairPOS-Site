@@ -4,9 +4,9 @@ import { LocalizedLanding } from '@/components/LocalizedLanding'
 import { hreflangAlternates } from '@/components/landingAlternates'
 
 export const metadata: Metadata = {
-  title: 'Software Gratuito per Negozi di Riparazione Cellulari',
+  title: 'Software per Negozi di Riparazione Cellulari',
   description:
-    'Software POS gratuito per negozi di riparazione cellulari — nessun canone mensile, nessun abbonamento. Schede di riparazione, avvisi SMS e WhatsApp, pagamenti e ricevute su iPhone e iPad. Funziona offline, in italiano.',
+    'Software POS per negozi di riparazione cellulari, senza chiamate commerciali né registrazione. Schede di riparazione, avvisi SMS e WhatsApp, pagamenti e ricevute su iPhone e iPad. Funziona offline, in italiano.',
   alternates: hreflangAlternates('/it'),
   openGraph: { locale: 'it_IT' },
 }
@@ -16,11 +16,10 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         langName: 'Italiano',
-        heroTitle: 'Il gestionale gratuito per il tuo negozio di riparazione cellulari',
-        heroAccent: 'gratuito',
+        heroTitle: 'Il gestionale per il tuo negozio di riparazione cellulari',
         heroSubtitle:
-          'Crea schede di riparazione, segui ogni intervento e incassa — tutto da iPhone o iPad. Nessun canone mensile, nessun abbonamento, nessuna registrazione. Scarica e inizia a lavorare in un minuto, completamente in italiano.',
-        cta: "Scarica gratis dall'App Store",
+          'Crea schede di riparazione, segui ogni intervento e incassa — tutto da iPhone o iPad. Nessuna chiamata commerciale, nessuna registrazione. Scarica e inizia a lavorare in un minuto, completamente in italiano.',
+        cta: "Scarica dall'App Store",
         featuresHeading: 'Tutto ciò che serve al tuo negozio',
         features: [
           {
@@ -66,10 +65,6 @@ export default function Page() {
         faqHeading: 'Domande frequenti',
         faq: [
           {
-            q: 'È davvero gratuito?',
-            a: 'Sì. Nessun canone, nessuna carta di credito, nessun periodo di prova. I concorrenti fanno pagare da 39 a 149 $ al mese per le stesse funzioni.',
-          },
-          {
             q: 'Funziona senza Internet?',
             a: 'Sì, al 100%. I dati sono salvati sul tuo dispositivo. Non serve connessione per creare schede, cambiare stato o registrare pagamenti.',
           },
@@ -83,7 +78,7 @@ export default function Page() {
           },
         ],
         footerNote:
-          'Creato da chi conosce i negozi di riparazione. Nessun costo nascosto: scaricala oggi e gestisci il tuo negozio in italiano.',
+          'Creato da chi conosce i negozi di riparazione. Scaricala oggi e gestisci il tuo negozio in italiano.',
         inEnglish: 'In English',
       }}
     />

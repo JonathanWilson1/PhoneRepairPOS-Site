@@ -4,9 +4,9 @@ import { LocalizedLanding } from '@/components/LocalizedLanding'
 import { hreflangAlternates } from '@/components/landingAlternates'
 
 export const metadata: Metadata = {
-  title: 'POS Gratis para Tiendas de Reparación de Celulares y Móviles',
+  title: 'POS para Tiendas de Reparación de Celulares y Móviles',
   description:
-    'Sistema POS gratuito para talleres de reparación de celulares — sin mensualidades ni suscripción. Tickets de reparación, avisos por SMS y WhatsApp, pagos y recibos en iPhone y iPad. Funciona sin conexión, en español.',
+    'Sistema POS para talleres de reparación de celulares, sin llamada de ventas ni registro. Tickets de reparación, avisos por SMS y WhatsApp, pagos y recibos en iPhone y iPad. Funciona sin conexión, en español.',
   alternates: hreflangAlternates('/es'),
   openGraph: { locale: 'es' },
 }
@@ -16,11 +16,10 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         langName: 'Español',
-        heroTitle: 'El POS gratis para talleres de reparación de celulares',
-        heroAccent: 'gratis',
+        heroTitle: 'El POS para talleres de reparación de celulares',
         heroSubtitle:
-          'Crea tickets, controla cada reparación y cobra — todo desde tu iPhone o iPad. Sin mensualidades, sin suscripción, sin registro. Descárgala y empieza a trabajar en un minuto, completamente en español.',
-        cta: 'Descargar gratis en el App Store',
+          'Crea tickets, controla cada reparación y cobra — todo desde tu iPhone o iPad. Sin llamada de ventas, sin registro. Descárgala y empieza a trabajar en un minuto, completamente en español.',
+        cta: 'Descargar en el App Store',
         featuresHeading: 'Todo lo que tu taller necesita',
         features: [
           {
@@ -66,10 +65,6 @@ export default function Page() {
         faqHeading: 'Preguntas frecuentes',
         faq: [
           {
-            q: '¿De verdad es gratis?',
-            a: 'Sí. Sin mensualidades, sin tarjeta de crédito, sin periodo de prueba. La competencia cobra entre $39 y $149 dólares al mes por lo mismo.',
-          },
-          {
             q: '¿Funciona sin conexión a internet?',
             a: 'Sí, al 100%. Tus datos se guardan en tu propio dispositivo. No necesitas internet para crear tickets, cambiar estados ni registrar pagos.',
           },
@@ -83,7 +78,7 @@ export default function Page() {
           },
         ],
         footerNote:
-          'Creada por gente que conoce los talleres de reparación. Sin costos ocultos: descárgala hoy y administra tu taller en español.',
+          'Creada por gente que conoce los talleres de reparación. Descárgala hoy y administra tu taller en español.',
         inEnglish: 'In English',
       }}
     />

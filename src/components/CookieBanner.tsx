@@ -77,18 +77,18 @@ export function CookieBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#1c1c1e] px-6 py-4 shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#1c1c1e] px-4 py-3 shadow-lg sm:px-6 sm:py-4"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[0.8125rem]/6 text-gray-300">
-          We use analytics cookies to understand how the site is used. They are
-          only set if you accept. See our{' '}
+      <div className="mx-auto flex max-w-5xl items-center gap-3 sm:items-center sm:justify-between sm:gap-4">
+        <p className="text-xs/5 text-gray-300 sm:text-[0.8125rem]/6">
+          Analytics cookies help us see how the site is used. They are only set
+          if you accept. See our{' '}
           <a href="/privacy" className="underline hover:text-white">
             privacy policy
           </a>
           .
         </p>
-        <div className="flex shrink-0 gap-3">
+        <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:gap-3">
           {/*
             Reject is given the same size and visual weight as Accept — the ICO
             treats a de-emphasised reject option as consent that is not freely
@@ -97,14 +97,14 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => choose('denied')}
-            className="rounded-md bg-[#f2f2f7] px-4 py-2 text-sm font-medium text-black transition hover:bg-white"
+            className="rounded-md bg-[#f2f2f7] px-4 py-1.5 text-sm font-medium text-black transition hover:bg-white sm:py-2"
           >
             Reject
           </button>
           <button
             type="button"
             onClick={() => choose('granted')}
-            className="rounded-md bg-[#f2f2f7] px-4 py-2 text-sm font-medium text-black transition hover:bg-white"
+            className="rounded-md bg-[#f2f2f7] px-4 py-1.5 text-sm font-medium text-black transition hover:bg-white sm:py-2"
           >
             Accept
           </button>

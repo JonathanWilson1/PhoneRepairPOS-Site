@@ -4,9 +4,9 @@ import { LocalizedLanding } from '@/components/LocalizedLanding'
 import { hreflangAlternates } from '@/components/landingAlternates'
 
 export const metadata: Metadata = {
-  title: 'Sistema Grátis para Assistência Técnica de Celular',
+  title: 'Sistema para Assistência Técnica de Celular',
   description:
-    'Sistema POS gratuito para assistência técnica de celular — sem mensalidade, sem assinatura. Ordens de serviço, avisos por SMS e WhatsApp, pagamentos e recibos no iPhone e iPad. Funciona offline, em português.',
+    'Sistema POS para assistência técnica de celular, sem ligação de vendas nem cadastro. Ordens de serviço, avisos por SMS e WhatsApp, pagamentos e recibos no iPhone e iPad. Funciona offline, em português.',
   alternates: hreflangAlternates('/pt'),
   openGraph: { locale: 'pt_BR' },
 }
@@ -16,11 +16,10 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         langName: 'Português',
-        heroTitle: 'O sistema grátis para sua assistência técnica de celular',
-        heroAccent: 'grátis',
+        heroTitle: 'O sistema para sua assistência técnica de celular',
         heroSubtitle:
-          'Crie ordens de serviço, acompanhe cada reparo e receba pagamentos — tudo no seu iPhone ou iPad. Sem mensalidade, sem assinatura, sem cadastro. Baixe e comece a usar em um minuto, totalmente em português.',
-        cta: 'Baixar grátis na App Store',
+          'Crie ordens de serviço, acompanhe cada reparo e receba pagamentos — tudo no seu iPhone ou iPad. Sem ligação de vendas, sem cadastro. Baixe e comece a usar em um minuto, totalmente em português.',
+        cta: 'Baixar na App Store',
         featuresHeading: 'Tudo que sua assistência precisa',
         features: [
           {
@@ -66,10 +65,6 @@ export default function Page() {
         faqHeading: 'Perguntas frequentes',
         faq: [
           {
-            q: 'É grátis mesmo?',
-            a: 'Sim. Sem mensalidade, sem cartão de crédito, sem período de teste. Os concorrentes cobram de US$ 39 a US$ 149 por mês pelo mesmo.',
-          },
-          {
             q: 'Funciona sem internet?',
             a: 'Sim, 100%. Seus dados ficam salvos no seu próprio aparelho. Não precisa de internet para criar ordens, mudar status ou registrar pagamentos.',
           },
@@ -83,7 +78,7 @@ export default function Page() {
           },
         ],
         footerNote:
-          'Feito por quem entende de assistência técnica. Sem custo escondido: baixe hoje e gerencie sua loja em português.',
+          'Feito por quem entende de assistência técnica. Baixe hoje e gerencie sua loja em português.',
         inEnglish: 'In English',
       }}
     />
