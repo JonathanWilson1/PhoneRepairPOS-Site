@@ -122,7 +122,7 @@
 
 /*
   Dotted paper in a band as tall as the phone and as wide as the window,
-  fading out towards the left and right edges.
+  fading out on all four edges.
 */
 .stage::before {
   content: '';
@@ -135,13 +135,10 @@
   transform: translateX(-50%);
   background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
   background-size: 22px 22px;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 18%,
-    #000 82%,
-    transparent
-  );
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
   opacity: 0.7;
   pointer-events: none;
 }
