@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <LocalizedLanding
       strings={{
+        lang: 'de',
         langName: 'Deutsch',
         heroTitle: 'Die Werkstatt-App für Handy-Reparaturen',
         heroSubtitle:
@@ -44,7 +45,7 @@ export default function Page() {
           },
           {
             title: 'Funktioniert offline',
-            body: 'Ihre Daten bleiben auf Ihrem Gerät. iPad am Tresen, iPhone in der Tasche.',
+            body: 'Läuft auch ohne Internet weiter und synchronisiert zwischen iPhone und iPad. iPad am Tresen, iPhone in der Tasche.',
           },
         ],
         stepsHeading: 'So funktioniert es',
@@ -66,7 +67,7 @@ export default function Page() {
         faq: [
           {
             q: 'Funktioniert sie ohne Internet?',
-            a: 'Ja, zu 100 %. Ihre Daten werden auf Ihrem eigenen Gerät gespeichert. Zum Erstellen von Tickets, Ändern von Status oder Erfassen von Zahlungen ist keine Verbindung nötig.',
+            a: 'Ja. Tickets erstellen, Status ändern und Zahlungen erfassen geht auch ohne Verbindung. Sobald Sie wieder online sind, werden Ihre Daten zwischen iPhone und iPad synchronisiert.',
           },
           {
             q: 'Auf welchen Geräten läuft sie?',

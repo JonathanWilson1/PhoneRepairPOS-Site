@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <LocalizedLanding
       strings={{
+        lang: 'fr',
         langName: 'Français',
         heroTitle: 'Le logiciel pour votre atelier de réparation de téléphones',
         heroSubtitle:
@@ -32,7 +33,7 @@ export default function Page() {
           },
           {
             title: 'Alertes SMS, WhatsApp et e-mail',
-            body: "Un geste pour prévenir le client que son appareil est prêt. Depuis votre propre numéro, sans frais par message.",
+            body: 'Un geste pour prévenir le client que son appareil est prêt. Depuis votre propre numéro, sans frais par message.',
           },
           {
             title: 'Encaissements',
@@ -40,11 +41,11 @@ export default function Page() {
           },
           {
             title: 'Reçus PDF',
-            body: "Un reçu au nom de votre atelier, prêt à imprimer via AirPrint ou à envoyer par WhatsApp ou e-mail.",
+            body: 'Un reçu au nom de votre atelier, prêt à imprimer via AirPrint ou à envoyer par WhatsApp ou e-mail.',
           },
           {
             title: 'Fonctionne hors ligne',
-            body: 'Vos données restent sur votre appareil. iPad au comptoir, iPhone dans la poche.',
+            body: 'Continue de fonctionner hors ligne et se synchronise entre votre iPhone et votre iPad. iPad au comptoir, iPhone dans la poche.',
           },
         ],
         stepsHeading: 'Comment ça marche',
@@ -66,7 +67,7 @@ export default function Page() {
         faq: [
           {
             q: 'Ça fonctionne sans Internet ?',
-            a: "Oui, à 100 %. Vos données sont stockées sur votre propre appareil. Aucune connexion n'est nécessaire pour créer des tickets, changer les statuts ou enregistrer des paiements.",
+            a: 'Oui. Vous créez des tickets, changez les statuts et enregistrez des paiements sans connexion. Dès que la connexion revient, vos données se synchronisent entre votre iPhone et votre iPad.',
           },
           {
             q: 'Sur quels appareils ?',

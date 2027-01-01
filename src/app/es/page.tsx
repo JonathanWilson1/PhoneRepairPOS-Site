@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <LocalizedLanding
       strings={{
+        lang: 'es',
         langName: 'Español',
         heroTitle: 'El POS para talleres de reparación de celulares',
         heroSubtitle:
@@ -44,7 +45,7 @@ export default function Page() {
           },
           {
             title: 'Funciona sin internet',
-            body: 'Todos tus datos viven en tu dispositivo. iPad en el mostrador, iPhone en el bolsillo.',
+            body: 'Sigue funcionando sin conexión y se sincroniza entre tu iPhone y tu iPad. iPad en el mostrador, iPhone en el bolsillo.',
           },
         ],
         stepsHeading: 'Cómo funciona',
@@ -66,7 +67,7 @@ export default function Page() {
         faq: [
           {
             q: '¿Funciona sin conexión a internet?',
-            a: 'Sí, al 100%. Tus datos se guardan en tu propio dispositivo. No necesitas internet para crear tickets, cambiar estados ni registrar pagos.',
+            a: 'Sí. Puedes crear tickets, cambiar estados y registrar pagos sin internet. Cuando vuelves a tener conexión, tus datos se sincronizan entre tu iPhone y tu iPad.',
           },
           {
             q: '¿En qué dispositivos funciona?',

@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <LocalizedLanding
       strings={{
+        lang: 'ja',
         langName: '日本語',
         heroTitle: 'スマホ修理店のためのPOSアプリ',
         heroSubtitle:
@@ -44,7 +45,7 @@ export default function Page() {
           },
           {
             title: 'オフラインで動作',
-            body: 'データはすべて端末内に保存。カウンターにはiPad、ポケットにはiPhone。',
+            body: 'オフラインでも使え、iPhoneとiPadの間でデータを同期。カウンターにはiPad、ポケットにはiPhone。',
           },
         ],
         stepsHeading: '使い方',
@@ -66,7 +67,7 @@ export default function Page() {
         faq: [
           {
             q: 'インターネットなしで使えますか？',
-            a: 'はい、100%オフラインで動作します。データは端末内に保存され、伝票作成・ステータス変更・会計記録に通信は不要です。',
+            a: 'はい。伝票作成・ステータス変更・会計記録は通信なしで行えます。オンラインに戻ると、データはiPhoneとiPadの間で同期されます。',
           },
           {
             q: '対応端末は？',

@@ -15,6 +15,7 @@ export default function Page() {
   return (
     <LocalizedLanding
       strings={{
+        lang: 'it',
         langName: 'Italiano',
         heroTitle: 'Il gestionale per il tuo negozio di riparazione cellulari',
         heroSubtitle:
@@ -44,7 +45,7 @@ export default function Page() {
           },
           {
             title: 'Funziona offline',
-            body: 'I tuoi dati restano sul tuo dispositivo. iPad al banco, iPhone in tasca.',
+            body: 'Continua a funzionare offline e si sincronizza tra iPhone e iPad. iPad al banco, iPhone in tasca.',
           },
         ],
         stepsHeading: 'Come funziona',
@@ -66,7 +67,7 @@ export default function Page() {
         faq: [
           {
             q: 'Funziona senza Internet?',
-            a: 'Sì, al 100%. I dati sono salvati sul tuo dispositivo. Non serve connessione per creare schede, cambiare stato o registrare pagamenti.',
+            a: 'Sì. Puoi creare schede, cambiare stato e registrare pagamenti senza connessione. Quando torni online, i dati si sincronizzano tra iPhone e iPad.',
           },
           {
             q: 'Su quali dispositivi funziona?',
