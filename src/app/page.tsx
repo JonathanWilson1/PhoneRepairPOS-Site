@@ -72,8 +72,8 @@ export default function Home() {
         <section className="hero">
           <h1>You fix phones. We fixed the POS.</h1>
           <p className="lede">
-            Skip the sales guy. Talk to the developers. Download the cell phone
-            repair POS and book in your first repair.
+            Skip the sales guy. Talk to the developers. The cell phone repair
+            POS you just download.
           </p>
 
           <div className="stage">
