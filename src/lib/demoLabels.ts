@@ -67,7 +67,8 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Solo demo: no se imprimió nada',
       skipped: 'No forma parte de esta demo',
     },
-    facts: 'Sin cuenta. Funciona sin conexión. iPhone y iPad, también los antiguos.',
+    facts:
+      'Sin cuenta. Funciona sin conexión. iPhone y iPad, también los antiguos.',
     qrAlt: 'Código QR que abre PhoneRepairPOS en el App Store',
   },
   pt: {
@@ -105,7 +106,8 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Só demonstração: nada foi impresso',
       skipped: 'Não faz parte desta demonstração',
     },
-    facts: 'Sem cadastro. Funciona offline. iPhone e iPad, até os mais antigos.',
+    facts:
+      'Sem cadastro. Funciona offline. iPhone e iPad, até os mais antigos.',
     qrAlt: 'QR code que abre o PhoneRepairPOS na App Store',
   },
   fr: {
@@ -187,7 +189,8 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Nur Demo: Es wurde nichts gedruckt',
       skipped: 'Nicht Teil dieser Demo',
     },
-    facts: 'Kein Konto nötig. Funktioniert offline. iPhone und iPad, auch ältere.',
+    facts:
+      'Kein Konto nötig. Funktioniert offline. iPhone und iPad, auch ältere.',
     qrAlt: 'QR-Code, der PhoneRepairPOS im App Store öffnet',
   },
   it: {
@@ -228,7 +231,8 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Solo demo: nulla è stato stampato',
       skipped: 'Non fa parte di questa demo',
     },
-    facts: 'Nessun account. Funziona offline. iPhone e iPad, anche i più vecchi.',
+    facts:
+      'Nessun account. Funziona offline. iPhone e iPad, anche i più vecchi.',
     qrAlt: 'Codice QR che apre PhoneRepairPOS sull’App Store',
   },
   ja: {

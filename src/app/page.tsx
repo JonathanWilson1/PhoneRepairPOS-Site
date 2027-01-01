@@ -80,7 +80,8 @@ export default function Home() {
             <PhoneDemo />
             <div className="get">
               <p className="try">
-                No account needed. Works offline. iPhone and iPad, even older ones.
+                No account needed. Works offline. iPhone and iPad, even older
+                ones.
               </p>
               <div className="qr">
                 <img
