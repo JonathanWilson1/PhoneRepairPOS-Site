@@ -9,6 +9,11 @@
 // It belongs to the developer account, so it changes if the app is transferred.
 export const APP_STORE_PROVIDER_ID = ''
 
+// The token for installs that come through Safari's Smart App Banner. One fixed
+// value: the banner is the same on every page, and the page's own token
+// already names its download buttons.
+export const SMART_BANNER_TOKEN = 'smart-banner'
+
 // Apple rejects campaign tokens longer than this.
 const MAX_TOKEN_LENGTH = 40
 
@@ -33,4 +38,16 @@ export function tagAppStoreUrl(href: string, token: string): string {
   url.searchParams.set('ct', token)
   url.searchParams.set('mt', '8')
   return url.toString()
+}
+
+/**
+ * The `apple-itunes-app` meta content for the Smart App Banner. The banner is
+ * drawn by Safari, so no click handler can tag it; `affiliate-data` carries
+ * the campaign parameters to the App Store instead.
+ */
+export function smartBannerContent(appId: string): string {
+  const params = new URLSearchParams()
+  if (APP_STORE_PROVIDER_ID) params.set('pt', APP_STORE_PROVIDER_ID)
+  params.set('ct', SMART_BANNER_TOKEN)
+  return `app-id=${appId}, affiliate-data=${params}`
 }
