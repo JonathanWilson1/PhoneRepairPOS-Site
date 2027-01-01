@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer
       data-site-footer
-      className="relative z-10 border-t border-white/10 bg-gray-950 px-6 py-10"
+      className="relative z-10 border-t border-white/10 bg-black px-6 py-10"
     >
       <div className="mx-auto flex max-w-2xl flex-col gap-6 text-[0.8125rem]/6 text-gray-500 lg:flex-row lg:items-start lg:justify-between">
         <div className="space-y-1">

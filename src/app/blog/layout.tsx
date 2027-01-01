@@ -8,8 +8,8 @@ export default function BlogLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="relative min-h-full bg-gray-950">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-violet-500/10 to-transparent" />
+    <div className="relative min-h-full bg-black">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-white/5 to-transparent" />
       <ThemeToggle />
       <div className="relative mx-auto max-w-5xl px-6 py-16 sm:py-24">
         <header className="mb-16">

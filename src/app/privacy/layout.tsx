@@ -8,7 +8,7 @@ export default function PrivacyLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-full bg-gray-950">
+    <div className="min-h-full bg-black">
       <ThemeToggle />
       <div className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
         <header className="mb-16">

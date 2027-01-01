@@ -29,7 +29,7 @@ function highlight(title: string, accent: string) {
   return (
     <>
       {title.slice(0, i)}
-      <span className="text-violet-300">{accent}</span>
+      <span className="text-white">{accent}</span>
       {title.slice(i + accent.length)}
     </>
   )
@@ -37,8 +37,8 @@ function highlight(title: string, accent: string) {
 
 export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
   return (
-    <div className="relative min-h-full bg-gray-950">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-violet-500/10 to-transparent" />
+    <div className="relative min-h-full bg-black">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-white/5 to-transparent" />
       <div className="relative mx-auto max-w-3xl px-6 py-16 sm:py-24">
         <header className="mb-16 flex items-center justify-between">
           <Link href="/">
@@ -86,7 +86,7 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
           <ol className="mt-8 space-y-6">
             {strings.steps.map((s, i) => (
               <li key={s.title} className="flex gap-4">
-                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-violet-600/20 font-display text-sm font-semibold text-violet-300">
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/10 font-display text-sm font-semibold text-white">
                   {i + 1}
                 </span>
                 <div>
@@ -109,7 +109,7 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
             ))}
           </div>
 
-          <div className="mt-20 rounded-2xl border border-violet-500/20 bg-violet-500/[0.06] p-8 text-center">
+          <div className="mt-20 rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center">
             <p className="text-sm/6 text-gray-300">{strings.footerNote}</p>
             <div className="mt-6">
               <Button href={APP_STORE_URL} arrow>

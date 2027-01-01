@@ -15,14 +15,14 @@ export const img = function Img(props: ImagePropsWithOptionalAlt) {
   return (
     <Link
       href="https://apps.apple.com/app/phone-repair-pos/id6759859240"
-      className="relative block overflow-hidden rounded-xl bg-gray-50 transition-opacity hover:opacity-80 dark:bg-gray-900"
+      className="relative block overflow-hidden rounded-xl bg-gray-50 transition-opacity hover:opacity-80 dark:bg-[#1c1c1e]"
     >
       <Image
         alt=""
         sizes="(min-width: 1280px) 36rem, (min-width: 1024px) 45vw, (min-width: 640px) 32rem, 95vw"
         {...props}
       />
-      <div className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-violet-500 ring-inset dark:ring-violet-400" />
+      <div className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-white/40 ring-inset dark:ring-white/40" />
     </Link>
   )
 }

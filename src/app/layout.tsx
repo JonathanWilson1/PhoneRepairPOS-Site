@@ -121,7 +121,7 @@ export default function RootLayout({
       className={clsx('h-full antialiased', inter.variable, monaSans.variable)}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-white dark:bg-gray-950">
+      <body className="flex min-h-full flex-col bg-white dark:bg-black">
         {/*
           Consent Mode defaults must be queued BEFORE gtag.js loads, or GA sets
           analytics cookies on first paint — which PECR reg. 6 does not allow.

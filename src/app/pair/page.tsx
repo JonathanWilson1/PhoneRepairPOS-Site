@@ -21,7 +21,7 @@ export default function PairPage() {
   return (
     <main className="mx-auto flex min-h-full max-w-md flex-col justify-center px-6 py-16 text-white">
       <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-violet-600/20 text-2xl">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-white/10 text-2xl">
           🔗
         </div>
         <h1 className="font-display mt-6 text-2xl font-semibold">

@@ -33,8 +33,8 @@ const templates = [
 
 export default function TemplatesIndex() {
   return (
-    <div className="relative min-h-full bg-gray-950">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-violet-500/10 to-transparent" />
+    <div className="relative min-h-full bg-black">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-white/5 to-transparent" />
       <div className="relative mx-auto max-w-3xl px-6 py-16 sm:py-24">
         <header className="mb-16">
           <Link href="/">
@@ -70,12 +70,12 @@ export default function TemplatesIndex() {
               href={`/templates/${t.slug}`}
               className="group block [text-decoration:none]"
             >
-              <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-200 group-hover:border-violet-500/40 group-hover:bg-white/[0.06]">
-                <h2 className="font-display text-lg font-semibold text-white transition group-hover:text-violet-300">
+              <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-200 group-hover:border-white/30 group-hover:bg-white/[0.06]">
+                <h2 className="font-display text-lg font-semibold text-white transition group-hover:text-white">
                   {t.title}
                 </h2>
                 <p className="mt-2 text-sm/6 text-gray-400">{t.description}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-violet-400 transition group-hover:text-violet-300">
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-gray-200 transition group-hover:text-white">
                   View &amp; print &rarr;
                 </span>
               </article>

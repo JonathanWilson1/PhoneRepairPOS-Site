@@ -171,7 +171,7 @@ export default function BlogIndex() {
       <div className="mt-10 space-y-6">
         {posts.map((post) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} className="group block [text-decoration:none]">
-            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-200 group-hover:border-violet-500/40 group-hover:bg-white/[0.06]">
+            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-200 group-hover:border-white/30 group-hover:bg-white/[0.06]">
               <div className="flex items-center gap-3 text-2xs font-medium text-gray-500">
                 <time dateTime={post.date}>
                   {dateFormatter.format(new Date(post.date))}
@@ -179,11 +179,11 @@ export default function BlogIndex() {
                 <span className="h-1 w-1 rounded-full bg-gray-600" />
                 <span>{post.readTime}</span>
               </div>
-              <h2 className="mt-3 font-display text-lg font-semibold text-white transition group-hover:text-violet-300">
+              <h2 className="mt-3 font-display text-lg font-semibold text-white transition group-hover:text-white">
                 {post.title}
               </h2>
               <p className="mt-2 text-sm/6 text-gray-400">{post.excerpt}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-violet-400 transition group-hover:text-violet-300">
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-gray-200 transition group-hover:text-white">
                 Read more
                 <svg
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"

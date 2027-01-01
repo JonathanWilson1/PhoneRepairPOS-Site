@@ -16,8 +16,8 @@ export function TemplateShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="relative min-h-full bg-gray-950 print:bg-white">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-violet-500/10 to-transparent print:hidden" />
+    <div className="relative min-h-full bg-black print:bg-white">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-white/5 to-transparent print:hidden" />
       <div className="relative mx-auto max-w-3xl px-6 py-16 sm:py-24 print:max-w-none print:p-0">
         <header className="mb-12 print:hidden">
           <Link href="/">
@@ -49,7 +49,7 @@ export function TemplateShell({
 
         <div className="mt-12 print:mt-0">{children}</div>
 
-        <div className="mt-12 rounded-2xl border border-violet-500/20 bg-violet-500/[0.06] p-8 print:hidden">
+        <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-8 print:hidden">
           <p className="text-sm/6 text-gray-300">
             Tired of printing these? The free PhoneRepairPOS app for iPhone and
             iPad does everything this template does — tickets in 30 seconds,
@@ -59,7 +59,7 @@ export function TemplateShell({
           <div className="mt-4">
             <Link
               href="https://apps.apple.com/app/id6759859240"
-              className="text-sm font-semibold text-violet-400 transition hover:text-violet-300"
+              className="text-sm font-semibold text-gray-200 transition hover:text-white"
             >
               Get the free app &rarr;
             </Link>

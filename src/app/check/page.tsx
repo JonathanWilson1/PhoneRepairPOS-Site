@@ -356,7 +356,7 @@ export default function CheckPage() {
           </h2>
           <button
             onClick={copyJson}
-            className="rounded-lg bg-indigo-500/80 px-3 py-1.5 text-xs font-medium hover:bg-indigo-500"
+            className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-medium hover:bg-white/25"
           >
             {copied ? 'Copied ✓' : 'Copy all as JSON'}
           </button>

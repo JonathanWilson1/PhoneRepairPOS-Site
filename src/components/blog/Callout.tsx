@@ -1,9 +1,9 @@
 const styles = {
   insight: {
-    border: 'border-violet-500/40',
-    bg: 'bg-violet-950/30',
+    border: 'border-white/30',
+    bg: 'bg-white/[0.04]',
     icon: '💡',
-    title: 'text-violet-300',
+    title: 'text-white',
   },
   warning: {
     border: 'border-amber-500/40',
