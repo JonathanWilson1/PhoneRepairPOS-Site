@@ -82,15 +82,22 @@
   text-align: center;
 }
 
-/* Dotted paper, fading out from behind the phone. */
+/*
+  Dotted paper behind the whole hero: it starts behind the header, runs the
+  full width and only fades at the very edges.
+*/
 .hero::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -5rem 0 0;
   z-index: 0;
   background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
   background-size: 22px 22px;
-  mask-image: radial-gradient(closest-side at 50% 60%, #000 30%, transparent);
+  mask-image: radial-gradient(
+    ellipse 72% 70% at 50% 45%,
+    #000 60%,
+    transparent
+  );
   opacity: 0.7;
   pointer-events: none;
 }
