@@ -3,7 +3,12 @@ import Link from 'next/link'
 import { AppStoreButton } from '@/components/AppStoreButton'
 import { Faq, type FaqItem } from '@/components/Faq'
 import { PhoneDemo } from '@/components/PhoneDemo'
-import { DEMO_LABELS, type LandingLang } from '@/lib/demoLabels'
+import { DEMO_LABELS } from '@/lib/demoLabels'
+import {
+  LANDING_LANGUAGES,
+  type LandingLang,
+  landingLanguage,
+} from '@/lib/landingLanguages'
 
 // The homepage's stylesheet: the hero here is the homepage's, and the sections
 // below it take their colours from the same variables.
@@ -13,21 +18,8 @@ import '@/app/home.css'
 // unlike the /gb/ URL used on the English pages.
 const APP_STORE_URL = 'https://apps.apple.com/app/id6759859240'
 
-const languages = [
-  ['/', 'English'],
-  ['/es', 'Español'],
-  ['/pt', 'Português'],
-  ['/fr', 'Français'],
-  ['/de', 'Deutsch'],
-  ['/it', 'Italiano'],
-  ['/ja', '日本語'],
-  ['/ru', 'Русский'],
-  ['/zh', '中文'],
-] as const
-
 export interface LandingStrings {
   lang: LandingLang
-  langName: string
   heroTitle: string
   heroSubtitle: string
   cta: string
@@ -47,7 +39,8 @@ export interface LandingStrings {
 
 export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
   const labels = DEMO_LABELS[strings.lang]
-  const location = `landing_${strings.langName}`
+  const language = landingLanguage(strings.lang)
+  const location = `landing_${language.label}`
   const store = (
     <AppStoreButton
       location={location}
@@ -63,7 +56,8 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
   return (
     <div
       className="home"
-      lang={strings.lang === 'zh' ? 'zh-Hans' : strings.lang}
+      lang={language.hreflang}
+      dir={'rtl' in language ? 'rtl' : undefined}
     >
       <header className="home-header">
         <Link href="/" className="wordmark" aria-label="PhoneRepairPOS">
@@ -133,13 +127,14 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
       </main>
 
       <nav aria-label={strings.languagesLabel} className="home-languages">
-        {languages
-          .filter(([, label]) => label !== strings.langName)
-          .map(([href, label]) => (
-            <Link key={href} href={href}>
-              {label}
-            </Link>
-          ))}
+        <Link href="/" lang="en">
+          English
+        </Link>
+        {LANDING_LANGUAGES.filter((l) => l.lang !== strings.lang).map((l) => (
+          <Link key={l.lang} href={`/${l.lang}`} lang={l.hreflang}>
+            {l.label}
+          </Link>
+        ))}
       </nav>
     </div>
   )

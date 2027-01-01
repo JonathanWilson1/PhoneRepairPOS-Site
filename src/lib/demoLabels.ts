@@ -4,13 +4,10 @@
   note under the phone says so. The English homepage uses PhoneDemo's own
   wording and passes none of this.
 */
+import { type LandingLang } from '@/lib/landingLanguages'
+
 export type DemoFeatureKey =
-  | 'tickets'
-  | 'book'
-  | 'pay'
-  | 'receipts'
-  | 'updates'
-  | 'tax'
+  'tickets' | 'book' | 'pay' | 'receipts' | 'updates' | 'tax'
 
 export interface DemoLabels {
   cue: string
@@ -25,8 +22,6 @@ export interface DemoLabels {
   facts: string
   qrAlt: string
 }
-
-export type LandingLang = 'es' | 'pt' | 'fr' | 'de' | 'it' | 'ja' | 'ru' | 'zh'
 
 export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
   es: {
@@ -339,5 +334,271 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
     },
     facts: '无需注册账号。离线可用。iPhone和iPad，旧机型也能用。',
     qrAlt: '在App Store打开PhoneRepairPOS的二维码',
+  },
+  tr: {
+    cue: 'Bu gerçek uygulama.',
+    cueAction: 'Bir kayda dokunun.',
+    note: 'Uygulamanın gerçek ekranları, burada İngilizce. Hiçbir şey kaydedilmez veya gönderilmez.',
+    reset: 'Baştan başla',
+    featuresLabel: 'Kendiniz görün. Birine dokunun:',
+    features: {
+      tickets: {
+        name: 'Tamir kayıtları',
+        line: 'Her iş tek ekranda, teslim alıştan teslimata',
+      },
+      book: {
+        name: 'Tamir kaydı açın',
+        line: 'Tek form: cihaz, arıza, müşteri. Bitti.',
+      },
+      pay: {
+        name: 'Ödemeleri kaydedin',
+        line: 'Ödendi, kısmi ödendi veya borçlu, kaydın üzerinde',
+      },
+      receipts: {
+        name: 'Düzenlenebilir fişler',
+        line: 'Sizin metniniz, sizin koşullarınız. Dükkân sizin.',
+      },
+      updates: {
+        name: 'Müşteri bilgilendirme',
+        line: 'Hazır olunca SMS, WhatsApp veya e-posta',
+      },
+      tax: { name: 'Vergi ve KDV', line: 'Vergi numaranız, her fişte' },
+    },
+    say: {
+      sent: 'Yalnızca demo: {channel} ile hiçbir şey gönderilmedi',
+      shared: 'Yalnızca demo: hiçbir şey paylaşılmadı',
+      printed: 'Yalnızca demo: hiçbir şey yazdırılmadı',
+      skipped: 'Bu demonun parçası değil',
+    },
+    facts:
+      'Hesap gerekmez. Çevrimdışı çalışır. iPhone ve iPad, eski modeller dahil.',
+    qrAlt: 'PhoneRepairPOS’u App Store’da açan QR kodu',
+  },
+  id: {
+    cue: 'Ini aplikasi aslinya.',
+    cueAction: 'Ketuk satu tiket.',
+    note: 'Layar asli dari aplikasi, di sini dalam bahasa Inggris. Tidak ada yang disimpan atau dikirim.',
+    reset: 'Mulai lagi',
+    featuresLabel: 'Buktikan sendiri. Ketuk salah satu:',
+    features: {
+      tickets: {
+        name: 'Tiket servis',
+        line: 'Setiap pekerjaan di satu layar, dari terima sampai diambil',
+      },
+      book: {
+        name: 'Catat servis',
+        line: 'Satu formulir: perangkat, kerusakan, pelanggan. Selesai.',
+      },
+      pay: {
+        name: 'Catat pembayaran',
+        line: 'Lunas, bayar sebagian, atau belum bayar, di tiketnya',
+      },
+      receipts: {
+        name: 'Struk yang bisa diedit',
+        line: 'Kata-kata Anda, ketentuan Anda. Ini toko Anda.',
+      },
+      updates: {
+        name: 'Kabar untuk pelanggan',
+        line: 'SMS, WhatsApp, atau email saat sudah selesai',
+      },
+      tax: { name: 'Pajak & PPN', line: 'Nomor pajak Anda, di setiap struk' },
+    },
+    say: {
+      sent: 'Hanya demo: tidak ada yang dikirim lewat {channel}',
+      shared: 'Hanya demo: tidak ada yang dibagikan',
+      printed: 'Hanya demo: tidak ada yang dicetak',
+      skipped: 'Bukan bagian dari demo ini',
+    },
+    facts:
+      'Tanpa akun. Bisa dipakai offline. iPhone dan iPad, termasuk yang lama.',
+    qrAlt: 'Kode QR yang membuka PhoneRepairPOS di App Store',
+  },
+  vi: {
+    cue: 'Đây là ứng dụng thật.',
+    cueAction: 'Chạm vào một phiếu.',
+    note: 'Màn hình thật của ứng dụng, ở đây bằng tiếng Anh. Không có gì được lưu hay gửi đi.',
+    reset: 'Bắt đầu lại',
+    featuresLabel: 'Hãy tự mình xem. Chạm vào một mục:',
+    features: {
+      tickets: {
+        name: 'Phiếu sửa chữa',
+        line: 'Mỗi máy trên một màn hình, từ lúc nhận đến lúc trả',
+      },
+      book: {
+        name: 'Nhận máy sửa',
+        line: 'Một biểu mẫu: thiết bị, lỗi, khách hàng. Xong.',
+      },
+      pay: {
+        name: 'Ghi nhận thanh toán',
+        line: 'Đã trả, trả một phần hoặc còn nợ, ngay trên phiếu',
+      },
+      receipts: {
+        name: 'Biên nhận chỉnh sửa được',
+        line: 'Lời lẽ của bạn, điều khoản của bạn. Tiệm là của bạn.',
+      },
+      updates: {
+        name: 'Báo cho khách',
+        line: 'SMS, WhatsApp hoặc email khi máy đã xong',
+      },
+      tax: {
+        name: 'Thuế & VAT',
+        line: 'Mã số thuế của bạn, trên mọi biên nhận',
+      },
+    },
+    say: {
+      sent: 'Chỉ là bản demo: không có gì được gửi qua {channel}',
+      shared: 'Chỉ là bản demo: không có gì được chia sẻ',
+      printed: 'Chỉ là bản demo: không có gì được in',
+      skipped: 'Không thuộc bản demo này',
+    },
+    facts:
+      'Không cần tài khoản. Dùng được ngoại tuyến. iPhone và iPad, kể cả máy đời cũ.',
+    qrAlt: 'Mã QR mở PhoneRepairPOS trên App Store',
+  },
+  th: {
+    cue: 'นี่คือแอปจริง',
+    cueAction: 'แตะที่ใบงาน',
+    note: 'หน้าจอจริงจากแอป ในที่นี้เป็นภาษาอังกฤษ ไม่มีการบันทึกหรือส่งข้อมูลใด ๆ',
+    reset: 'เริ่มใหม่',
+    featuresLabel: 'ลองดูด้วยตัวเอง แตะสักข้อ:',
+    features: {
+      tickets: {
+        name: 'ใบงานซ่อม',
+        line: 'ทุกงานในหน้าจอเดียว ตั้งแต่รับเครื่องจนถึงส่งคืน',
+      },
+      book: { name: 'รับงานซ่อม', line: 'ฟอร์มเดียว: เครื่อง อาการ ลูกค้า จบ' },
+      pay: {
+        name: 'บันทึกการชำระเงิน',
+        line: 'จ่ายแล้ว จ่ายบางส่วน หรือค้างชำระ อยู่ในใบงาน',
+      },
+      receipts: {
+        name: 'ใบเสร็จที่แก้ไขได้',
+        line: 'ข้อความของคุณ เงื่อนไขของคุณ ร้านของคุณ',
+      },
+      updates: { name: 'แจ้งลูกค้า', line: 'SMS, WhatsApp หรืออีเมลเมื่อซ่อมเสร็จ' },
+      tax: { name: 'ภาษีและ VAT', line: 'เลขประจำตัวผู้เสียภาษีของคุณ บนใบเสร็จทุกใบ' },
+    },
+    say: {
+      sent: 'เดโมเท่านั้น: ไม่มีการส่งอะไรทาง {channel}',
+      shared: 'เดโมเท่านั้น: ไม่มีการแชร์อะไร',
+      printed: 'เดโมเท่านั้น: ไม่มีการพิมพ์อะไร',
+      skipped: 'ไม่ได้อยู่ในเดโมนี้',
+    },
+    facts: 'ไม่ต้องมีบัญชี ใช้งานออฟไลน์ได้ iPhone และ iPad รวมถึงรุ่นเก่า',
+    qrAlt: 'คิวอาร์โค้ดที่เปิด PhoneRepairPOS บน App Store',
+  },
+  hi: {
+    cue: 'यह असली ऐप है।',
+    cueAction: 'किसी टिकट पर टैप करें।',
+    note: 'ऐप की असली स्क्रीन, यहाँ अंग्रेज़ी में। कुछ भी सेव या भेजा नहीं जाता।',
+    reset: 'फिर से शुरू करें',
+    featuresLabel: 'ख़ुद देख लीजिए। किसी एक पर टैप करें:',
+    features: {
+      tickets: {
+        name: 'रिपेयर टिकट',
+        line: 'हर काम एक स्क्रीन पर, जमा करने से लेकर वापसी तक',
+      },
+      book: {
+        name: 'रिपेयर दर्ज करें',
+        line: 'एक फ़ॉर्म: डिवाइस, ख़राबी, ग्राहक। बस।',
+      },
+      pay: {
+        name: 'भुगतान दर्ज करें',
+        line: 'पूरा भुगतान, आंशिक या बकाया, टिकट पर ही',
+      },
+      receipts: {
+        name: 'बदली जा सकने वाली रसीदें',
+        line: 'आपके शब्द, आपकी शर्तें। दुकान आपकी है।',
+      },
+      updates: {
+        name: 'ग्राहक को सूचना',
+        line: 'तैयार होने पर SMS, WhatsApp या ईमेल',
+      },
+      tax: { name: 'टैक्स और GST', line: 'आपका टैक्स नंबर, हर रसीद पर' },
+    },
+    say: {
+      sent: 'सिर्फ़ डेमो: {channel} से कुछ नहीं भेजा गया',
+      shared: 'सिर्फ़ डेमो: कुछ भी शेयर नहीं हुआ',
+      printed: 'सिर्फ़ डेमो: कुछ भी प्रिंट नहीं हुआ',
+      skipped: 'इस डेमो का हिस्सा नहीं',
+    },
+    facts: 'अकाउंट की ज़रूरत नहीं। ऑफ़लाइन चलता है। iPhone और iPad, पुराने भी।',
+    qrAlt: 'QR कोड जो App Store पर PhoneRepairPOS खोलता है',
+  },
+  ar: {
+    cue: 'هذا هو التطبيق الحقيقي.',
+    cueAction: 'اضغط على تذكرة.',
+    note: 'شاشات حقيقية من التطبيق، وهي هنا بالإنجليزية. لا يُحفظ أو يُرسل أي شيء.',
+    reset: 'ابدأ من جديد',
+    featuresLabel: 'جرّب بنفسك. اضغط على واحدة:',
+    features: {
+      tickets: {
+        name: 'تذاكر الصيانة',
+        line: 'كل عملية في شاشة واحدة، من الاستلام إلى التسليم',
+      },
+      book: {
+        name: 'تسجيل صيانة',
+        line: 'نموذج واحد: الجهاز، العطل، العميل. انتهى.',
+      },
+      pay: {
+        name: 'تسجيل المدفوعات',
+        line: 'مدفوع، مدفوع جزئيًا أو مستحق، على التذكرة',
+      },
+      receipts: {
+        name: 'إيصالات قابلة للتعديل',
+        line: 'صياغتك وشروطك. إنه محلك.',
+      },
+      updates: {
+        name: 'إشعارات العملاء',
+        line: 'رسالة قصيرة أو واتساب أو بريد إلكتروني عند الجاهزية',
+      },
+      tax: {
+        name: 'الضرائب وضريبة القيمة المضافة',
+        line: 'رقمك الضريبي على كل إيصال',
+      },
+    },
+    say: {
+      sent: 'عرض تجريبي فقط: لم يُرسل شيء عبر {channel}',
+      shared: 'عرض تجريبي فقط: لم تتم مشاركة أي شيء',
+      printed: 'عرض تجريبي فقط: لم يُطبع شيء',
+      skipped: 'ليس جزءًا من هذا العرض التجريبي',
+    },
+    facts: 'بلا حساب. يعمل بدون إنترنت. iPhone و iPad، حتى القديمة منها.',
+    qrAlt: 'رمز QR يفتح PhoneRepairPOS في App Store',
+  },
+  he: {
+    cue: 'זו האפליקציה האמיתית.',
+    cueAction: 'הקישו על כרטיס.',
+    note: 'מסכים אמיתיים מהאפליקציה, כאן באנגלית. שום דבר לא נשמר ולא נשלח.',
+    reset: 'להתחיל מחדש',
+    featuresLabel: 'תראו בעצמכם. הקישו על אחת:',
+    features: {
+      tickets: {
+        name: 'כרטיסי תיקון',
+        line: 'כל עבודה במסך אחד, מהקבלה ועד האיסוף',
+      },
+      book: { name: 'רישום תיקון', line: 'טופס אחד: מכשיר, תקלה, לקוח. זהו.' },
+      pay: {
+        name: 'רישום תשלומים',
+        line: 'שולם, שולם חלקית או חוב, על הכרטיס',
+      },
+      receipts: {
+        name: 'קבלות שאפשר לערוך',
+        line: 'הניסוח שלכם, התנאים שלכם. זו המעבדה שלכם.',
+      },
+      updates: {
+        name: 'עדכונים ללקוח',
+        line: 'SMS, WhatsApp או אימייל כשהמכשיר מוכן',
+      },
+      tax: { name: 'מסים ומע״מ', line: 'מספר העוסק שלכם, על כל קבלה' },
+    },
+    say: {
+      sent: 'הדגמה בלבד: שום דבר לא נשלח ב-{channel}',
+      shared: 'הדגמה בלבד: שום דבר לא שותף',
+      printed: 'הדגמה בלבד: שום דבר לא הודפס',
+      skipped: 'לא חלק מההדגמה הזאת',
+    },
+    facts: 'בלי חשבון. עובדת בלי אינטרנט. iPhone ו-iPad, גם ישנים.',
+    qrAlt: 'קוד QR שפותח את PhoneRepairPOS ב-App Store',
   },
 }

@@ -16,7 +16,6 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'pt',
-        langName: 'Português',
         heroTitle: 'Você conserta celulares. Nós consertamos o PDV.',
         heroSubtitle:
           'Pule o vendedor. Fale com os desenvolvedores. O PDV para assistência técnica de celular que é só baixar.',

@@ -16,7 +16,6 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'zh',
-        langName: '中文',
         heroTitle: '您修手机，我们修好了POS。',
         heroSubtitle: '跳过销售，直接与开发者沟通。下载即用的手机维修店POS。',
         cta: '在App Store下载',

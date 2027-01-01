@@ -4,26 +4,14 @@ import Link from 'next/link'
 import { AppStoreButton } from '@/components/AppStoreButton'
 import { Faq, type FaqItem, faqStructuredData } from '@/components/Faq'
 import { PhoneDemo } from '@/components/PhoneDemo'
+import { hreflangAlternates } from '@/components/landingAlternates'
 import { APP_STORE_URL } from '@/lib/appStore'
+import { LANDING_LANGUAGES } from '@/lib/landingLanguages'
 
 import './home.css'
 
 export const metadata: Metadata = {
-  alternates: {
-    canonical: '/',
-    languages: {
-      en: '/',
-      es: '/es',
-      'pt-BR': '/pt',
-      fr: '/fr',
-      de: '/de',
-      it: '/it',
-      ja: '/ja',
-      ru: '/ru',
-      'zh-Hans': '/zh',
-      'x-default': '/',
-    },
-  },
+  alternates: hreflangAlternates('/'),
 }
 
 // Real App Store reviews, quoted in full and unedited.
@@ -80,17 +68,6 @@ const faq: FaqItem[] = [
     a: 'Email us. Your message goes to the developers:',
     email: true,
   },
-]
-
-const languages = [
-  ['/es', 'Español'],
-  ['/pt', 'Português'],
-  ['/fr', 'Français'],
-  ['/de', 'Deutsch'],
-  ['/it', 'Italiano'],
-  ['/ja', '日本語'],
-  ['/ru', 'Русский'],
-  ['/zh', '中文'],
 ]
 
 export default function Home() {
@@ -183,9 +160,9 @@ export default function Home() {
       </main>
 
       <nav aria-label="Languages" className="home-languages">
-        {languages.map(([href, label]) => (
-          <Link key={href} href={href}>
-            {label}
+        {LANDING_LANGUAGES.map((l) => (
+          <Link key={l.lang} href={`/${l.lang}`} lang={l.hreflang}>
+            {l.label}
           </Link>
         ))}
       </nav>

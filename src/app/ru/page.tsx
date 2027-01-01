@@ -16,7 +16,6 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'ru',
-        langName: 'Русский',
         heroTitle: 'Вы чините телефоны. Мы починили кассу.',
         heroSubtitle:
           'Обойдитесь без менеджера по продажам. Говорите с разработчиками. Касса для ремонта телефонов, которую достаточно скачать.',
