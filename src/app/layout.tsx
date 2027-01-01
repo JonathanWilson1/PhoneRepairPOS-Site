@@ -1,6 +1,5 @@
 import { type Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import localFont from 'next/font/local'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import clsx from 'clsx'
 import Script from 'next/script'
 
@@ -18,11 +17,11 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-const monaSans = localFont({
-  src: '../fonts/Mona-Sans.var.woff2',
+// Headings, labels and the wordmark are set in a monospace face.
+const display = JetBrains_Mono({
+  subsets: ['latin', 'cyrillic'],
   display: 'swap',
-  variable: '--font-mona-sans',
-  weight: '200 900',
+  variable: '--font-display-mono',
 })
 
 export const metadata: Metadata = {
@@ -118,7 +117,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={clsx('h-full antialiased', inter.variable, monaSans.variable)}
+      className={clsx('h-full antialiased', inter.variable, display.variable)}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-white dark:bg-black">

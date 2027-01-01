@@ -12,7 +12,7 @@ const STORE_BUTTON =
   'inline-flex min-h-12 items-center rounded-xl bg-[#f2f2f7] px-6 text-base font-semibold text-black transition [text-decoration:none] hover:-translate-y-px'
 const CARD = 'rounded-xl bg-[#1c1c1e] p-5'
 const H2 =
-  'mt-20 font-sans text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]'
+  'mt-20 font-display text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]'
 
 export interface LandingStrings {
   langName: string
@@ -59,7 +59,7 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
 
         <main>
           <div className="mx-auto max-w-3xl pt-10 text-center sm:pt-14">
-            <h1 className="font-sans text-4xl/[1.08] font-bold tracking-tight text-balance text-white sm:text-5xl/[1.08]">
+            <h1 className="font-display text-4xl/[1.08] font-bold tracking-tight text-balance text-white sm:text-5xl/[1.08]">
               {strings.heroTitle}
             </h1>
             <p className="mt-5 text-lg/8 text-balance text-gray-400">
