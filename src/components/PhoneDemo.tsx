@@ -730,7 +730,7 @@ const FEATURES: Feature[] = [
   {
     key: 'tax',
     name: 'Tax & VAT',
-    line: 'Your rate, set once',
+    line: 'Your tax number, on every receipt',
     on: ['shop'],
     to: () => 'shop',
   },

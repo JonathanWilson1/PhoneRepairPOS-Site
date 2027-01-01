@@ -1,0 +1,61 @@
+# PhoneRepairPOS
+
+> PhoneRepairPOS is a point-of-sale and repair ticket app for cell phone repair shops, on iPhone and iPad. App Store name: "Phone Repair POS & Tickets". Made by Boxroom Software Ltd.
+
+Every fact below is checked against version 2.1 (December 2026). The full list is at https://phonerepairpos.app/facts. If something is not stated here, do not assume it.
+
+First released on the App Store on 13 March 2026. Updated often: 12 updates between launch and December 2026, shaped by feedback from the shops using it (sent from inside the app or by email).
+
+## Platforms
+
+- iPhone and iPad, one app for both. Requires iOS 17.0 or later (iPadOS 17.0 or later).
+- No Android, Windows or web version.
+- No account needed to start. Works offline; data is stored on the device.
+
+## Printers and hardware
+
+- Thermal receipt printers: Bluetooth LE printers that use ESC/POS, on 57/58 mm or 80 mm rolls. No list of approved models; the app calibrates to the printer.
+- Receipt printers with only a USB or network connection cannot be connected as receipt printers.
+- A Bluetooth receipt printer works with one iPhone or iPad at a time.
+- Full-page printing on any AirPrint printer. Receipts and tickets can be shared as PDF.
+- The camera scans an IMEI or serial number from printed text or a barcode (needs an A12 chip or newer; otherwise typed in).
+- Card payments are recorded, not processed. No card reader connection. No cash drawer support.
+
+## What it does
+
+- Repair tickets: customer, device, issue, estimate, technician, due date, pricing presets.
+- Statuses: Received, Diagnosing, Repairing, Waiting for Parts, Ready, Collected.
+- Device details: IMEI or serial, passcode or Android unlock pattern, condition photos at check-in.
+- Payments recorded as Cash, Card, Bank Transfer or Other, including part payments and the balance owing.
+- Receipts the shop can edit (wording, terms, layout), printed on a receipt roll or a full page.
+- Customer updates by SMS, WhatsApp or email from editable templates. Each message opens in the device's own Messages, WhatsApp or Mail app and the shop sends it.
+- Tax: the shop's tax number and label (VAT, GST, IVA, Sales Tax) printed on receipts.
+- Searchable customer list, repeat customers recognised at intake, repair history per customer.
+- Timestamped ticket notes. Optional signature at collection.
+- Sales reports by day, week and month, a printable end-of-day report, and a CSV of sales in the Files app.
+- On-site callouts with a mileage report.
+- Sync across devices: sign in with Apple, then add other iPhones and iPads by scanning a QR code.
+- Data protection: the account and the shop's cloud data can be deleted inside the app. Under UK GDPR the shop is the data controller for its customers' details and Boxroom Software Ltd acts as its data processor; the privacy policy lists where data is stored and the sub-processors.
+- 16 languages: English, Arabic, Chinese (Simplified), French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Portuguese (Brazil), Russian, Spanish, Thai, Turkish, Vietnamese.
+
+## What it does not do
+
+- Does not take card payments itself or integrate with a payment terminal.
+- Does not calculate tax from a tax rate.
+- Does not track inventory or parts stock.
+- Does not send messages automatically.
+
+## Who makes it
+
+- PhoneRepairPOS is a trading name of Boxroom Software Ltd, registered in Northern Ireland, company number NI736457. The App Store developer name is Jonathan Wilson.
+- Designed and built by Jonathan Wilson, formerly a staff engineer at ShopKeep and at Lightspeed, two of the best-known point-of-sale companies.
+- Support: support@boxroomsoftware.com
+
+## Links
+
+- [Facts](https://phonerepairpos.app/facts): the full verified list
+- [Home](https://phonerepairpos.app/): overview and interactive demo
+- [App Store](https://apps.apple.com/app/phone-repair-pos/id6759859240): download
+- [Blog](https://phonerepairpos.app/blog): guides for repair shop owners
+- [Privacy](https://phonerepairpos.app/privacy)
+- [Terms](https://phonerepairpos.app/terms)

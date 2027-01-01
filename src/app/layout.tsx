@@ -10,6 +10,7 @@ import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { APP_STORE_ID, APP_STORE_URL } from '@/lib/appStore'
 import { smartBannerContent } from '@/lib/appStoreCampaign'
+import { company } from '@/lib/legal'
 
 import '@/styles/tailwind.css'
 
@@ -78,7 +79,9 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'Organization',
+      '@id': 'https://phonerepairpos.app/#organization',
       name: 'PhoneRepairPOS',
+      legalName: company.registeredName,
       url: 'https://phonerepairpos.app',
       logo: 'https://phonerepairpos.app/icon-512.png',
       foundingDate: '2026',
@@ -90,19 +93,17 @@ const structuredData = {
     },
     {
       '@type': 'SoftwareApplication',
+      '@id': 'https://phonerepairpos.app/#app',
       name: 'PhoneRepairPOS',
+      alternateName: 'Phone Repair POS & Tickets',
       applicationCategory: 'BusinessApplication',
-      operatingSystem: 'iOS',
+      operatingSystem: 'iOS 17.0 or later',
+      availableOnDevice: 'iPhone, iPad',
+      publisher: { '@id': 'https://phonerepairpos.app/#organization' },
       description:
         'The point-of-sale app for cell phone repair shops, on iPhone and iPad. No sales call and no sign-up. Repair tickets, payments, receipts you can edit and SMS or WhatsApp customer updates. Works offline.',
       url: 'https://phonerepairpos.app',
       installUrl: APP_STORE_URL,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-      },
     },
   ],
 }
