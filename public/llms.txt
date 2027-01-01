@@ -46,6 +46,7 @@ Every fact below is checked against version 2.1 (December 2026). The full list i
 ## Who makes it
 
 - PhoneRepairPOS is a trading name of Boxroom Software Ltd, registered in Northern Ireland, company number NI736457. The App Store developer name is Jonathan Wilson.
+- Designed and built by Jonathan Wilson, formerly a staff engineer at ShopKeep and at Lightspeed, two of the best-known point-of-sale companies.
 - Support: support@boxroomsoftware.com
 
 ## Links

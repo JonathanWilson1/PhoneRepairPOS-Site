@@ -92,6 +92,7 @@ const sections: { title: string; facts: React.ReactNode[] }[] = [
     title: 'Who makes it',
     facts: [
       `PhoneRepairPOS is a trading name of ${company.registeredName}, registered in ${company.placeOfRegistration}, company number ${company.companyNumber}.`,
+      'It is designed and built by Jonathan Wilson, who was a staff engineer at ShopKeep and at Lightspeed, two of the best-known point-of-sale companies, before starting PhoneRepairPOS. The app comes from years of building the tills that shops and restaurants run on every day.',
       'On the App Store the developer is listed as Jonathan Wilson.',
     ],
   },
