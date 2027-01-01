@@ -17,69 +17,39 @@ export default function Page() {
       strings={{
         lang: 'de',
         langName: 'Deutsch',
-        heroTitle: 'Die Werkstatt-App für Handy-Reparaturen',
+        heroTitle: 'Sie reparieren Handys. Wir haben die Kasse repariert.',
         heroSubtitle:
-          'Tickets erstellen, jede Reparatur verfolgen und kassieren — alles auf iPhone oder iPad. Kein Verkaufsgespräch, keine Registrierung. Herunterladen und in einer Minute loslegen, komplett auf Deutsch.',
+          'Überspringen Sie den Vertriebler. Sprechen Sie mit den Entwicklern. Das Kassensystem für Handy-Reparaturen, das Sie einfach herunterladen.',
         cta: 'Im App Store laden',
-        featuresHeading: 'Alles, was Ihre Werkstatt braucht',
-        features: [
+        fixedHeading: 'Was wir repariert haben',
+        fixedBody: [
+          'Die meiste Werkstatt-Software stellt einen Demo-Termin und ein Verkaufsgespräch zwischen Sie und das Produkt und liefert dann weit mehr, als eine Reparaturtheke braucht. PhoneRepairPOS macht es umgekehrt: herunterladen und sofort die erste Reparatur annehmen.',
+          'Wir sind ein kleines Team sehr erfahrener Entwickler, das jahrelang Kassensoftware gebaut hat, bevor wir PhoneRepairPOS gestartet haben. Wir nehmen Feedback ernst: Ihre Nachricht landet bei den Menschen, die den Code schreiben, und bestimmt mit, was wir als Nächstes bauen. Glauben Sie nicht nur uns, lesen Sie die Bewertungen.',
+        ],
+        reviews: [
           {
-            title: 'Ticket in 30 Sekunden',
-            body: 'Kunde, Gerät, Fehler und Kostenvoranschlag auf einem Bildschirm. Fertig, bevor der nächste Kunde hereinkommt.',
+            body: 'Ich nutze sie jeden Tag, um den Überblick über meine Handy-Reparaturen zu behalten, und sie ist die beste App dafür! (Kostenlos ist sie auch noch!)',
+            by: 'Charlie bur',
+            where: 'USA',
           },
           {
-            title: 'Visueller Reparaturstatus',
-            body: 'Angenommen → Diagnose → Reparatur → Fertig → Abgeholt. Sie sehen auf einen Blick, wo jedes Gerät steht.',
+            body: 'Diese App hat mein Handy-Reparaturgeschäft wirklich vereinfacht. Der Entwickler ist außerdem sehr hilfsbereit und antwortet schnell auf Fragen.',
+            by: 'Bobby567892937',
+            where: 'Vereinigtes Königreich',
           },
           {
-            title: 'Benachrichtigung per SMS, WhatsApp & E-Mail',
-            body: 'Ein Tipp, und der Kunde weiß, dass sein Gerät fertig ist. Von Ihrer eigenen Nummer, ohne Kosten pro Nachricht.',
-          },
-          {
-            title: 'Zahlungen erfassen',
-            body: 'Bar, Karte oder gemischt. Sie wissen immer, wer bezahlt hat und wer noch offen ist.',
-          },
-          {
-            title: 'PDF-Belege',
-            body: 'Beleg mit dem Namen Ihrer Werkstatt — per AirPrint drucken oder per WhatsApp oder E-Mail senden.',
-          },
-          {
-            title: 'Funktioniert offline',
-            body: 'Läuft auch ohne Internet weiter und synchronisiert zwischen iPhone und iPad. iPad am Tresen, iPhone in der Tasche.',
+            body: 'Leicht zu verstehen und zu bedienen, ganz ohne Vorkenntnisse',
+            by: 'Mirza Siddiq Baig',
+            where: 'Malta',
           },
         ],
-        stepsHeading: 'So funktioniert es',
-        steps: [
-          {
-            title: 'Ticket erstellen',
-            body: 'Ein Kunde kommt herein, Sie erfassen Gerät und Fehler und geben ihm seine Ticketnummer. Unter 30 Sekunden.',
-          },
-          {
-            title: 'Reparatur verfolgen',
-            body: 'Schieben Sie den Auftrag durch jede Phase, fügen Sie Notizen hinzu und halten Sie das ganze Team auf dem Laufenden.',
-          },
-          {
-            title: 'Kassieren und übergeben',
-            body: 'Reparatur als fertig markieren, Zahlung erfassen, Kunden benachrichtigen, Ticket schließen.',
-          },
+        reviewsSource: [
+          'Echte Bewertungen aus dem ',
+          'App Store',
+          ', aus dem Englischen übersetzt.',
         ],
-        faqHeading: 'Häufige Fragen',
-        faq: [
-          {
-            q: 'Funktioniert sie ohne Internet?',
-            a: 'Ja. Tickets erstellen, Status ändern und Zahlungen erfassen geht auch ohne Verbindung. Sobald Sie wieder online sind, werden Ihre Daten zwischen iPhone und iPad synchronisiert.',
-          },
-          {
-            q: 'Auf welchen Geräten läuft sie?',
-            a: 'Auf iPhone und iPad. Auf dem iPad ein vollständiges Dashboard für den Tresen, auf dem iPhone die ganze Werkstatt in der Tasche.',
-          },
-          {
-            q: 'Gibt es die App auf Deutsch?',
-            a: 'Ja, die App ist vollständig ins Deutsche übersetzt — außerdem in Englisch, Spanisch, Portugiesisch, Französisch, Italienisch, Russisch, Japanisch und Chinesisch.',
-          },
-        ],
-        footerNote:
-          'Entwickelt von Leuten, die Reparatur-Werkstätten kennen. Laden Sie die App noch heute und führen Sie Ihre Werkstatt auf Deutsch.',
+        starsLabel: '5 von 5 Sternen',
+        languagesLabel: 'Sprachen',
         inEnglish: 'In English',
       }}
     />

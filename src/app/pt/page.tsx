@@ -17,69 +17,39 @@ export default function Page() {
       strings={{
         lang: 'pt',
         langName: 'Português',
-        heroTitle: 'O sistema para sua assistência técnica de celular',
+        heroTitle: 'Você conserta celulares. Nós consertamos o PDV.',
         heroSubtitle:
-          'Crie ordens de serviço, acompanhe cada reparo e receba pagamentos — tudo no seu iPhone ou iPad. Sem ligação de vendas, sem cadastro. Baixe e comece a usar em um minuto, totalmente em português.',
+          'Pule o vendedor. Fale com os desenvolvedores. O PDV para assistência técnica de celular que é só baixar.',
         cta: 'Baixar na App Store',
-        featuresHeading: 'Tudo que sua assistência precisa',
-        features: [
+        fixedHeading: 'O que consertamos',
+        fixedBody: [
+          'A maioria dos sistemas para assistência técnica coloca uma chamada de demonstração e um discurso de vendas entre você e o produto, e depois entrega muito mais do que um balcão de consertos precisa. O PhoneRepairPOS faz o contrário: baixe e registre seu primeiro conserto na hora.',
+          'Somos uma equipe pequena de desenvolvedores muito experientes que criou software de ponto de venda por anos antes de começar o PhoneRepairPOS. Levamos o feedback a sério: sua mensagem chega a quem escreve o código e define o que construímos em seguida. Não acredite só na nossa palavra: leia as avaliações.',
+        ],
+        reviews: [
           {
-            title: 'Ordem de serviço em 30 segundos',
-            body: 'Cliente, aparelho, defeito e orçamento em uma única tela. Pronto antes do próximo cliente entrar.',
+            body: 'Uso todos os dias para acompanhar os consertos de celulares e é o melhor app para isso! (E ainda é grátis!)',
+            by: 'Charlie bur',
+            where: 'Estados Unidos',
           },
           {
-            title: 'Status visual de cada reparo',
-            body: 'Recebido → Diagnosticando → Reparando → Pronto → Retirado. Você sabe onde está cada aparelho num relance.',
+            body: 'Este app agilizou muito o meu negócio de conserto de celulares. O desenvolvedor também é muito prestativo e responde rápido às dúvidas.',
+            by: 'Bobby567892937',
+            where: 'Reino Unido',
           },
           {
-            title: 'Avisos por SMS, WhatsApp e e-mail',
-            body: 'Um toque para avisar o cliente que o aparelho está pronto. Do seu próprio número, sem custo por mensagem.',
-          },
-          {
-            title: 'Pagamentos',
-            body: 'Registre pagamentos em dinheiro, cartão ou divididos. Sempre saiba quem pagou e quem está devendo.',
-          },
-          {
-            title: 'Recibos em PDF',
-            body: 'Recibo com o nome da sua loja, pronto para imprimir via AirPrint ou enviar pelo WhatsApp ou e-mail.',
-          },
-          {
-            title: 'Funciona sem internet',
-            body: 'Continua funcionando sem internet e sincroniza entre seu iPhone e iPad. iPad no balcão, iPhone no bolso.',
+            body: 'Fácil de entender e de usar sem conhecimento especial',
+            by: 'Mirza Siddiq Baig',
+            where: 'Malta',
           },
         ],
-        stepsHeading: 'Como funciona',
-        steps: [
-          {
-            title: 'Crie a ordem de serviço',
-            body: 'O cliente chega, você registra o aparelho e o defeito, e entrega o número do ticket. Menos de 30 segundos.',
-          },
-          {
-            title: 'Acompanhe o reparo',
-            body: 'Avance o serviço por cada etapa, adicione notas e mantenha toda a equipe informada.',
-          },
-          {
-            title: 'Receba e entregue',
-            body: 'Marque o reparo como pronto, registre o pagamento, avise o cliente e feche a ordem.',
-          },
+        reviewsSource: [
+          'Avaliações reais da ',
+          'App Store',
+          ', traduzidas do inglês.',
         ],
-        faqHeading: 'Perguntas frequentes',
-        faq: [
-          {
-            q: 'Funciona sem internet?',
-            a: 'Sim. Você cria ordens, muda status e registra pagamentos sem internet. Quando a conexão volta, seus dados sincronizam entre seu iPhone e iPad.',
-          },
-          {
-            q: 'Em quais aparelhos funciona?',
-            a: 'No iPhone e no iPad. No iPad você tem um painel completo para o balcão; no iPhone, a assistência inteira no bolso.',
-          },
-          {
-            q: 'Está em português?',
-            a: 'Sim, o aplicativo é totalmente traduzido para o português do Brasil — além de inglês, espanhol, francês, alemão, italiano, russo, japonês e chinês.',
-          },
-        ],
-        footerNote:
-          'Feito por quem entende de assistência técnica. Baixe hoje e gerencie sua loja em português.',
+        starsLabel: '5 de 5 estrelas',
+        languagesLabel: 'Idiomas',
         inEnglish: 'In English',
       }}
     />

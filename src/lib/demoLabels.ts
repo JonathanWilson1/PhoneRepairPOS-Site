@@ -67,7 +67,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Solo demo: no se imprimió nada',
       skipped: 'No forma parte de esta demo',
     },
-    facts: 'Sin cuenta. Funciona sin conexión. iPhone y iPad.',
+    facts: 'Sin cuenta. Funciona sin conexión. iPhone y iPad, también los antiguos.',
     qrAlt: 'Código QR que abre PhoneRepairPOS en el App Store',
   },
   pt: {
@@ -105,7 +105,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Só demonstração: nada foi impresso',
       skipped: 'Não faz parte desta demonstração',
     },
-    facts: 'Sem cadastro. Funciona offline. iPhone e iPad.',
+    facts: 'Sem cadastro. Funciona offline. iPhone e iPad, até os mais antigos.',
     qrAlt: 'QR code que abre o PhoneRepairPOS na App Store',
   },
   fr: {
@@ -146,7 +146,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Démo uniquement : rien n’a été imprimé',
       skipped: 'Ne fait pas partie de cette démo',
     },
-    facts: 'Sans compte. Fonctionne hors ligne. iPhone et iPad.',
+    facts: 'Sans compte. Fonctionne hors ligne. iPhone et iPad, même anciens.',
     qrAlt: 'Code QR qui ouvre PhoneRepairPOS sur l’App Store',
   },
   de: {
@@ -187,7 +187,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Nur Demo: Es wurde nichts gedruckt',
       skipped: 'Nicht Teil dieser Demo',
     },
-    facts: 'Kein Konto nötig. Funktioniert offline. iPhone und iPad.',
+    facts: 'Kein Konto nötig. Funktioniert offline. iPhone und iPad, auch ältere.',
     qrAlt: 'QR-Code, der PhoneRepairPOS im App Store öffnet',
   },
   it: {
@@ -228,7 +228,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Solo demo: nulla è stato stampato',
       skipped: 'Non fa parte di questa demo',
     },
-    facts: 'Nessun account. Funziona offline. iPhone e iPad.',
+    facts: 'Nessun account. Funziona offline. iPhone e iPad, anche i più vecchi.',
     qrAlt: 'Codice QR che apre PhoneRepairPOS sull’App Store',
   },
   ja: {
@@ -266,7 +266,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'デモのため、印刷されていません',
       skipped: 'このデモには含まれていません',
     },
-    facts: 'アカウント不要。オフライン対応。iPhoneとiPad。',
+    facts: 'アカウント不要。オフライン対応。古いiPhoneやiPadでも使えます。',
     qrAlt: 'App StoreでPhoneRepairPOSを開くQRコード',
   },
   ru: {
@@ -304,7 +304,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: 'Только демо: ничего не напечатано',
       skipped: 'Не входит в это демо',
     },
-    facts: 'Без регистрации. Работает офлайн. iPhone и iPad.',
+    facts: 'Без регистрации. Работает офлайн. iPhone и iPad, даже старые.',
     qrAlt: 'QR-код, открывающий PhoneRepairPOS в App Store',
   },
   zh: {
@@ -333,7 +333,7 @@ export const DEMO_LABELS: Record<LandingLang, DemoLabels> = {
       printed: '仅为演示：未打印任何内容',
       skipped: '不在本演示范围内',
     },
-    facts: '无需注册账号。离线可用。iPhone和iPad。',
+    facts: '无需注册账号。离线可用。iPhone和iPad，旧机型也能用。',
     qrAlt: '在App Store打开PhoneRepairPOS的二维码',
   },
 }
