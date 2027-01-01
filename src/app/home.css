@@ -577,7 +577,6 @@
 }
 
 .underdog > p {
-  max-width: 36rem;
   margin-top: 0.75rem;
   color: var(--muted);
   line-height: 1.6;

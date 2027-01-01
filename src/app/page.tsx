@@ -101,18 +101,18 @@ export default function Home() {
         <section className="underdog">
           <h2>What I fixed</h2>
           <p>
-            Most repair shop software makes you book a demo and sit through a
-            pitch before you can touch it, then hands you more menus than you
-            have staff. I wanted the opposite: an app you download and
-            understand in the time it takes to book in a phone.
+            Most repair shop software puts a demo call and a sales pitch between
+            you and the product, then gives you far more than a repair counter
+            needs. PhoneRepairPOS does the opposite: download it and book in
+            your first repair straight away.
           </p>
           <p>
             I’m{' '}
             <a href="https://www.linkedin.com/in/jonathanwilson">
               Jonathan Wilson
             </a>
-            . I spent years building point-of-sale software before this, and I
-            answer the support email myself.
+            . I built point-of-sale software for years before starting
+            PhoneRepairPOS, and I handle support myself.
           </p>
 
           <ul className="reviews">
