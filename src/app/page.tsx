@@ -112,8 +112,7 @@ export default function Home() {
             <a href="https://www.linkedin.com/in/jonathanwilson">
               Jonathan Wilson
             </a>
-            , formerly a staff engineer at Lightspeed, the point-of-sale
-            company.
+            , who spent years building point-of-sale software before this.
           </p>
 
           <ul className="reviews">
