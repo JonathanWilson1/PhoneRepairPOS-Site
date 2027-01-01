@@ -82,26 +82,6 @@
   text-align: center;
 }
 
-/*
-  Dotted paper behind the whole hero: it starts behind the header, runs the
-  full width and only fades at the very edges.
-*/
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: -5rem 0 0;
-  z-index: 0;
-  background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(
-    ellipse 72% 70% at 50% 45%,
-    #000 60%,
-    transparent
-  );
-  opacity: 0.7;
-  pointer-events: none;
-}
-
 .hero > * {
   position: relative;
 }
@@ -132,11 +112,42 @@
   scanned with) and everything stacks.
 */
 .stage {
+  position: relative;
   display: grid;
   gap: 2rem;
   justify-items: center;
   max-width: 64rem;
   margin: 2.5rem auto 0;
+}
+
+/*
+  Dotted paper in a band as tall as the phone and as wide as the window,
+  fading out towards the left and right edges.
+*/
+.stage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 0;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.stage > * {
+  position: relative;
 }
 
 /* The features are buttons: each shows its screen in the phone. */
