@@ -20,13 +20,13 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  robots: { index: false, follow: true },
   alternates: { canonical: 'https://phonerepairpos.app' },
 }
 
 export default function TemplatesRedirect() {
   return (
     <div className="mx-auto max-w-2xl px-6 py-24 text-white">
+      {/* React 19 moves this tag into <head> in the exported HTML. */}
       <meta httpEquiv="refresh" content="0;url=https://phonerepairpos.app/" />
       <p>
         This page has moved.{' '}
