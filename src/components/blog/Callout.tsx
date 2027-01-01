@@ -1,22 +1,9 @@
-const styles = {
-  insight: {
-    border: 'border-white/30',
-    bg: 'bg-white/[0.04]',
-    icon: '💡',
-    title: 'text-white',
-  },
-  warning: {
-    border: 'border-amber-500/40',
-    bg: 'bg-amber-950/20',
-    icon: '⚠️',
-    title: 'text-amber-300',
-  },
-  tip: {
-    border: 'border-sky-500/40',
-    bg: 'bg-sky-950/20',
-    icon: '💎',
-    title: 'text-sky-300',
-  },
+// A plain aside: a rule down the left, a white heading, muted body. Only the
+// warning is coloured, and only its rule.
+const rules = {
+  insight: 'border-white/40',
+  warning: 'border-amber-400',
+  tip: 'border-white/40',
 }
 
 export function Callout({
@@ -28,21 +15,12 @@ export function Callout({
   title?: string
   children: React.ReactNode
 }) {
-  const s = styles[type]
-
   return (
-    <div
-      className={`not-prose my-8 rounded-2xl border ${s.border} ${s.bg} p-6`}
-    >
-      <div className="flex items-start gap-3">
-        <span className="text-xl leading-none">{s.icon}</span>
-        <div>
-          {title && (
-            <p className={`mb-2 text-sm font-semibold ${s.title}`}>{title}</p>
-          )}
-          <div className="text-sm/6 text-gray-300">{children}</div>
-        </div>
-      </div>
-    </div>
+    <aside className={`not-prose my-8 border-l-2 ${rules[type]} py-1 pl-5`}>
+      {title && (
+        <p className="mb-2 text-base font-semibold text-white">{title}</p>
+      )}
+      <div className="text-[0.9375rem]/7 text-gray-300">{children}</div>
+    </aside>
   )
 }
