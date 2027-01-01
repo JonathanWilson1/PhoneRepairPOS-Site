@@ -67,7 +67,7 @@ const sections: { title: string; facts: React.ReactNode[] }[] = [
       'Customers: a searchable customer list, repeat customers recognised at intake, and each customer’s repair history.',
       'Timestamped notes on each ticket.',
       'Optional on-screen signature when a device is collected.',
-      'Sales reports by day, week and month, a printable end-of-day report, and a CSV file of sales in the Files app.',
+      'Sales reports by day, week, month and year, a printable end-of-day report, and a CSV file of sales in the Files app.',
       'On-site callouts, with a mileage report.',
       'Sync across devices: sign in with Apple to back the shop up, then add other iPhones and iPads by scanning a QR code. Sync needs an internet connection; the app keeps working offline.',
       <>

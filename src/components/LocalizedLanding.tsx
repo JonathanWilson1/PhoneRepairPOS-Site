@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { AppStoreButton } from '@/components/AppStoreButton'
+import { Faq, type FaqItem } from '@/components/Faq'
 import { PhoneDemo } from '@/components/PhoneDemo'
 import { DEMO_LABELS, type LandingLang } from '@/lib/demoLabels'
 
@@ -36,6 +37,9 @@ export interface LandingStrings {
   reviews: { body: string; by: string; where: string }[]
   /** Text before the App Store link, the link's text, text after it. */
   reviewsSource: [string, string, string]
+  /** The homepage's price and questions section, translated. */
+  faqHeading: string
+  faq: FaqItem[]
   starsLabel: string
   languagesLabel: string
   inEnglish: string
@@ -54,8 +58,8 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
     </AppStoreButton>
   )
 
-  // The English homepage, translated: same hero, same "What we fixed" section
-  // and reviews. Keep the two in step when the homepage's copy changes.
+  // The English homepage, translated: same hero, same "What we fixed" section,
+  // reviews and questions. Keep the two in step when the homepage's copy changes.
   return (
     <div
       className="home"
@@ -124,6 +128,8 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
             {strings.reviewsSource[2]}
           </p>
         </section>
+
+        <Faq heading={strings.faqHeading} items={strings.faq} />
       </main>
 
       <nav aria-label={strings.languagesLabel} className="home-languages">
