@@ -2,7 +2,7 @@ export function AuthorCard() {
   return (
     <div className="not-prose mt-12 border-t border-white/10 pt-8">
       <div className="flex items-center gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-600 text-lg font-bold text-white">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f2f2f7] text-lg font-bold text-black">
           P
         </div>
         <div>

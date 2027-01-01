@@ -122,7 +122,7 @@ export function ImeiCapture() {
         ) : (
           <button
             onClick={startScan}
-            className="rounded-lg bg-indigo-500/80 px-3 py-2 text-sm hover:bg-indigo-500"
+            className="rounded-lg bg-white/15 px-3 py-2 text-sm hover:bg-white/25"
           >
             Scan barcode
           </button>

@@ -4,9 +4,9 @@ import { LocalizedLanding } from '@/components/LocalizedLanding'
 import { hreflangAlternates } from '@/components/landingAlternates'
 
 export const metadata: Metadata = {
-  title: 'Kostenlose Werkstatt-App für Handy-Reparatur-Betriebe',
+  title: 'Werkstatt-App für Handy-Reparatur-Betriebe',
   description:
-    'Kostenlose Verwaltungs-App für Handy-Reparatur-Werkstätten — keine Monatsgebühr, kein Abo. Reparatur-Tickets, Kundenbenachrichtigung per SMS und WhatsApp, Zahlungsübersicht und Belege auf iPhone und iPad. Funktioniert offline, auf Deutsch.',
+    'Verwaltungs-App für Handy-Reparatur-Werkstätten, ohne Verkaufsgespräch und ohne Registrierung. Reparatur-Tickets, Kundenbenachrichtigung per SMS und WhatsApp, Zahlungsübersicht und Belege auf iPhone und iPad. Funktioniert offline, auf Deutsch.',
   alternates: hreflangAlternates('/de'),
   openGraph: { locale: 'de_DE' },
 }
@@ -16,11 +16,10 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         langName: 'Deutsch',
-        heroTitle: 'Die kostenlose Werkstatt-App für Handy-Reparaturen',
-        heroAccent: 'kostenlose',
+        heroTitle: 'Die Werkstatt-App für Handy-Reparaturen',
         heroSubtitle:
-          'Tickets erstellen, jede Reparatur verfolgen und kassieren — alles auf iPhone oder iPad. Keine Monatsgebühr, kein Abo, keine Registrierung. Herunterladen und in einer Minute loslegen, komplett auf Deutsch.',
-        cta: 'Kostenlos im App Store laden',
+          'Tickets erstellen, jede Reparatur verfolgen und kassieren — alles auf iPhone oder iPad. Kein Verkaufsgespräch, keine Registrierung. Herunterladen und in einer Minute loslegen, komplett auf Deutsch.',
+        cta: 'Im App Store laden',
         featuresHeading: 'Alles, was Ihre Werkstatt braucht',
         features: [
           {
@@ -66,10 +65,6 @@ export default function Page() {
         faqHeading: 'Häufige Fragen',
         faq: [
           {
-            q: 'Ist die App wirklich kostenlos?',
-            a: 'Ja. Keine Monatsgebühr, keine Kreditkarte, keine Testphase. Wettbewerber verlangen für dasselbe 39 bis 149 $ pro Monat.',
-          },
-          {
             q: 'Funktioniert sie ohne Internet?',
             a: 'Ja, zu 100 %. Ihre Daten werden auf Ihrem eigenen Gerät gespeichert. Zum Erstellen von Tickets, Ändern von Status oder Erfassen von Zahlungen ist keine Verbindung nötig.',
           },
@@ -83,7 +78,7 @@ export default function Page() {
           },
         ],
         footerNote:
-          'Entwickelt von Leuten, die Reparatur-Werkstätten kennen. Keine versteckten Kosten: Laden Sie die App noch heute und führen Sie Ihre Werkstatt auf Deutsch.',
+          'Entwickelt von Leuten, die Reparatur-Werkstätten kennen. Laden Sie die App noch heute und führen Sie Ihre Werkstatt auf Deutsch.',
         inEnglish: 'In English',
       }}
     />

@@ -4,9 +4,9 @@ import { LocalizedLanding } from '@/components/LocalizedLanding'
 import { hreflangAlternates } from '@/components/landingAlternates'
 
 export const metadata: Metadata = {
-  title: 'スマホ修理店向け無料POSアプリ',
+  title: 'スマホ修理店向けPOSアプリ',
   description:
-    'スマホ修理店のための無料POSアプリ — 月額料金なし、サブスクなし。修理伝票の作成、SMS・WhatsApp・メールでの顧客通知、会計、PDF領収書をiPhoneとiPadで。オフラインで動作、日本語対応。',
+    'スマホ修理店のためのPOSアプリ。営業電話なし、アカウント登録も不要。修理伝票の作成、SMS・WhatsApp・メールでの顧客通知、会計、PDF領収書をiPhoneとiPadで。オフラインで動作、日本語対応。',
   alternates: hreflangAlternates('/ja'),
   openGraph: { locale: 'ja_JP' },
 }
@@ -16,11 +16,10 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         langName: '日本語',
-        heroTitle: 'スマホ修理店のための無料POSアプリ',
-        heroAccent: '無料',
+        heroTitle: 'スマホ修理店のためのPOSアプリ',
         heroSubtitle:
-          '修理伝票の作成、進捗管理、会計までiPhoneとiPadで完結。月額料金なし、サブスクなし、アカウント登録も不要。ダウンロードして1分で使い始められます。完全日本語対応。',
-        cta: 'App Storeで無料ダウンロード',
+          '修理伝票の作成、進捗管理、会計までiPhoneとiPadで完結。営業電話なし、アカウント登録も不要。ダウンロードして1分で使い始められます。完全日本語対応。',
+        cta: 'App Storeでダウンロード',
         featuresHeading: '修理店に必要な機能をすべて',
         features: [
           {
@@ -66,10 +65,6 @@ export default function Page() {
         faqHeading: 'よくある質問',
         faq: [
           {
-            q: '本当に無料ですか？',
-            a: 'はい。月額料金なし、クレジットカード登録なし、無料体験期間という概念もありません。競合製品は同じ機能に月額39〜149ドルを課金しています。',
-          },
-          {
             q: 'インターネットなしで使えますか？',
             a: 'はい、100%オフラインで動作します。データは端末内に保存され、伝票作成・ステータス変更・会計記録に通信は不要です。',
           },
@@ -83,7 +78,7 @@ export default function Page() {
           },
         ],
         footerNote:
-          '修理店の現場を知る開発者が作りました。隠れたコストは一切なし。今すぐダウンロードして、日本語で店舗を管理しましょう。',
+          '修理店の現場を知る開発者が作りました。今すぐダウンロードして、日本語で店舗を管理しましょう。',
         inEnglish: 'In English',
       }}
     />

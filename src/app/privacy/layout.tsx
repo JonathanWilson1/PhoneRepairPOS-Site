@@ -1,6 +1,4 @@
-import Link from 'next/link'
-import { Logo } from '@/components/Logo'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { SiteHeader } from '@/components/SiteHeader'
 
 export default function PrivacyLayout({
   children,
@@ -8,25 +6,9 @@ export default function PrivacyLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-full bg-gray-950">
-      <ThemeToggle />
-      <div className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
-        <header className="mb-16">
-          <Link href="/">
-            <Logo className="inline-block" />
-          </Link>
-          <nav className="mt-6 flex gap-6 text-sm font-medium text-gray-400">
-            <Link href="/" className="transition hover:text-white">
-              Home
-            </Link>
-            <Link href="/privacy" className="transition hover:text-white">
-              Privacy
-            </Link>
-            <Link href="/terms" className="transition hover:text-white">
-              Terms
-            </Link>
-          </nav>
-        </header>
+    <div className="min-h-full bg-black">
+      <div className="mx-auto max-w-2xl px-6 pb-16 sm:pb-24">
+        <SiteHeader />
         <main className="typography">{children}</main>
       </div>
     </div>

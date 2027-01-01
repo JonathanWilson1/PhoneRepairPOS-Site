@@ -16,7 +16,7 @@ export function RelatedPost({
       </p>
       <Link
         href={`/blog/${slug}`}
-        className="mt-3 block rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-violet-500/40 hover:bg-white/[0.06] [text-decoration:none]"
+        className="mt-3 block rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-white/30 hover:bg-white/[0.06] [text-decoration:none]"
       >
         <h4 className="font-display text-base font-semibold text-white [&]:!mt-0">
           {title}

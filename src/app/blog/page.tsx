@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 const posts = [
   {
     slug: 'repair-shop-software-pricing',
-    title: 'Repair Shop Software Pricing in 2026: What RepairDesk, RepairShopr & Co. Actually Cost',
+    title: 'Repair Shop Software Pricing in 2027: What RepairDesk, RepairShopr & Co. Actually Cost',
     date: '2026-06-12',
     excerpt:
-      'Real 2026 pricing for repair shop software — true annual costs, the add-ons that inflate the bill, the per-user traps, and the free option.',
+      'Real 2027 pricing for repair shop software — true annual costs, the add-ons that inflate the bill, the per-user traps, and the free option.',
     readTime: '6 min read',
   },
   {
     slug: 'square-for-phone-repair-shops',
-    title: 'Can You Run a Phone Repair Shop on Square? (Honest 2026 Answer)',
+    title: 'Can You Run a Phone Repair Shop on Square? (Honest 2027 Answer)',
     date: '2026-06-12',
     excerpt:
       'Square takes payments brilliantly and loses track of phones completely. What it does well, where it breaks for repair work, and the free way to fix the gap without replacing it.',
@@ -26,23 +26,23 @@ const posts = [
   },
   {
     slug: 'repairdesk-alternatives',
-    title: 'RepairDesk Alternatives in 2026: Free + Paid POS Options for Phone Repair Shops',
+    title: 'RepairDesk Alternatives in 2027: Free + Paid POS Options for Phone Repair Shops',
     date: '2026-06-03',
     excerpt:
-      'The best RepairDesk alternatives in 2026 for phone repair shops — free, low-cost, and enterprise options compared on price, features, and which size shop each one fits.',
+      'The best RepairDesk alternatives in 2027 for phone repair shops — free, low-cost, and enterprise options compared on price, features, and which size shop each one fits.',
     readTime: '8 min read',
   },
   {
     slug: 'repairdesk-vs-repairshopr',
-    title: 'RepairDesk vs RepairShopr: Which POS Wins for Phone Repair? (2026)',
+    title: 'RepairDesk vs RepairShopr: Which POS Wins for Phone Repair? (2027)',
     date: '2026-05-10',
     excerpt:
-      'Honest 2026 comparison of RepairDesk and RepairShopr for phone repair shops — features, real pricing, hidden costs, and a free alternative most owners overlook.',
+      'Honest 2027 comparison of RepairDesk and RepairShopr for phone repair shops — features, real pricing, hidden costs, and a free alternative most owners overlook.',
     readTime: '7 min read',
   },
   {
     slug: 'how-to-start-a-phone-repair-business',
-    title: 'How to start a phone repair business in 2026',
+    title: 'How to start a phone repair business in 2027',
     date: '2026-04-17',
     excerpt:
       'A practical, step-by-step guide to launching a phone repair business — from tools and skills to finding your first customers.',
@@ -50,7 +50,7 @@ const posts = [
   },
   {
     slug: 'cheapest-pos-systems-for-phone-repair-shops',
-    title: 'The Cheapest POS Systems for Cell Phone Repair Shops (2026)',
+    title: 'The Cheapest POS Systems for Cell Phone Repair Shops (2027)',
     date: '2026-04-17',
     excerpt:
       'A breakdown of the most affordable cell phone repair POS options — from genuinely free apps to budget subscriptions, compared on price and features.',
@@ -58,7 +58,7 @@ const posts = [
   },
   {
     slug: 'best-pos-systems-for-phone-repair-shops',
-    title: 'Best POS systems for phone repair shops in 2026',
+    title: 'Best POS systems for phone repair shops in 2027',
     date: '2026-04-17',
     excerpt:
       'An honest comparison of the top POS systems built for phone repair — features, pricing, and which one fits your shop.',
@@ -74,7 +74,7 @@ const posts = [
   },
   {
     slug: 'how-to-price-phone-repairs',
-    title: 'Phone Repair Pricing Guide 2026: Real Margins by Repair Type',
+    title: 'Phone Repair Pricing Guide 2027: Real Margins by Repair Type',
     date: '2026-04-17',
     excerpt:
       'How to price phone repairs profitably — the formula, typical markups by repair type, and the mistakes that quietly kill your margins.',
@@ -98,7 +98,7 @@ const posts = [
   },
   {
     slug: 'mistakes-new-phone-repair-shop-owners-make',
-    title: '5 Phone Repair Shop Mistakes That Quietly Drain Profit (2026)',
+    title: '5 Phone Repair Shop Mistakes That Quietly Drain Profit (2027)',
     date: '2026-04-17',
     excerpt:
       'The five mistakes new repair shop owners make in their first year — and exactly how to avoid each one before it costs you money.',
@@ -171,7 +171,7 @@ export default function BlogIndex() {
       <div className="mt-10 space-y-6">
         {posts.map((post) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} className="group block [text-decoration:none]">
-            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-200 group-hover:border-violet-500/40 group-hover:bg-white/[0.06]">
+            <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-200 group-hover:border-white/30 group-hover:bg-white/[0.06]">
               <div className="flex items-center gap-3 text-2xs font-medium text-gray-500">
                 <time dateTime={post.date}>
                   {dateFormatter.format(new Date(post.date))}
@@ -179,11 +179,11 @@ export default function BlogIndex() {
                 <span className="h-1 w-1 rounded-full bg-gray-600" />
                 <span>{post.readTime}</span>
               </div>
-              <h2 className="mt-3 font-display text-lg font-semibold text-white transition group-hover:text-violet-300">
+              <h2 className="mt-3 font-display text-lg font-semibold text-white transition group-hover:text-white">
                 {post.title}
               </h2>
               <p className="mt-2 text-sm/6 text-gray-400">{post.excerpt}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-violet-400 transition group-hover:text-violet-300">
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-gray-200 transition group-hover:text-white">
                 Read more
                 <svg
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"

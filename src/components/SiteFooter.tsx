@@ -6,24 +6,16 @@ export function SiteFooter() {
   return (
     <footer
       data-site-footer
-      className="relative z-10 border-t border-white/10 bg-gray-950 px-6 py-10"
+      className="relative z-10 border-t border-white/10 bg-black px-6 py-6"
     >
-      <div className="mx-auto flex max-w-2xl flex-col gap-6 text-[0.8125rem]/6 text-gray-500 lg:flex-row lg:items-start lg:justify-between">
-        <div className="space-y-1">
-          {disclosureLines().map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-          <p>
-            <a
-              href={contactMailto}
-              className="transition hover:text-gray-300"
-            >
-              {contactEmail}
-            </a>
-          </p>
-        </div>
+      <div className="mx-auto flex max-w-[68rem] flex-col gap-3 text-xs/5 text-gray-500 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+        {/* The disclosures run on as one line where there is room for it. */}
+        <p>{disclosureLines().join(' · ')}</p>
 
-        <nav className="flex gap-6 lg:shrink-0">
+        <nav className="flex gap-5 whitespace-nowrap lg:shrink-0">
+          <a href={contactMailto} className="transition hover:text-gray-300">
+            {contactEmail}
+          </a>
           <Link href="/privacy" className="transition hover:text-gray-300">
             Privacy
           </Link>

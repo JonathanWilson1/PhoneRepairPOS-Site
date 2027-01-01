@@ -1,0 +1,659 @@
+/*
+  Homepage only. Follows the iOS app's graphite palette (DesignSystem/Tokens.swift
+  on the app's main branch): ink and paper, no hue. Colour appears only as the
+  job-stage dots. The filled button inverts with light/dark, as in the app.
+*/
+.home {
+  --bg: #f2f2f7;
+  --card: #fff;
+  --ink: #1c1c1e;
+  --on-ink: #fff;
+  --muted: #62626b;
+  --line: #d1d1d6;
+
+  flex: 1 1 auto;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .home {
+    --bg: #000;
+    --card: #1c1c1e;
+    --ink: #f2f2f7;
+    --on-ink: #1c1c1e;
+    --muted: #98989f;
+    --line: #38383a;
+  }
+}
+
+.home a {
+  color: inherit;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+.home-header nav {
+  display: flex;
+  gap: 1rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.home-languages a {
+  padding: 0.75rem 0.5rem;
+}
+
+.home-header nav a:hover,
+.home-languages a:hover {
+  color: var(--ink);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wordmark img {
+  border-radius: 7px;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  padding: 3rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero h1 {
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 56rem;
+  text-wrap: balance;
+  margin: 1.25rem auto 0;
+  color: var(--muted);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+/*
+  The hero is a working copy of the app in a phone. On a wide screen the phone
+  is on the left, then the main points, then the QR code and App Store button;
+  on a phone the QR code is dropped (it is no use on the phone it would be
+  scanned with) and everything stacks.
+*/
+.stage {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+  max-width: 64rem;
+  margin: 4rem auto 0;
+}
+
+/*
+  Dotted paper in a band as tall as the phone and as wide as the window,
+  fading out on all four edges.
+*/
+.stage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 0;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.stage > * {
+  position: relative;
+}
+
+/* The features are buttons: each shows its screen in the phone. */
+.features {
+  width: 100%;
+  max-width: 26rem;
+  text-align: left;
+}
+
+.features-label {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.features ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features button {
+  display: grid;
+  gap: 0.125rem;
+  width: 100%;
+  padding: 0.75rem 0 0.75rem 1rem;
+  border: 0;
+  border-left: 2px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.features button strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.features button span {
+  font-size: 0.875rem;
+}
+
+.features button:hover strong,
+.features button.is-on strong {
+  opacity: 1;
+}
+
+.features button.is-on {
+  border-left-color: var(--ink);
+}
+
+.features button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* On a phone the App Store button comes first, above the demo. */
+.get {
+  order: -1;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.try {
+  order: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.qr {
+  display: none;
+}
+
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--ink);
+  color: var(--on-ink) !important;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s;
+}
+
+.store-button:hover {
+  transform: translateY(-1px);
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    /*
+      The right-hand column is wider than what is in it, so the group reads as
+      off-centre. Nudge it right once the window has room to spare.
+    */
+    left: clamp(0rem, (100vw - 68rem) / 4, 3rem);
+    grid-template-columns: auto 17.5rem auto;
+    justify-content: center;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .get {
+    order: 0;
+    justify-self: start;
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+/*
+  Once the visitor has used the demo, the way to get the app is pointed out:
+  a ring on the download button that pulses when they change something.
+*/
+.stage.is-used .store-button {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--ink);
+}
+
+.stage.is-pulse .store-button {
+  animation: beckon 0.9s ease-out 2;
+}
+
+@keyframes beckon {
+  from {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  to {
+    outline: 2px solid transparent;
+    outline-offset: 18px;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .qr {
+    display: block;
+    padding: 0.75rem;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .qr img {
+    display: block;
+  }
+}
+
+/*
+  The phone. The app is dark whatever the page is, as in its App Store
+  screenshots, so these colours are fixed.
+*/
+.demo-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 19rem;
+  max-width: 100%;
+}
+
+/* Says the phone is live, until it has been used. */
+.demo-cue {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  transition: opacity 0.3s;
+}
+
+.demo-cue strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.is-touched .demo-cue {
+  opacity: 0.45;
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/*
+  Every live part of the screen carries a faint outline that slowly breathes,
+  so it is always clear what can be tapped without shouting about it.
+*/
+.demo-spot:not(.is-wide) {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34);
+  }
+}
+
+.demo {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 3rem;
+  background: #2a2a2d;
+  box-shadow:
+    0 0 0 1px #48484a,
+    0 30px 60px -20px rgb(0 0 0 / 0.45);
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.demo-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 440 / 956;
+  border-radius: 2.5rem;
+  background: #000;
+}
+
+.demo-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: slide 0.2s ease-out both;
+}
+
+/* The ticket list scrolls inside the phone, under the app's own bars. */
+.demo-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.demo-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-scroll > div {
+  position: relative;
+}
+
+.demo-screen .demo-scroll img {
+  position: absolute;
+  inset: 0;
+  -webkit-user-drag: none;
+}
+
+/* The app dims the list where it runs under the bars; these are its measured values. */
+.demo-fade {
+  position: absolute;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.demo-fade.is-top {
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  height: 14.64%;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.86) 43%,
+    rgb(0 0 0 / 0.83) 51%,
+    rgb(0 0 0 / 0.79) 57%,
+    rgb(0 0 0 / 0.64) 63%,
+    rgb(0 0 0 / 0.6) 69%,
+    rgb(0 0 0 / 0.47) 74%,
+    rgb(0 0 0 / 0.31) 80%,
+    rgb(0 0 0 / 0.19) 86%,
+    rgb(0 0 0 / 0.1) 91%,
+    rgb(0 0 0 / 0)
+  );
+}
+
+.demo-fade.is-top.is-on {
+  opacity: 1;
+}
+
+/* The app also softens what runs under its top bar. */
+.demo-fade.is-blur {
+  top: 0;
+  height: 10%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.demo-fade.is-blur.is-on {
+  opacity: 1;
+}
+
+.demo-fade.is-bottom {
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0),
+    rgb(0 0 0 / 0.07) 9%,
+    rgb(0 0 0 / 0.1) 14%,
+    rgb(0 0 0 / 0.19) 19%,
+    rgb(0 0 0 / 0.28) 23%,
+    rgb(0 0 0 / 0.4) 28%,
+    rgb(0 0 0 / 0.5) 33%,
+    rgb(0 0 0 / 0.6) 37%,
+    rgb(0 0 0 / 0.69) 42%,
+    rgb(0 0 0 / 0.76) 47%,
+    rgb(0 0 0 / 0.79) 51%,
+    rgb(0 0 0 / 0.83) 56%,
+    rgb(0 0 0 / 0.86)
+  );
+}
+
+.demo-screen .demo-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+.demo-screen .demo-title {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.demo-screen .demo-title.is-on {
+  opacity: 1;
+}
+
+.demo-spot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.demo-spot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* A tap on a dead part of the screen shows where the live parts are. */
+.is-hint .demo-spot:not(.is-wide) {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+  animation: none;
+}
+
+.demo-reset {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.demo-reset:disabled {
+  visibility: hidden;
+}
+
+.demo-toast {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 1rem;
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+.demo-toast:empty {
+  display: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Underdog + reviews */
+
+.underdog {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3rem;
+}
+
+.underdog h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.underdog h2 + p {
+  margin-top: 1.5rem;
+}
+
+.underdog > p {
+  margin-top: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.underdog > p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reviews {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.reviews li {
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+@media (min-width: 768px) {
+  .reviews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.reviews blockquote p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.reviews .stars {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+}
+
+.reviews footer {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.underdog > .reviews-source {
+  margin-top: 2rem;
+  font-size: 0.8125rem;
+}
+
+.home-languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.25rem;
+  padding: 0 1.5rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}

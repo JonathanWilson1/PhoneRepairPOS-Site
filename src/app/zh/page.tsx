@@ -4,9 +4,9 @@ import { LocalizedLanding } from '@/components/LocalizedLanding'
 import { hreflangAlternates } from '@/components/landingAlternates'
 
 export const metadata: Metadata = {
-  title: '手机维修店免费POS应用',
+  title: '手机维修店POS应用',
   description:
-    '专为手机维修店打造的免费POS应用 — 无月费、无订阅。维修工单、短信/WhatsApp/邮件客户通知、收款记录和PDF收据，支持iPhone和iPad。离线可用，完整中文界面。',
+    '专为手机维修店打造的POS应用，无需销售电话，无需注册账号。维修工单、短信/WhatsApp/邮件客户通知、收款记录和PDF收据，支持iPhone和iPad。离线可用，完整中文界面。',
   alternates: hreflangAlternates('/zh'),
   openGraph: { locale: 'zh_CN' },
 }
@@ -16,11 +16,10 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         langName: '简体中文',
-        heroTitle: '专为手机维修店打造的免费POS应用',
-        heroAccent: '免费',
+        heroTitle: '专为手机维修店打造的POS应用',
         heroSubtitle:
-          '创建工单、跟踪每一单维修、记录收款 — 全部在iPhone或iPad上完成。无月费、无订阅、无需注册账号。下载后一分钟即可开工，完整中文界面。',
-        cta: '在App Store免费下载',
+          '创建工单、跟踪每一单维修、记录收款 — 全部在iPhone或iPad上完成。无需销售电话，无需注册账号。下载后一分钟即可开工，完整中文界面。',
+        cta: '在App Store下载',
         featuresHeading: '维修店需要的功能，一应俱全',
         features: [
           {
@@ -66,10 +65,6 @@ export default function Page() {
         faqHeading: '常见问题',
         faq: [
           {
-            q: '真的免费吗？',
-            a: '是的。没有月费、不需要信用卡、也没有试用期限制。同类产品每月收费39至149美元。',
-          },
-          {
             q: '没有网络能用吗？',
             a: '能，100%离线可用。数据保存在您自己的设备上，创建工单、更改状态、记录收款都不需要联网。',
           },
@@ -83,7 +78,7 @@ export default function Page() {
           },
         ],
         footerNote:
-          '由懂维修行业的人开发。没有任何隐藏费用：立即下载，用中文管理您的维修店。',
+          '由懂维修行业的人开发。立即下载，用中文管理您的维修店。',
         inEnglish: 'In English',
       }}
     />

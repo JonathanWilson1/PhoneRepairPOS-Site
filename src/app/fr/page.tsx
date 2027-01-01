@@ -4,9 +4,9 @@ import { LocalizedLanding } from '@/components/LocalizedLanding'
 import { hreflangAlternates } from '@/components/landingAlternates'
 
 export const metadata: Metadata = {
-  title: 'Logiciel Gratuit pour Atelier de Réparation de Téléphones',
+  title: 'Logiciel pour Atelier de Réparation de Téléphones',
   description:
-    'Logiciel de gestion gratuit pour ateliers de réparation de téléphones — sans abonnement ni frais mensuels. Tickets de réparation, alertes SMS et WhatsApp, suivi des paiements et reçus sur iPhone et iPad. Fonctionne hors ligne, en français.',
+    'Logiciel de gestion pour ateliers de réparation de téléphones, sans démarchage commercial ni inscription. Tickets de réparation, alertes SMS et WhatsApp, suivi des paiements et reçus sur iPhone et iPad. Fonctionne hors ligne, en français.',
   alternates: hreflangAlternates('/fr'),
   openGraph: { locale: 'fr_FR' },
 }
@@ -16,11 +16,10 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         langName: 'Français',
-        heroTitle: 'Le logiciel gratuit pour votre atelier de réparation de téléphones',
-        heroAccent: 'gratuit',
+        heroTitle: 'Le logiciel pour votre atelier de réparation de téléphones',
         heroSubtitle:
-          'Créez des tickets, suivez chaque réparation et encaissez — le tout sur votre iPhone ou iPad. Sans abonnement, sans frais mensuels, sans inscription. Téléchargez et travaillez en une minute, entièrement en français.',
-        cta: "Télécharger gratuitement sur l'App Store",
+          'Créez des tickets, suivez chaque réparation et encaissez — le tout sur votre iPhone ou iPad. Sans démarchage commercial, sans inscription. Téléchargez et travaillez en une minute, entièrement en français.',
+        cta: "Télécharger sur l'App Store",
         featuresHeading: "Tout ce qu'il faut à votre atelier",
         features: [
           {
@@ -66,10 +65,6 @@ export default function Page() {
         faqHeading: 'Questions fréquentes',
         faq: [
           {
-            q: "C'est vraiment gratuit ?",
-            a: "Oui. Pas d'abonnement, pas de carte bancaire, pas de période d'essai. Les concurrents facturent entre 39 et 149 $ par mois pour la même chose.",
-          },
-          {
             q: 'Ça fonctionne sans Internet ?',
             a: "Oui, à 100 %. Vos données sont stockées sur votre propre appareil. Aucune connexion n'est nécessaire pour créer des tickets, changer les statuts ou enregistrer des paiements.",
           },
@@ -83,7 +78,7 @@ export default function Page() {
           },
         ],
         footerNote:
-          "Conçu par des gens qui connaissent les ateliers de réparation. Aucun coût caché : téléchargez-le aujourd'hui et gérez votre atelier en français.",
+          "Conçu par des gens qui connaissent les ateliers de réparation. Téléchargez-le aujourd'hui et gérez votre atelier en français.",
         inEnglish: 'In English',
       }}
     />
