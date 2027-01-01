@@ -948,6 +948,9 @@ export function PhoneDemo() {
             </p>
           </div>
         </div>
+        <p className="demo-note">
+          Real screens from the app. Nothing is saved or sent.
+        </p>
         <button
           type="button"
           className="demo-reset"
@@ -961,9 +964,6 @@ export function PhoneDemo() {
         >
           Start again
         </button>
-        <p className="demo-note">
-          Real screens from the app. Nothing is saved or sent.
-        </p>
       </div>
       <div className="features">
         <p className="features-label">Don’t take my word for it. Tap one:</p>
