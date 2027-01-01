@@ -69,7 +69,13 @@ const sections: { title: string; facts: React.ReactNode[] }[] = [
       'Sales reports by day, week and month, a printable end-of-day report, and a CSV file of sales in the Files app.',
       'On-site callouts, with a mileage report.',
       'Sync across devices: sign in with Apple to back the shop up, then add other iPhones and iPads by scanning a QR code. Sync needs an internet connection; the app keeps working offline.',
-      'The account and its data can be deleted from inside the app.',
+      <>
+        Data protection: the account and the shop’s cloud data can be deleted
+        from inside the app. Under UK GDPR the shop is the data controller for
+        its customers’ details and Boxroom Software Ltd acts as its data
+        processor. The <Link href="/privacy">privacy policy</Link> says where
+        data is stored and lists the sub-processors.
+      </>,
     ],
   },
   {
