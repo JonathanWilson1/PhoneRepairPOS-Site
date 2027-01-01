@@ -1,5 +1,3 @@
-import Script from 'next/script'
-
 export function ArticleSchema({
   title,
   description,
@@ -42,8 +40,7 @@ export function ArticleSchema({
   }
 
   return (
-    <Script
-      id={`article-schema-${slug}`}
+    <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />

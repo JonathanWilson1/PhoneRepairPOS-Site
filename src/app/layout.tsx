@@ -148,8 +148,9 @@ gtag('consent', 'default', {
           {`gtag('js', new Date());
 gtag('config', 'G-SY7WGPSFBF');`}
         </Script>
-        <Script
-          id="structured-data"
+        {/* A plain tag, not next/script: that one is added by JavaScript, so
+            the data is missing from the HTML a crawler reads. */}
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
