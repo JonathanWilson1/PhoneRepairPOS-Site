@@ -406,7 +406,8 @@
 }
 
 .demo-screen .demo-scroll img {
-  height: auto;
+  position: absolute;
+  inset: 0;
   -webkit-user-drag: none;
 }
 

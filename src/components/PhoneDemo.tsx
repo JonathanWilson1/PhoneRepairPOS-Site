@@ -850,7 +850,12 @@ export function PhoneDemo() {
                     setScrolled(el.scrollTop > el.clientHeight * 0.05)
                   }}
                 >
-                  <div>
+                  {/*
+                    The box takes its height from its own width, not from the
+                    image, so the hit areas (placed in % of it) line up in
+                    every browser, loaded or not.
+                  */}
+                  <div style={{ aspectRatio: `${W} / ${tall.h}` }}>
                     <img
                       src={`/demo/${name}.webp`}
                       alt={alt}
