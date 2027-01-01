@@ -190,14 +190,6 @@
   outline-offset: 2px;
 }
 
-.facts {
-  margin: 1.25rem 0 0;
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
 /* On a phone the App Store button comes first, above the demo. */
 .get {
   order: -1;
@@ -209,8 +201,9 @@
 .try {
   order: 1;
   margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .qr {

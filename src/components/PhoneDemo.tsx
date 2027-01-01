@@ -719,9 +719,6 @@ const FEATURES: Feature[] = [
   },
 ]
 
-// True of the app, but with no screen of their own to show.
-const FACTS = ['No account needed', 'Works offline', 'iPhone and iPad']
-
 const START: Flags = { paid: false, ready: false, fresh: false, gone: false }
 
 export function PhoneDemo() {
@@ -996,7 +993,6 @@ export function PhoneDemo() {
             </li>
           ))}
         </ul>
-        <p className="facts">{FACTS.join('. ')}.</p>
       </div>
     </>
   )

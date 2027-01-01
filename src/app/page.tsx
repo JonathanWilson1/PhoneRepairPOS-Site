@@ -81,7 +81,7 @@ export default function Home() {
             <PhoneDemo />
             <div className="get">
               <p className="try">
-                No account needed. Open it and book in a repair.
+                No account needed. Works offline. iPhone and iPad.
               </p>
               <div className="qr">
                 <img
