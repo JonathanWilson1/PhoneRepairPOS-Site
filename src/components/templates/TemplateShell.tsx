@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { Logo } from '@/components/Logo'
+import { SiteHeader } from '@/components/SiteHeader'
 import { PrintButton } from '@/components/templates/PrintButton'
 
 // Shared shell for printable template pages. Everything outside <PrintArea>
@@ -19,22 +19,7 @@ export function TemplateShell({
     <div className="relative min-h-full bg-black print:bg-white">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-white/5 to-transparent print:hidden" />
       <div className="relative mx-auto max-w-3xl px-6 py-16 sm:py-24 print:max-w-none print:p-0">
-        <header className="mb-12 print:hidden">
-          <Link href="/">
-            <Logo className="inline-block" />
-          </Link>
-          <nav className="mt-6 flex gap-6 text-sm font-medium text-gray-400">
-            <Link href="/" className="transition hover:text-white [text-decoration:none]">
-              Home
-            </Link>
-            <Link href="/templates" className="transition hover:text-white [text-decoration:none]">
-              Templates
-            </Link>
-            <Link href="/blog" className="transition hover:text-white [text-decoration:none]">
-              Blog
-            </Link>
-          </nav>
-        </header>
+        <SiteHeader current="/templates" className="mb-12" />
 
         <div className="print:hidden">
           <h1 className="font-display text-3xl font-light text-white">{title}</h1>

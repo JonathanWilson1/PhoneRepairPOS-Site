@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { type Metadata } from 'next'
 
-import { Logo } from '@/components/Logo'
+import { SiteHeader } from '@/components/SiteHeader'
 
 export const metadata: Metadata = {
   title: 'Free Printable Templates for Phone Repair Shops',
@@ -36,22 +36,7 @@ export default function TemplatesIndex() {
     <div className="relative min-h-full bg-black">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-white/5 to-transparent" />
       <div className="relative mx-auto max-w-3xl px-6 py-16 sm:py-24">
-        <header className="mb-16">
-          <Link href="/">
-            <Logo className="inline-block" />
-          </Link>
-          <nav className="mt-6 flex gap-6 text-sm font-medium text-gray-400">
-            <Link href="/" className="transition hover:text-white [text-decoration:none]">
-              Home
-            </Link>
-            <Link href="/templates" className="text-white transition [text-decoration:none]">
-              Templates
-            </Link>
-            <Link href="/blog" className="transition hover:text-white [text-decoration:none]">
-              Blog
-            </Link>
-          </nav>
-        </header>
+        <SiteHeader current="/templates" />
 
         <h1 className="font-display text-3xl font-light text-white">
           Free templates for phone repair shops
