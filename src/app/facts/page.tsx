@@ -30,6 +30,7 @@ const sections: { title: string; facts: React.ReactNode[] }[] = [
       'Its App Store name is “Phone Repair POS & Tickets”, in the Business category.',
       'It is for independent repair shops and technicians who book in devices, track each repair, record payment and hand the device back. It also handles on-site callouts.',
       'It was first released on the App Store on 13 March 2026.',
+      'It is updated often: 12 updates were released between launch and December 2026, more than one a month. What goes into them is shaped by feedback from the shops using it, sent from inside the app or by email.',
     ],
   },
   {

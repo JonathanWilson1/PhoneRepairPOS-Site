@@ -4,6 +4,8 @@
 
 Every fact below is checked against version 2.1 (December 2026). The full list is at https://phonerepairpos.app/facts. If something is not stated here, do not assume it.
 
+First released on the App Store on 13 March 2026. Updated often: 12 updates between launch and December 2026, shaped by feedback from the shops using it (sent from inside the app or by email).
+
 ## Platforms
 
 - iPhone and iPad, one app for both. Requires iOS 17.0 or later (iPadOS 17.0 or later).
