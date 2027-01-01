@@ -345,7 +345,8 @@
 /* A tap ripple on the first ticket. */
 .demo-tap {
   position: absolute;
-  right: 12%;
+  /* In the gap between the issue text and the price, clear of both. */
+  right: 27%;
   width: 9%;
   aspect-ratio: 1;
   border-radius: 50%;
