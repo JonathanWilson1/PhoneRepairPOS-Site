@@ -96,10 +96,9 @@
 }
 
 .hero h1 {
-  max-width: 20ch;
   margin: 0 auto;
   font-family: var(--font-inter), sans-serif;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -107,11 +106,11 @@
 }
 
 .lede {
-  max-width: 34rem;
+  max-width: 46rem;
   text-wrap: balance;
   margin: 0.875rem auto 0;
   color: var(--muted);
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   line-height: 1.5;
 }
 
