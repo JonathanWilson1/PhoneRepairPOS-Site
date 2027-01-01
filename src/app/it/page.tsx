@@ -17,69 +17,39 @@ export default function Page() {
       strings={{
         lang: 'it',
         langName: 'Italiano',
-        heroTitle: 'Il gestionale per il tuo negozio di riparazione cellulari',
+        heroTitle: 'Tu ripari i telefoni. Noi abbiamo riparato il gestionale.',
         heroSubtitle:
-          'Crea schede di riparazione, segui ogni intervento e incassa — tutto da iPhone o iPad. Nessuna chiamata commerciale, nessuna registrazione. Scarica e inizia a lavorare in un minuto, completamente in italiano.',
+          'Salta il venditore. Parla con gli sviluppatori. Il gestionale per la riparazione di cellulari che devi solo scaricare.',
         cta: "Scarica dall'App Store",
-        featuresHeading: 'Tutto ciò che serve al tuo negozio',
-        features: [
+        fixedHeading: 'Cosa abbiamo riparato',
+        fixedBody: [
+          'La maggior parte dei software per centri di riparazione mette una chiamata dimostrativa e un discorso di vendita tra te e il prodotto, e poi ti dà molto più di quanto serva a un banco riparazioni. PhoneRepairPOS fa il contrario: scaricalo e registra subito la tua prima riparazione.',
+          'Siamo un piccolo team di sviluppatori con molta esperienza che ha creato software per punti vendita per anni prima di avviare PhoneRepairPOS. Prendiamo sul serio i feedback: il tuo messaggio arriva a chi scrive il codice e orienta ciò che costruiamo dopo. Non fidarti solo di noi: leggi le recensioni.',
+        ],
+        reviews: [
           {
-            title: 'Scheda in 30 secondi',
-            body: 'Cliente, dispositivo, guasto e preventivo in una sola schermata. Pronta prima che entri il prossimo cliente.',
+            body: 'La uso ogni giorno per tenere traccia dei telefoni che riparo ed è la migliore app per farlo! (Ed è pure gratis!)',
+            by: 'Charlie bur',
+            where: 'Stati Uniti',
           },
           {
-            title: 'Stato visivo delle riparazioni',
-            body: 'Ricevuto → Diagnosi → Riparazione → Pronto → Ritirato. Sai dove si trova ogni dispositivo a colpo d’occhio.',
+            body: 'Questa app ha davvero semplificato la mia attività di riparazione di telefoni. Lo sviluppatore è anche molto disponibile e risponde rapidamente alle domande.',
+            by: 'Bobby567892937',
+            where: 'Regno Unito',
           },
           {
-            title: 'Avvisi via SMS, WhatsApp ed email',
-            body: 'Un tocco per avvisare il cliente che il suo dispositivo è pronto. Dal tuo numero, senza costi per messaggio.',
-          },
-          {
-            title: 'Pagamenti',
-            body: 'Registra pagamenti in contanti, con carta o misti. Sai sempre chi ha pagato e chi deve ancora farlo.',
-          },
-          {
-            title: 'Ricevute PDF',
-            body: 'Ricevuta con il nome del tuo negozio, pronta da stampare via AirPrint o inviare su WhatsApp o per email.',
-          },
-          {
-            title: 'Funziona offline',
-            body: 'Continua a funzionare offline e si sincronizza tra iPhone e iPad. iPad al banco, iPhone in tasca.',
+            body: 'Facile da capire e da usare senza conoscenze particolari',
+            by: 'Mirza Siddiq Baig',
+            where: 'Malta',
           },
         ],
-        stepsHeading: 'Come funziona',
-        steps: [
-          {
-            title: 'Crea la scheda',
-            body: 'Arriva un cliente, registri dispositivo e guasto e gli dai il numero della scheda. Meno di 30 secondi.',
-          },
-          {
-            title: 'Segui la riparazione',
-            body: 'Fai avanzare il lavoro fase per fase, aggiungi note e tieni informato tutto il team.',
-          },
-          {
-            title: 'Incassa e consegna',
-            body: 'Segna la riparazione come pronta, registra il pagamento, avvisa il cliente e chiudi la scheda.',
-          },
+        reviewsSource: [
+          'Recensioni reali dall’',
+          'App Store',
+          ', tradotte dall’inglese.',
         ],
-        faqHeading: 'Domande frequenti',
-        faq: [
-          {
-            q: 'Funziona senza Internet?',
-            a: 'Sì. Puoi creare schede, cambiare stato e registrare pagamenti senza connessione. Quando torni online, i dati si sincronizzano tra iPhone e iPad.',
-          },
-          {
-            q: 'Su quali dispositivi funziona?',
-            a: 'Su iPhone e iPad. Su iPad hai un pannello completo per il banco; su iPhone, tutto il negozio in tasca.',
-          },
-          {
-            q: "L'app è in italiano?",
-            a: "Sì, l'app è completamente tradotta in italiano — oltre che in inglese, spagnolo, portoghese, francese, tedesco, russo, giapponese e cinese.",
-          },
-        ],
-        footerNote:
-          'Creato da chi conosce i negozi di riparazione. Scaricala oggi e gestisci il tuo negozio in italiano.',
+        starsLabel: '5 stelle su 5',
+        languagesLabel: 'Lingue',
         inEnglish: 'In English',
       }}
     />

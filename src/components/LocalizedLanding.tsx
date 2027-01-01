@@ -12,9 +12,17 @@ import '@/app/home.css'
 // unlike the /gb/ URL used on the English pages.
 const APP_STORE_URL = 'https://apps.apple.com/app/id6759859240'
 
-const CARD = 'rounded-xl bg-[var(--card)] p-5'
-const H2 =
-  'mt-20 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-[1.75rem]'
+const languages = [
+  ['/', 'English'],
+  ['/es', 'Español'],
+  ['/pt', 'Português'],
+  ['/fr', 'Français'],
+  ['/de', 'Deutsch'],
+  ['/it', 'Italiano'],
+  ['/ja', '日本語'],
+  ['/ru', 'Русский'],
+  ['/zh', '中文'],
+] as const
 
 export interface LandingStrings {
   lang: LandingLang
@@ -22,13 +30,14 @@ export interface LandingStrings {
   heroTitle: string
   heroSubtitle: string
   cta: string
-  featuresHeading: string
-  features: { title: string; body: string }[]
-  stepsHeading: string
-  steps: { title: string; body: string }[]
-  faqHeading: string
-  faq: { q: string; a: string }[]
-  footerNote: string
+  fixedHeading: string
+  fixedBody: string[]
+  /** The homepage's App Store reviews, translated; reviewsSource says so. */
+  reviews: { body: string; by: string; where: string }[]
+  /** Text before the App Store link, the link's text, text after it. */
+  reviewsSource: [string, string, string]
+  starsLabel: string
+  languagesLabel: string
   inEnglish: string
 }
 
@@ -45,9 +54,8 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
     </AppStoreButton>
   )
 
-  // The English homepage's hero (the phone demo, the QR code on a desktop, the
-  // App Store button on a phone) under this page's own headline, then this
-  // page's own sections.
+  // The English homepage, translated: same hero, same "What we fixed" section
+  // and reviews. Keep the two in step when the homepage's copy changes.
   return (
     <div
       className="home"
@@ -87,56 +95,46 @@ export function LocalizedLanding({ strings }: { strings: LandingStrings }) {
           </div>
         </section>
 
-        <div className="mx-auto max-w-[68rem] px-6 pb-20">
-          <h2 className={H2}>{strings.featuresHeading}</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {strings.features.map((f) => (
-              <div key={f.title} className={CARD}>
-                <h3 className="font-semibold text-[var(--ink)]">{f.title}</h3>
-                <p className="mt-2 text-[0.9375rem]/6 text-[var(--muted)]">
-                  {f.body}
-                </p>
-              </div>
-            ))}
-          </div>
+        <section className="underdog">
+          <h2>{strings.fixedHeading}</h2>
+          {strings.fixedBody.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
 
-          <h2 className={H2}>{strings.stepsHeading}</h2>
-          <ol className="mt-6 grid gap-3 lg:grid-cols-3">
-            {strings.steps.map((s, i) => (
-              <li key={s.title} className={CARD}>
-                <p className="text-sm font-medium text-[var(--muted)]">
-                  {i + 1}
-                </p>
-                <h3 className="mt-1 font-semibold text-[var(--ink)]">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-[0.9375rem]/6 text-[var(--muted)]">
-                  {s.body}
-                </p>
+          <ul className="reviews">
+            {strings.reviews.map((review) => (
+              <li key={review.by}>
+                <blockquote>
+                  <p aria-label={strings.starsLabel} className="stars">
+                    ★★★★★
+                  </p>
+                  <p>“{review.body}”</p>
+                  <footer>
+                    {review.by}, {review.where}
+                  </footer>
+                </blockquote>
               </li>
             ))}
-          </ol>
-
-          <h2 className={H2}>{strings.faqHeading}</h2>
-          <dl className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-3">
-            {strings.faq.map((item) => (
-              <div key={item.q}>
-                <dt className="font-semibold text-[var(--ink)]">{item.q}</dt>
-                <dd className="mt-2 text-[0.9375rem]/6 text-[var(--muted)]">
-                  {item.a}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-20 text-center">
-            <p className="mx-auto max-w-xl text-lg/8 text-balance text-[var(--ink)]">
-              {strings.footerNote}
-            </p>
-            <div className="mt-6">{store}</div>
-          </div>
-        </div>
+          </ul>
+          <p className="reviews-source">
+            {strings.reviewsSource[0]}
+            <a href={`${APP_STORE_URL}?see-all=reviews`}>
+              {strings.reviewsSource[1]}
+            </a>
+            {strings.reviewsSource[2]}
+          </p>
+        </section>
       </main>
+
+      <nav aria-label={strings.languagesLabel} className="home-languages">
+        {languages
+          .filter(([, label]) => label !== strings.langName)
+          .map(([href, label]) => (
+            <Link key={href} href={href}>
+              {label}
+            </Link>
+          ))}
+      </nav>
     </div>
   )
 }

@@ -17,69 +17,40 @@ export default function Page() {
       strings={{
         lang: 'fr',
         langName: 'Français',
-        heroTitle: 'Le logiciel pour votre atelier de réparation de téléphones',
+        heroTitle:
+          'Vous réparez les téléphones. Nous avons réparé le logiciel de caisse.',
         heroSubtitle:
-          'Créez des tickets, suivez chaque réparation et encaissez — le tout sur votre iPhone ou iPad. Sans démarchage commercial, sans inscription. Téléchargez et travaillez en une minute, entièrement en français.',
+          'Oubliez le commercial. Parlez aux développeurs. Le logiciel de caisse pour la réparation de téléphones qu’il suffit de télécharger.',
         cta: "Télécharger sur l'App Store",
-        featuresHeading: "Tout ce qu'il faut à votre atelier",
-        features: [
+        fixedHeading: 'Ce que nous avons réparé',
+        fixedBody: [
+          'La plupart des logiciels pour ateliers de réparation placent un appel de démonstration et un discours commercial entre vous et le produit, puis vous en donnent bien plus que ce dont un comptoir de réparation a besoin. PhoneRepairPOS fait l’inverse : téléchargez-le et enregistrez votre première réparation tout de suite.',
+          'Nous sommes une petite équipe de développeurs très expérimentés qui a conçu des logiciels de caisse pendant des années avant de lancer PhoneRepairPOS. Nous prenons vos retours au sérieux : votre message arrive à ceux qui écrivent le code et oriente ce que nous développons ensuite. Ne nous croyez pas sur parole : lisez les avis.',
+        ],
+        reviews: [
           {
-            title: 'Ticket en 30 secondes',
-            body: "Client, appareil, panne et devis sur un seul écran. Terminé avant l'arrivée du client suivant.",
+            body: 'Je l’utilise tous les jours pour suivre mes réparations de téléphones et c’est la meilleure app pour ça ! (En plus, elle est gratuite !)',
+            by: 'Charlie bur',
+            where: 'États-Unis',
           },
           {
-            title: 'Suivi visuel des statuts',
-            body: "Reçu → Diagnostic → Réparation → Prêt → Récupéré. Vous savez où en est chaque appareil d'un coup d'œil.",
+            body: 'Cette app a vraiment simplifié mon activité de réparation de téléphones. Le développeur est aussi très serviable et répond vite aux questions.',
+            by: 'Bobby567892937',
+            where: 'Royaume-Uni',
           },
           {
-            title: 'Alertes SMS, WhatsApp et e-mail',
-            body: 'Un geste pour prévenir le client que son appareil est prêt. Depuis votre propre numéro, sans frais par message.',
-          },
-          {
-            title: 'Encaissements',
-            body: 'Enregistrez les paiements en espèces, par carte ou mixtes. Sachez toujours qui a payé et qui doit encore.',
-          },
-          {
-            title: 'Reçus PDF',
-            body: 'Un reçu au nom de votre atelier, prêt à imprimer via AirPrint ou à envoyer par WhatsApp ou e-mail.',
-          },
-          {
-            title: 'Fonctionne hors ligne',
-            body: 'Continue de fonctionner hors ligne et se synchronise entre votre iPhone et votre iPad. iPad au comptoir, iPhone dans la poche.',
+            body: 'Facile à comprendre et à prendre en main sans connaissances particulières',
+            by: 'Mirza Siddiq Baig',
+            where: 'Malte',
           },
         ],
-        stepsHeading: 'Comment ça marche',
-        steps: [
-          {
-            title: 'Créez le ticket',
-            body: "Un client arrive, vous enregistrez l'appareil et la panne, et vous lui donnez son numéro de ticket. Moins de 30 secondes.",
-          },
-          {
-            title: 'Suivez la réparation',
-            body: "Faites avancer le travail étape par étape, ajoutez des notes et gardez toute l'équipe informée.",
-          },
-          {
-            title: 'Encaissez et restituez',
-            body: 'Marquez la réparation comme prête, enregistrez le paiement, prévenez le client et clôturez le ticket.',
-          },
+        reviewsSource: [
+          'Avis réels de l’',
+          'App Store',
+          ', traduits de l’anglais.',
         ],
-        faqHeading: 'Questions fréquentes',
-        faq: [
-          {
-            q: 'Ça fonctionne sans Internet ?',
-            a: 'Oui. Vous créez des tickets, changez les statuts et enregistrez des paiements sans connexion. Dès que la connexion revient, vos données se synchronisent entre votre iPhone et votre iPad.',
-          },
-          {
-            q: 'Sur quels appareils ?',
-            a: "Sur iPhone et iPad. Sur iPad, un tableau de bord complet pour le comptoir ; sur iPhone, tout l'atelier dans la poche.",
-          },
-          {
-            q: "L'application est en français ?",
-            a: "Oui, l'application est entièrement traduite en français — ainsi qu'en anglais, espagnol, portugais, allemand, italien, russe, japonais et chinois.",
-          },
-        ],
-        footerNote:
-          "Conçu par des gens qui connaissent les ateliers de réparation. Téléchargez-le aujourd'hui et gérez votre atelier en français.",
+        starsLabel: '5 étoiles sur 5',
+        languagesLabel: 'Langues',
         inEnglish: 'In English',
       }}
     />

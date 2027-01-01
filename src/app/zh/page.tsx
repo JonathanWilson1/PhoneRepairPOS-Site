@@ -16,69 +16,35 @@ export default function Page() {
     <LocalizedLanding
       strings={{
         lang: 'zh',
-        langName: '简体中文',
-        heroTitle: '专为手机维修店打造的POS应用',
-        heroSubtitle:
-          '创建工单、跟踪每一单维修、记录收款 — 全部在iPhone或iPad上完成。无需销售电话，无需注册账号。下载后一分钟即可开工，完整中文界面。',
+        langName: '中文',
+        heroTitle: '您修手机，我们修好了POS。',
+        heroSubtitle: '跳过销售，直接与开发者沟通。下载即用的手机维修店POS。',
         cta: '在App Store下载',
-        featuresHeading: '维修店需要的功能，一应俱全',
-        features: [
+        fixedHeading: '我们修好了什么',
+        fixedBody: [
+          '大多数维修店软件会在您和产品之间安排一次演示电话和一番推销，然后给您的功能远远超出维修柜台的需要。PhoneRepairPOS正好相反：下载后马上就能登记第一单维修。',
+          '我们是一支经验丰富的小型开发团队，在创办PhoneRepairPOS之前做了多年的POS软件。我们认真对待反馈：您的留言会直接送到写代码的人手中，并决定我们接下来做什么。不必只听我们说，看看用户评价。',
+        ],
+        reviews: [
           {
-            title: '30秒创建工单',
-            body: '客户、机型、故障、报价在同一屏幕录入。下一位顾客进门前就能完成。',
+            body: '我每天都用它来记录手机维修，这是做这件事最好的应用！（而且还免费！）',
+            by: 'Charlie bur',
+            where: '美国',
           },
           {
-            title: '维修状态一目了然',
-            body: '已接收 → 检测中 → 维修中 → 已完成 → 已取机。每台设备到了哪一步，一眼看清。',
+            body: '这款应用让我的手机维修生意顺畅了很多。开发者也非常热心，回复咨询很及时。',
+            by: 'Bobby567892937',
+            where: '英国',
           },
           {
-            title: '短信、WhatsApp、邮件通知客户',
-            body: '一键通知客户设备已修好。用您自己的号码发送，没有按条收费。',
-          },
-          {
-            title: '收款记录',
-            body: '现金、刷卡或分次付款都能记录。谁付了款、谁还欠着，随时清楚。',
-          },
-          {
-            title: 'PDF收据',
-            body: '带店名的收据，可通过AirPrint打印，或经微信、邮件等方式分享文件。',
-          },
-          {
-            title: '离线可用',
-            body: '没有网络也能用，数据在iPhone和iPad之间同步。iPad放前台，iPhone装口袋。',
+            body: '不需要专业知识也很容易上手',
+            by: 'Mirza Siddiq Baig',
+            where: '马耳他',
           },
         ],
-        stepsHeading: '使用流程',
-        steps: [
-          {
-            title: '创建工单',
-            body: '顾客进店，录入设备和故障，给出工单号。30秒内完成。',
-          },
-          {
-            title: '跟进维修',
-            body: '按阶段推进工单，添加备注，让全店人员同步进度。',
-          },
-          {
-            title: '收款交机',
-            body: '标记维修完成，记录收款，通知顾客取机，关闭工单。',
-          },
-        ],
-        faqHeading: '常见问题',
-        faq: [
-          {
-            q: '没有网络能用吗？',
-            a: '能。创建工单、更改状态、记录收款都不需要联网。恢复联网后，数据会在iPhone和iPad之间同步。',
-          },
-          {
-            q: '支持哪些设备？',
-            a: '支持iPhone和iPad。iPad上是适合前台的完整看板，iPhone则把整家店装进口袋。',
-          },
-          {
-            q: '有中文界面吗？',
-            a: '有，应用已完整翻译为简体中文 — 同时支持英语、西班牙语、葡萄牙语、法语、德语、意大利语、俄语和日语。',
-          },
-        ],
-        footerNote: '由懂维修行业的人开发。立即下载，用中文管理您的维修店。',
+        reviewsSource: ['来自', 'App Store', '的真实评价，译自英文。'],
+        starsLabel: '5星（满分5星）',
+        languagesLabel: '语言',
         inEnglish: 'In English',
       }}
     />

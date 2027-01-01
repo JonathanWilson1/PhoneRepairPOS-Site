@@ -17,69 +17,39 @@ export default function Page() {
       strings={{
         lang: 'es',
         langName: 'Español',
-        heroTitle: 'El POS para talleres de reparación de celulares',
+        heroTitle: 'Tú reparas celulares. Nosotros reparamos el POS.',
         heroSubtitle:
-          'Crea tickets, controla cada reparación y cobra — todo desde tu iPhone o iPad. Sin llamada de ventas, sin registro. Descárgala y empieza a trabajar en un minuto, completamente en español.',
+          'Sáltate al vendedor. Habla con los desarrolladores. El POS para reparación de celulares que simplemente descargas.',
         cta: 'Descargar en el App Store',
-        featuresHeading: 'Todo lo que tu taller necesita',
-        features: [
+        fixedHeading: 'Lo que reparamos',
+        fixedBody: [
+          'La mayoría del software para talleres pone una llamada de demostración y un discurso de ventas entre tú y el producto, y luego te da mucho más de lo que un mostrador de reparaciones necesita. PhoneRepairPOS hace lo contrario: descárgalo y registra tu primera reparación de inmediato.',
+          'Somos un equipo pequeño de desarrolladores con mucha experiencia que creó software de punto de venta durante años antes de empezar PhoneRepairPOS. Nos tomamos en serio los comentarios: tu mensaje llega a quienes escriben el código y define lo que construimos después. No te fíes solo de nuestra palabra: lee las reseñas.',
+        ],
+        reviews: [
           {
-            title: 'Tickets en 30 segundos',
-            body: 'Cliente, dispositivo, falla y presupuesto en una sola pantalla. Listo antes de que entre el siguiente cliente.',
+            body: 'La uso todos los días para llevar el control de los teléfonos que reparo, ¡y es la mejor app para eso! (¡Además es gratis!)',
+            by: 'Charlie bur',
+            where: 'Estados Unidos',
           },
           {
-            title: 'Estados visuales',
-            body: 'Recibido → Diagnosticando → Reparando → Listo → Entregado. Sabes dónde está cada equipo de un vistazo.',
+            body: 'Esta app ha agilizado muchísimo mi negocio de reparación de teléfonos. Además, el desarrollador es muy atento y responde rápido a las consultas.',
+            by: 'Bobby567892937',
+            where: 'Reino Unido',
           },
           {
-            title: 'Avisos por SMS, WhatsApp y correo',
-            body: 'Un toque para avisar al cliente que su equipo está listo. Desde tu propio número, sin costo por mensaje.',
-          },
-          {
-            title: 'Cobros y pagos',
-            body: 'Registra pagos en efectivo, tarjeta o mixtos. Siempre sabes quién pagó y quién debe.',
-          },
-          {
-            title: 'Recibos en PDF',
-            body: 'Recibo con el nombre de tu taller, listo para imprimir por AirPrint o enviar por WhatsApp o correo.',
-          },
-          {
-            title: 'Funciona sin internet',
-            body: 'Sigue funcionando sin conexión y se sincroniza entre tu iPhone y tu iPad. iPad en el mostrador, iPhone en el bolsillo.',
+            body: 'Fácil de entender y de usar sin conocimientos especiales',
+            by: 'Mirza Siddiq Baig',
+            where: 'Malta',
           },
         ],
-        stepsHeading: 'Cómo funciona',
-        steps: [
-          {
-            title: 'Crea el ticket',
-            body: 'Llega un cliente, registras el equipo y la falla, y le das su número de ticket. Menos de 30 segundos.',
-          },
-          {
-            title: 'Sigue la reparación',
-            body: 'Avanza el trabajo por cada etapa, agrega notas y mantén a todo el equipo al tanto.',
-          },
-          {
-            title: 'Cobra y entrega',
-            body: 'Marca la reparación como lista, registra el pago, avisa al cliente y cierra el ticket.',
-          },
+        reviewsSource: [
+          'Reseñas reales del ',
+          'App Store',
+          ', traducidas del inglés.',
         ],
-        faqHeading: 'Preguntas frecuentes',
-        faq: [
-          {
-            q: '¿Funciona sin conexión a internet?',
-            a: 'Sí. Puedes crear tickets, cambiar estados y registrar pagos sin internet. Cuando vuelves a tener conexión, tus datos se sincronizan entre tu iPhone y tu iPad.',
-          },
-          {
-            q: '¿En qué dispositivos funciona?',
-            a: 'En iPhone y iPad. En el iPad tienes un panel completo para el mostrador; en el iPhone llevas el taller en el bolsillo.',
-          },
-          {
-            q: '¿Está en español?',
-            a: 'Sí, la aplicación está completamente traducida al español — además de inglés, portugués, francés, alemán, italiano, ruso, japonés y chino.',
-          },
-        ],
-        footerNote:
-          'Creada por gente que conoce los talleres de reparación. Descárgala hoy y administra tu taller en español.',
+        starsLabel: '5 de 5 estrellas',
+        languagesLabel: 'Idiomas',
         inEnglish: 'In English',
       }}
     />
